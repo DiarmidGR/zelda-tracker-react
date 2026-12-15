@@ -1,8 +1,9 @@
-// Shapes of the generated collectible data (src/data/collections.ts), which
-// mirrors the window.ZELDA_GAMES structure the original frontend consumes.
-// One entry per collection ("zelda-hearts", "oot-skulltulas", …): the game
-// identity fields are repeated across a game's collections because the
-// original data is emitted that way, and the header groups entries by gameId.
+// Shapes of the generated collectible data: the light index
+// (src/data/collections.ts) and the full per-game collections (the content/
+// chunks), both derived from the vendored source data/zelda-games.json. One
+// entry per collection ("zelda-hearts", "oot-skulltulas", …): the game
+// identity fields are repeated across a game's collections, and the header
+// groups entries by gameId.
 
 export interface Labels {
   /** Singular noun for one piece ("heart piece"). */
