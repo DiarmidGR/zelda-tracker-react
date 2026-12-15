@@ -16407,18 +16407,78 @@ export const COLLECTIONS: Collection[] = [
         "image": "/hearts/albw-items/bottles-5.png",
         "imageWidth": 56,
         "imageHeight": 62,
-        "location": "Bottles (5)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bottles_%285%29",
+        "location": "Bottle (Street Merchant)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
         "conditions": [],
         "conditionText": "",
         "world": null,
         "category": null,
-        "description": "\"A container that can hold many things. You'll need one to buy potions.\"",
+        "description": "The Street Merchant in Kakariko Village sells an Empty Bottle for 100 rupees — the earliest and easiest bottle, and the one most players buy first.",
         "sprite": true,
         "pixelated": false
       },
       {
         "id": 3,
+        "image": "/hearts/albw-items/bottles-5.png",
+        "imageWidth": 56,
+        "imageHeight": 62,
+        "location": "Bottle (Bird Lover)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "East of Link's House a man waits under the small bridge over the water. Speak with him and tell him you came to chat, and the Bird Lover hands over an Empty Bottle.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 4,
+        "image": "/hearts/albw-items/bottles-5.png",
+        "imageWidth": 56,
+        "imageHeight": 62,
+        "location": "Bottle (Vacant House)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "In Lorule, the Vacant House stands where Link's House stands in Hyrule. Bomb the back wall, head inside, and open the chest to collect an Empty Bottle.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 5,
+        "image": "/hearts/albw-items/bottles-5.png",
+        "imageWidth": 56,
+        "imageHeight": 62,
+        "location": "Bottle (Great Rupee Fairy)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "Use the Big Bomb Flower to blast the giant boulder northwest of the Bomb Flower Store in Lorule, opening a hidden cave. Toss 3,000 rupees into the Great Rupee Fairy's fountain and she rewards Link with an Empty Bottle.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 6,
+        "image": "/hearts/albw-items/bottles-5.png",
+        "imageWidth": 56,
+        "imageHeight": 62,
+        "location": "Bottle (Death Mountain)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
+        "conditions": [],
+        "conditionText": "",
+        "world": null,
+        "category": null,
+        "description": "A climber stranded on Death Mountain asks for Premium Milk from the Milk Bar in Kakariko Village. Speak with the Milk Bar owner, carry the milk up the mountain, and the grateful climber gives Link a bottle in return.",
+        "sprite": true,
+        "pixelated": false
+      },
+      {
+        "id": 7,
         "image": "/hearts/albw-items/bow.png",
         "imageWidth": 820,
         "imageHeight": 822,
@@ -16433,7 +16493,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 4,
+        "id": 8,
         "image": "/hearts/albw-items/bow-of-light.png",
         "imageWidth": 94,
         "imageHeight": 95,
@@ -16448,7 +16508,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 5,
+        "id": 9,
         "image": "/hearts/albw-items/bug-net.png",
         "imageWidth": 100,
         "imageHeight": 100,
@@ -16463,7 +16523,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 6,
+        "id": 10,
         "image": "/hearts/albw-items/fire-rod.png",
         "imageWidth": 799,
         "imageHeight": 800,
@@ -16478,7 +16538,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 7,
+        "id": 11,
         "image": "/hearts/albw-items/hammer.png",
         "imageWidth": 879,
         "imageHeight": 849,
@@ -16493,7 +16553,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 8,
+        "id": 12,
         "image": "/hearts/albw-items/hookshot.png",
         "imageWidth": 776,
         "imageHeight": 777,
@@ -16508,7 +16568,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 9,
+        "id": 13,
         "image": "/hearts/albw-items/ice-rod.png",
         "imageWidth": 812,
         "imageHeight": 813,
@@ -16523,7 +16583,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 10,
+        "id": 14,
         "image": "/hearts/albw-items/lamp.png",
         "imageWidth": 848,
         "imageHeight": 848,
@@ -16538,7 +16598,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 11,
+        "id": 15,
         "image": "/hearts/albw-items/sand-rod.png",
         "imageWidth": 838,
         "imageHeight": 839,
@@ -16553,7 +16613,7 @@ export const COLLECTIONS: Collection[] = [
         "pixelated": false
       },
       {
-        "id": 12,
+        "id": 16,
         "image": "/hearts/albw-items/tornado-rod.png",
         "imageWidth": 848,
         "imageHeight": 886,
