@@ -541,6 +541,38 @@ body {
   font-size: 1.05rem;
 }
 
+/* Loading placeholder shown while the selected game's content chunk is still
+ * in flight — quiet and centered like the no-results note, with a slow heart
+ * pulse so the wait reads as "working", not "broken". Hover-preloading a tab
+ * usually makes this resolve before it is ever seen. */
+.grid-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  color: var(--text-dim);
+  padding: 3rem 0 4rem;
+  font-size: 1.05rem;
+}
+
+.grid-loading-heart {
+  color: var(--gold);
+  animation: heart-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * Footer                                                              *
  * ------------------------------------------------------------------ */

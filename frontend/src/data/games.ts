@@ -7,8 +7,8 @@
 // that game's entries; GAMES folds them into the game groups the header
 // renders, in first-appearance order.
 
-import { COLLECTIONS } from './collections';
-import type { Collection, Labels } from './types';
+import { COLLECTION_INDEX } from './collections';
+import type { CollectionIndex, Labels } from './types';
 
 export interface CollectionMeta {
   /** Collection id — also the URL hash value (#oot-skulltulas). */
@@ -42,7 +42,7 @@ export const DEFAULT_LABELS: Labels = {
   collection: 'Pieces of Heart',
 };
 
-export function labelsOf(collection: Collection): Labels {
+export function labelsOf(collection: CollectionIndex): Labels {
   return collection.labels ?? DEFAULT_LABELS;
 }
 
@@ -63,7 +63,7 @@ export function normalizeCollectionId(id: string): string {
 /** The game groups for the header's tab row, in first-appearance order. */
 export const GAMES: GameMeta[] = (() => {
   const groups: GameMeta[] = [];
-  for (const collection of COLLECTIONS) {
+  for (const collection of COLLECTION_INDEX) {
     let group = groups.find((g) => g.id === collection.gameId);
     if (!group) {
       group = {
@@ -86,27 +86,31 @@ export const GAMES: GameMeta[] = (() => {
 })();
 
 /** Look a collection up by id (legacy ids fold onto the new ones); null when
- * unknown. */
-export function findCollection(id: string | null | undefined): Collection | null {
+ * unknown. Returns the light index entry — display fields come from the
+ * game's content chunk instead. */
+export function findCollection(id: string | null | undefined): CollectionIndex | null {
   if (!id) return null;
   const normalized = normalizeCollectionId(id);
-  return COLLECTIONS.find((c) => c.id === normalized) ?? null;
+  return COLLECTION_INDEX.find((c) => c.id === normalized) ?? null;
 }
 
 /** The first collection — the fallback for unknown ids and missing hashes. */
-export function firstCollection(): Collection {
-  return COLLECTIONS[0];
+export function firstCollection(): CollectionIndex {
+  return COLLECTION_INDEX[0];
 }
 
-/** Does the collection split its pieces across a world dimension? */
-export function hasWorld(collection: Collection): boolean {
-  return collection.heartPieces.some((p) => !!p.world);
+/** Does the collection split its pieces across a world dimension? Derived
+ * from the light index's worlds map — a collection has a world dimension
+ * exactly when it carries a non-empty worlds map (verified equivalent to
+ * "some piece has a world" across the generated data). */
+export function hasWorld(collection: CollectionIndex): boolean {
+  return !!collection.worlds && Object.keys(collection.worlds).length > 0;
 }
 
 /** The world filter's options: the game's worlds map when it has one
  * (Light World / Dark World for ALttP, Hyrule / Lorule for ALBW), the light/
  * dark defaults otherwise. Games without worlds never show the filter. */
-export function worldOptions(collection: Collection): { value: string; label: string }[] {
+export function worldOptions(collection: CollectionIndex): { value: string; label: string }[] {
   const keys = collection.worlds ? Object.keys(collection.worlds) : ['light', 'dark'];
   return keys.map((value) => ({ value, label: worldLabelOf(collection, value) ?? value }));
 }
@@ -114,7 +118,7 @@ export function worldOptions(collection: Collection): { value: string; label: st
 /** World tag label for a piece (shared by the card and lightbox renderers).
  * The label comes from the game's "worlds" map; games without a world
  * dimension return null. */
-export function worldLabelOf(collection: Collection, world: string | null | undefined): string | null {
+export function worldLabelOf(collection: CollectionIndex, world: string | null | undefined): string | null {
   if (!world) return null;
   return (
     collection.worlds?.[world] ?? (world === 'light' ? 'Light World' : 'Dark World')

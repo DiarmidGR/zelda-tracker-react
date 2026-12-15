@@ -1,5 +1,5 @@
 import type { SVGProps } from 'react';
-import type { Collection } from '../data/types';
+import type { CollectionIndex } from '../data/types';
 import { labelsOf } from '../data/games';
 import { containerNote, pct } from '../lib/text';
 
@@ -14,7 +14,7 @@ const TRIFORCE_PATH =
  * in the site header — the header stays pure identity + navigation.
  * Structure and ids match the original index.html so the ported stylesheet
  * applies unchanged. */
-export default function Stats({ collection, count }: { collection: Collection; count: number }) {
+export default function Stats({ collection, count }: { collection: CollectionIndex; count: number }) {
   const labels = labelsOf(collection);
   const pieces = collection.heartPieces;
   const total = pieces.length;

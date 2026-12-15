@@ -6,9 +6,10 @@ import Grid from './components/Grid';
 import Lightbox from './components/Lightbox';
 import Footer from './components/Footer';
 import Fairy from './components/Fairy';
-import { COLLECTIONS } from './data/collections';
+import { COLLECTION_INDEX } from './data/collections';
+import { loadGame, preloadGame } from './data/content/loaders';
 import { findCollection, firstCollection, hasWorld, labelsOf, worldOptions } from './data/games';
-import type { Collection, Piece } from './data/types';
+import type { Collection, CollectionIndex, Piece } from './data/types';
 import {
   loadCollected,
   mirrorCountSources,
@@ -54,6 +55,22 @@ function App() {
   const total = collection.heartPieces.length;
   const defaultIds = useMemo(() => new Set(collection.defaultIds ?? []), [collection]);
 
+  /* Per-game content chunks, fetched lazily. The light index (collection)
+   * drives the header, stats, storage, and sync with no display data at all;
+   * the grid, lightbox, and search need the full piece data, which lives in
+   * the selected game's chunk. Visited games are cached here, so switching
+   * back to one is synchronous and only first visits pay the fetch. */
+  const [content, setContent] = useState<Record<string, Collection[]>>({});
+  const contentReady = collection.gameId in content;
+  /* The selected collection's pieces from its game's loaded chunk. A stable
+   * reference once the chunk is cached in `content`, so the grid's memoized
+   * filtering does not re-run on unrelated state changes; empty while the
+   * chunk is still in flight. */
+  const pieces = useMemo(() => {
+    const collections = content[collection.gameId];
+    return collections?.find((c) => c.id === selectedId)?.heartPieces ?? [];
+  }, [content, selectedId, collection.gameId]);
+
   const [collected, setCollected] = useState<Set<number>>(() => loadCollected(collection));
   const [filters, setFilters] = useState<Filters>({ query: '', world: 'all', status: 'all' });
   const [lightboxPiece, setLightboxPiece] = useState<Piece | null>(null);
@@ -92,6 +109,28 @@ function App() {
     rememberGame(g.id);
   }, [selectedId]);
 
+  /* Load the selected game's content chunk on demand. The light index is
+   * already enough to paint the header, stats, and tab counts; this effect
+   * only fetches the display data the grid, lightbox, and search need.
+   * Visited games stay cached, so returning to one is synchronous. */
+  useEffect(() => {
+    const g = findCollection(selectedId) ?? firstCollection();
+    if (content[g.gameId]) return;
+    let cancelled = false;
+    loadGame(g.gameId)
+      .then((collections) => {
+        if (cancelled) return;
+        setContent((prev) => (prev[g.gameId] ? prev : { ...prev, [g.gameId]: collections }));
+      })
+      .catch(() => {
+        /* The chunk failed to load (offline, bad deploy) — leave it uncached
+           so reselecting the game retries; the grid keeps its loading state. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedId, content]);
+
   const select = useCallback((id: string) => {
     setSelectedId(id);
     const want = `#${id}`;
@@ -127,7 +166,7 @@ function App() {
   // Write the store first, then mirror the rules that derive from it:
   // synced pieces follow their partner collections, count-synced pieces
   // follow the referenced totals, and signed-in visitors queue the deltas.
-  const save = useCallback((g: Collection, next: Set<number>) => {
+  const save = useCallback((g: CollectionIndex, next: Set<number>) => {
     writeStore(g, next);
     mirrorSyncedIds(g, next);
     mirrorCountSources(g);
@@ -282,7 +321,7 @@ function App() {
 
   const visiblePieces = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
-    return collection.heartPieces.filter((piece) => {
+    return pieces.filter((piece) => {
       if (hasWorldDimension && filters.world !== 'all' && piece.world !== filters.world) {
         return false;
       }
@@ -296,7 +335,7 @@ function App() {
       }
       return true;
     });
-  }, [collection, collected, filters, hasWorldDimension]);
+  }, [pieces, collected, filters, hasWorldDimension]);
 
   // Completion count beside each collection tab, recomputed from storage on
   // every save so tabs you are not sitting on stay truthful. saveTick is the
@@ -304,13 +343,14 @@ function App() {
   // callback never reads it.
   const tabCounts = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const g of COLLECTIONS) m[g.id] = loadCollected(g).size;
+    for (const g of COLLECTION_INDEX) m[g.id] = loadCollected(g).size;
     return m;
     // eslint-disable-next-line exhaustive-deps
   }, [saveTick]);
 
-  const resultText =
-    visiblePieces.length === total
+  const resultText = !contentReady
+    ? `Loading ${collection.gameTitle}…`
+    : visiblePieces.length === total
       ? `Showing all ${total} ${labels.itemPlural}`
       : `Showing ${visiblePieces.length} of ${total} ${labels.itemPlural}`;
 
@@ -340,6 +380,7 @@ function App() {
         counts={tabCounts}
         user={user}
         onSignOut={signOut}
+        onPreload={preloadGame}
       />
       <main className="wrap">
         <Stats collection={collection} count={collected.size} />
@@ -370,18 +411,31 @@ function App() {
             All {total} {labels.collection} collected — every last one is yours!
           </span>
         </div>
-        <Grid
-          pieces={visiblePieces}
-          collected={collected}
-          defaultIds={defaultIds}
-          labels={labels}
-          collection={collection}
-          onToggle={togglePiece}
-          onOpen={openLightbox}
-        />
-        <p className="no-results" hidden={visiblePieces.length !== 0}>
-          No {labels.itemPlural} match your filters.
-        </p>
+        {contentReady ? (
+          <>
+            <Grid
+              pieces={visiblePieces}
+              collected={collected}
+              defaultIds={defaultIds}
+              labels={labels}
+              collection={collection}
+              onToggle={togglePiece}
+              onOpen={openLightbox}
+            />
+            <p className="no-results" hidden={visiblePieces.length !== 0}>
+              No {labels.itemPlural} match your filters.
+            </p>
+          </>
+        ) : (
+          /* The game's content chunk is still in flight — a brief, quiet
+             placeholder. Hover-preloading a tab usually makes this instant. */
+          <div className="grid-loading" role="status" aria-live="polite">
+            <span className="grid-loading-heart" aria-hidden="true">
+              {'❤'}
+            </span>
+            Loading {collection.gameTitle} collection…
+          </div>
+        )}
       </main>
       <Lightbox
         piece={lightboxPiece}

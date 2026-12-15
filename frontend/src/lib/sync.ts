@@ -15,7 +15,7 @@
  * cache stands — the same guest path the original ships.
  */
 
-import { COLLECTIONS } from '../data/collections';
+import { COLLECTION_INDEX } from '../data/collections';
 import { LEGACY_COLLECTION_IDS } from '../data/games';
 import { readQueue, readStore, writeQueue, writeStore } from './storage';
 
@@ -73,7 +73,7 @@ export function flushQueue(): void {
  * mirrored partner collections (ALttP upgrades <-> items) are covered too. */
 export function queueSyncDiff(): void {
   if (!signedIn || !lastSynced) return;
-  for (const g of COLLECTIONS) {
+  for (const g of COLLECTION_INDEX) {
     const now = new Set<string>();
     readStore(g.id).forEach((id) => now.add(String(id)));
     const before = lastSynced.get(g.id) ?? new Set<string>();
@@ -90,7 +90,7 @@ export function queueSyncDiff(): void {
  * data declares them (numbers). Convert back for storage, dropping anything
  * that doesn't belong to the collection. */
 function toNativeIds(collectionId: string, stringSet: Set<string>): Set<number> {
-  const g = COLLECTIONS.find((c) => c.id === collectionId);
+  const g = COLLECTION_INDEX.find((c) => c.id === collectionId);
   const byString = new Map<string, number>();
   g?.heartPieces.forEach((p) => byString.set(String(p.id), p.id));
   const out = new Set<number>();
@@ -111,7 +111,7 @@ export function startSync(onReconciled: () => void): void {
   // holds until the pull says otherwise — keeps edits made while the pull
   // is in flight diffable instead of lost.
   lastSynced = new Map();
-  for (const g of COLLECTIONS) {
+  for (const g of COLLECTION_INDEX) {
     const set = new Set<string>();
     readStore(g.id).forEach((id) => set.add(String(id)));
     lastSynced.set(g.id, set);
@@ -135,7 +135,7 @@ export function startSync(onReconciled: () => void): void {
       const queue = readQueue();
       let changed = false;
 
-      for (const g of COLLECTIONS) {
+      for (const g of COLLECTION_INDEX) {
         const serverSet = new Set(
           Array.isArray(folded[g.id]) ? (folded[g.id] as unknown[]).map(String) : [],
         );

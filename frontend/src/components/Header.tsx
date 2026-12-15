@@ -15,6 +15,9 @@ interface HeaderProps {
   user: { email: string } | null;
   /** Real sign-out: POST the logout, then land on /signin. */
   onSignOut: () => void;
+  /** Warm a game's content chunk (fire-and-forget) so selecting it later is
+   * instant. Called on hover/focus of a game tab. */
+  onPreload: (gameId: string) => void;
 }
 
 // The site header, in the original's three stacked rows: the identity bar
@@ -24,7 +27,14 @@ interface HeaderProps {
 // original index.html so the ported stylesheet applies unchanged; every
 // variable box is fixed, so switching games or collections never reflows
 // the header.
-export default function Header({ selectedId, onSelect, counts, user, onSignOut }: HeaderProps) {
+export default function Header({
+  selectedId,
+  onSelect,
+  counts,
+  user,
+  onSignOut,
+  onPreload,
+}: HeaderProps) {
   const activeGame =
     GAMES.find((g) => g.collections.some((c) => c.id === selectedId)) ?? GAMES[0];
   const activeCollection =
@@ -137,6 +147,11 @@ export default function Header({ selectedId, onSelect, counts, user, onSignOut }
                 aria-pressed={active}
                 aria-label={game.title}
                 title={game.title}
+                /* Warm this game's content chunk as soon as the pointer (or
+                   keyboard focus) lands on the tab, so clicking it opens with
+                   no fetch wait. Fire-and-forget; safe to call repeatedly. */
+                onMouseEnter={() => onPreload(game.id)}
+                onFocus={() => onPreload(game.id)}
                 onClick={() => onSelect(game.collections[0].id)}
               >
                 {/* Game emblem to the left of the name. Decorative: the

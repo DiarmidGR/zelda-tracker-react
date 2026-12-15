@@ -64,6 +64,57 @@ export interface Piece {
   countSync?: CountSyncRef | null;
 }
 
+/** Structure-only piece: what the storage, sync, and counting layers need
+ * from every piece. The display fields live on the full Piece in the
+ * per-game content chunks instead. */
+export interface PieceRef {
+  /** Piece number within its collection (1-based; the card shows #01). */
+  id: number;
+  /** The matching piece on another collection, if any. */
+  sync?: SyncRef | null;
+  /** Derive the collected state from another collection's total, if any. */
+  countSync?: CountSyncRef | null;
+}
+
+/** Structure-only collection: identity, labels, and piece refs — everything
+ * except the display fields the grid and lightbox render. The generated
+ * index (src/data/collections.ts) bundles one of these per collection so tab
+ * counts, storage, and sync work without loading any game's content; the
+ * full Collection lives in the per-game content chunk. */
+export interface CollectionIndex {
+  /** Collection id — also the URL hash value (#oot-skulltulas). */
+  id: string;
+  /** Game group id the collection belongs to. */
+  gameId: string;
+  /** Full game name (repeated across the game's collections). */
+  gameTitle: string;
+  /** Full title including the game ("Ocarina of Time — Gold Skulltulas"). */
+  title: string;
+  /** Title artwork for the header band; games without artwork keep the text
+   * title. Repeated across the game's collections. */
+  titleLogo: string | null;
+  /** Game-nav emblem (repeated across the game's collections). */
+  navIcon: string | null;
+  /** Collection emblem for the switcher chip; null when the game has none. */
+  collectionIcon: string | null;
+  /** Pieces needed per full heart container; null means no container math
+   * (upgrade-style collections). */
+  piecesPerContainer: number | null;
+  /** Render the mini heart row (heart-piece collections only). */
+  heartRow: boolean;
+  /** Show the Triforce of Wisdom meter instead of the heart row. */
+  triforce?: boolean;
+  /** Hearts Link starts the game with; they lead the heart row, always lit. */
+  startHearts?: number;
+  /** World dimension: key -> display label; absent when there are no worlds. */
+  worlds?: Record<string, string>;
+  labels: Labels;
+  /** Piece refs — ids and cross-collection links only, no display fields. */
+  heartPieces: PieceRef[];
+  /** Piece ids given to the player by default — always collected. */
+  defaultIds?: number[];
+}
+
 export interface Collection {
   /** Collection id — also the URL hash value (#oot-skulltulas). */
   id: string;

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Collection, Piece } from '../data/types';
+import type { CollectionIndex, Piece } from '../data/types';
 import { worldLabelOf } from '../data/games';
 import { cap } from '../lib/text';
 
@@ -15,7 +15,7 @@ export interface LightboxProps {
   /** Singular noun for the collection's pieces ("heart piece"). */
   itemLabel: string;
   /** The collection — its worlds map labels the piece's world tag. */
-  collection: Collection;
+  collection: CollectionIndex;
   isCollected: boolean;
   isDefault: boolean;
   /** Count-synced lock: the referenced collection's plural noun and the

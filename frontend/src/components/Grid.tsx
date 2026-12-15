@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import type { Collection, Piece } from '../data/types';
+import type { CollectionIndex, Piece } from '../data/types';
 import { worldLabelOf } from '../data/games';
 import { cap, heartLabel } from '../lib/text';
 
@@ -16,7 +16,7 @@ interface CardProps {
   showHeart: boolean;
   /** Singular noun for the collection's pieces ("heart piece"). */
   itemLabel: string;
-  collection: Collection;
+  collection: CollectionIndex;
   onToggle: (id: number) => void;
   onOpen: (piece: Piece) => void;
 }
@@ -109,7 +109,7 @@ export interface GridProps {
   collected: Set<number>;
   defaultIds: Set<number>;
   labels: { collection: string; item: string };
-  collection: Collection;
+  collection: CollectionIndex;
   onToggle: (id: number) => void;
   onOpen: (piece: Piece) => void;
 }

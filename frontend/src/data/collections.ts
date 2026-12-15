@@ -2,22 +2,25 @@
 // assets/js/data.js — do not edit by hand. Re-run the script after the
 // original data is regenerated (scripts/extract_data.py over there).
 //
-// The collectible data for every collection: 8 games, 33 collections, 1043
-// pieces. Asset paths point at public/ (icons, titles, hearts images).
+// The light collection index: 33 collections across 8
+// games. Identity, labels, and piece refs only — enough for tab counts,
+// storage, and sync. The display fields (images, descriptions, locations)
+// live in the per-game content chunks under ./content/, loaded lazily.
 
-import type { Collection } from './types';
+import type { CollectionIndex } from './types';
 
-export const COLLECTIONS: Collection[] = [
+export const COLLECTION_INDEX: CollectionIndex[] = [
   {
     "id": "zelda-hearts",
+    "gameId": "zelda",
+    "gameTitle": "The Legend of Zelda",
     "title": "The Legend of Zelda — Heart Containers",
     "titleLogo": "/titles/zelda.webp",
     "navIcon": "/icons/zelda.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": null,
     "heartRow": true,
-    "gameId": "zelda",
-    "gameTitle": "The Legend of Zelda",
+    "startHearts": 3,
     "labels": {
       "item": "heart container",
       "itemPlural": "heart containers",
@@ -25,213 +28,57 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/zelda-hearts/Aquamentus-Eagle-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 1: The Eagle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_1:_The_Eagle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Aquamentus, the boss of Level 1: The Eagle, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/zelda-hearts/Dodongo-Moon-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 2: The Moon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_2:_The_Moon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Dodongo, the boss of Level 2: The Moon, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/zelda-hearts/Manhandla-Manji-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 3: The Manji",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_3:_The_Manji",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Manhandla, the boss of Level 3: The Manji, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/zelda-hearts/Gleeok-Snake-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 4: The Snake",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_4:_The_Snake",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Gleeok, the boss of Level 4: The Snake, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/zelda-hearts/Digdogger-Lizard-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 5: The Lizard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_5:_The_Lizard",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Digdogger, the boss of Level 5: The Lizard, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/zelda-hearts/Gohma-Dragon-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 6: The Dragon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_6:_The_Dragon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Gohma, the boss of Level 6: The Dragon, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/zelda-hearts/Aquamentus-Demon-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 7: The Demon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_7:_The_Demon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Aquamentus, the boss of Level 7: The Demon, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/zelda-hearts/Gleeok-Lion-LoZ.png",
-        "imageWidth": 256,
-        "imageHeight": 176,
-        "location": "Level 8: The Lion",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_8:_The_Lion",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat Gleeok, the boss of Level 8: The Lion, to claim its Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/zelda-hearts/LoZ_HC_001.png",
-        "imageWidth": 768,
-        "imageHeight": 528,
-        "location": "Southeast Sea",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-        "conditions": [],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "From the start screen head right four screens and use a bomb on the wall to reveal a cave. Enter and claim the Heart Container. If you need bombs, head right four more screens and up one screen, enter the cave, and purchase some for 20 Rupees.",
-        "sprite": false,
-        "pixelated": true
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/zelda-hearts/LoZ_HC_002.png",
-        "imageWidth": 768,
-        "imageHeight": 528,
-        "location": "One screen north of Level 2: The Moon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-        "conditions": [],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "From the start screen head right four screens, up five, and right one. Blast the right side of the large rock using a bomb to reveal this location. Inside you will find a Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/zelda-hearts/LoZ_HC_003.png",
-        "imageWidth": 768,
-        "imageHeight": 528,
-        "location": "One screen south of Level 1: The Eagle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-        "conditions": [],
-        "conditionText": "Acquire the Blue or Red Candle",
-        "world": null,
-        "category": null,
-        "description": "From the start screen head right one screen, up three, and left one. Burn the fifth bush from the right using the Candle to reveal a staircase. You can purchase the Blue Candle from many shops, or alternatively you can obtain the Red Candle in Level 7: The Demon.",
-        "sprite": false,
-        "pixelated": true
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/zelda-hearts/LoZ_HC_004.png",
-        "imageWidth": 768,
-        "imageHeight": 528,
-        "location": "Northeastern Sea",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-        "conditions": [],
-        "conditionText": "Acquire the Raft",
-        "world": null,
-        "category": null,
-        "description": "From the start screen head right eight screens, up four, and use the Raft to head up once more. Enter the cave here to claim the Heart Container.",
-        "sprite": false,
-        "pixelated": true
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/zelda-hearts/LoZ_HC_005.png",
-        "imageWidth": 768,
-        "imageHeight": 528,
-        "location": "Eastern Sea",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Heart_Containers#First_Quest",
-        "conditions": [],
-        "conditionText": "Acquire the Stepladder",
-        "world": null,
-        "category": null,
-        "description": "From the start screen head right eight screens and up two. Use the stepladder to climb to the Heart Container in the sea.",
-        "sprite": false,
-        "pixelated": true
+        "id": 13
       }
-    ],
-    "startHearts": 3
+    ]
   },
   {
     "id": "zelda-shards",
+    "gameId": "zelda",
+    "gameTitle": "The Legend of Zelda",
     "title": "The Legend of Zelda — Triforce Shards",
     "titleLogo": "/titles/zelda.webp",
     "navIcon": "/icons/zelda.png",
     "collectionIcon": "/icons/triforce.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "zelda",
-    "gameTitle": "The Legend of Zelda",
+    "triforce": true,
     "labels": {
       "item": "Triforce Shard",
       "itemPlural": "Triforce Shards",
@@ -239,138 +86,41 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 1: The Eagle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_1:_The_Eagle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Zelda broke the Triforce of Wisdom into eight pieces and hid each of them in a different dungeon across Hyrule. Aquamentus guards the first shard in Level 1: The Eagle, and collecting a shard fully heals Link's hearts.",
-        "sprite": true,
-        "pixelated": true
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 2: The Moon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_2:_The_Moon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Dodongo guards the second Triforce Shard in Level 2: The Moon, and returns as a mini-boss of Level 5: The Lizard and Level 7: The Demon.",
-        "sprite": true,
-        "pixelated": true
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 3: The Manji",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_3:_The_Manji",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Manhandla is the third guardian of the Triforce Shard, encountered in Level 3: The Manji. It later appears as a mini-boss of Level 4: The Snake and Level 8: The Lion.",
-        "sprite": true,
-        "pixelated": true
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 4: The Snake",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_4:_The_Snake",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Gleeok guards the fourth Triforce Shard in Level 4: The Snake, where the multi-headed dragon is fought with two heads for the first time.",
-        "sprite": true,
-        "pixelated": true
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 5: The Lizard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_5:_The_Lizard",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Digdogger is the guardian of the fifth Triforce Shard and the final boss of Level 5: The Lizard. Play the Recorder to shrink it before attacking.",
-        "sprite": true,
-        "pixelated": true
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 6: The Dragon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_6:_The_Dragon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Gohma, the crab-like creature, is the final boss of Level 6: The Dragon and guards the sixth Triforce Shard. Shoot an Arrow into its eye to defeat it.",
-        "sprite": true,
-        "pixelated": true
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 7: The Demon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_7:_The_Demon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Aquamentus returns to guard the seventh Triforce Shard in Level 7: The Demon.",
-        "sprite": true,
-        "pixelated": true
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/zelda-shards/Triforce-Shard-LoZ.png",
-        "imageWidth": 30,
-        "imageHeight": 30,
-        "location": "Level 8: The Lion",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Level_8:_The_Lion",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The boss of Level 8: The Lion is Gleeok, who guards the eighth Triforce Shard. With all eight fragments restored, Link forges the Triforce of Wisdom and heads into Death Mountain to destroy Ganon.",
-        "sprite": true,
-        "pixelated": true
+        "id": 8
       }
-    ],
-    "triforce": true
+    ]
   },
   {
     "id": "zelda-items",
+    "gameId": "zelda",
+    "gameTitle": "The Legend of Zelda",
     "title": "The Legend of Zelda — Items",
     "titleLogo": "/titles/zelda.webp",
     "navIcon": "/icons/zelda.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "zelda",
-    "gameTitle": "The Legend of Zelda",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -378,332 +128,84 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/zelda-items/sword.png",
-        "imageWidth": 62,
-        "imageHeight": 115,
-        "location": "Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Sword is the first sword Link can obtain in The Legend of Zelda. It is found in the cave on the Starting Screen, and is given to Link by the Old Man. Inside the cave, the Old Man will say one of the most iconic lines of the series, \"It's dangerous to go alone! Take this.\" It is the weakest sword in the game.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/zelda-items/white-sword.png",
-        "imageWidth": 62,
-        "imageHeight": 129,
-        "location": "White Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#White_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The White Sword is the second obtainable sword in The Legend of Zelda. It can be found in an Overworld cave on top of the waterfall. This screen is just one screen left and one screen up from the Lost Hills. However, Link cannot collect the sword until he has accumulated five Heart Containers. This can actually be done before entering the first Dungeon, and is recommended to do so. The White Sword is slightly stronger than the Wooden Sword.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/zelda-items/magical-sword.png",
-        "imageWidth": 62,
-        "imageHeight": 104,
-        "location": "Magical Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Magical_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Magical Sword is the third and final sword found in The Legend of Zelda. It is the strongest sword in the game, and is capable of killing most Bosses in one to three hits. It is found underneath a grave in the Graveyard. This grave is in the top-right corner screen of the Graveyard, and is in the middle row and second to the left. However, the Old Man there will not give Link the sword until he has accumulated at least 12 Heart Containers.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/zelda-items/wooden-shield.png",
-        "imageWidth": 62,
-        "imageHeight": 68,
-        "location": "Wooden Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Wooden_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Wooden Shield is the default Shield Link will use in The Legend of Zelda. He starts the game with it, and will use it throughout the game unless he buys a Magical Shield. The Wooden Shield can block basics attacks; Octorok rocks, Moblin arrows, etc. However, it cannot block more advanced attacks, e.g. River Zora attacks, Wizzrobe attacks, etc. Also, it cannot be eaten by Like Likes.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/zelda-items/magical-shield.png",
-        "imageWidth": 62,
-        "imageHeight": 68,
-        "location": "Magical Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Magical_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Magical Shield is the best shield available in The Legend of Zelda. It is the only shield upgrade of the game, and replaces the Wooden Shield. The Magical Shield can be obtained by purchasing it in one of the Item Shops found across Hyrule. The Magical Shield can be found on sale for either 160, 130, or 90 Rupees, depending on which shop Link visits. Additionally, the Magical Shield can be eaten by Like-Likes, and if it is, that shield is gone forever. However, Link can always buy another one to replace it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/zelda-items/boomerang.png",
-        "imageWidth": 62,
-        "imageHeight": 70,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Boomerang is found in the first dungeon of The Legend of Zelda, Level 1: The Eagle. It can be used to stun larger enemies, e.g. Moblins, or kill smaller ones, e.g. Keese. It can also be used to collect fallen Rupees, Clocks, or Bombs that are faraway from Link. It will only travel half the screen, which limits its use. The Boomerang is guarded by three Goriyas, which must be killed in order to obtain it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/zelda-items/magical-boomerang.png",
-        "imageWidth": 62,
-        "imageHeight": 63,
-        "location": "Magical Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Magical_Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Magical Boomerang is the first and only upgrade to the Boomerang in The Legend of Zelda. It does everything the Boomerang did, and also will travel the full length of the screen instead of half. It is found in Level 2: The Moon, and is blue in color.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/zelda-items/bomb.png",
-        "imageWidth": 62,
-        "imageHeight": 75,
-        "location": "Bomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Bomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Bombs are one of the most common items in The Legend of Zelda series, making their debut in The Legend of Zelda. They can be obtained by either buying them in shops or collecting them from killed enemies. They can be used to blow up walls, kill enemies, etc. They are needed for the Boss fight against Dodongo; Bombs are the only thing that hurts them. At first, Link can only hold up to eight bombs, but in both Level 5: The Lizard and Level 7: The Demon Link can pay the Old Man 100 Rupees for an upgrade. These upgrades will allow Link to carry up to 12 and 16 Bombs, respectively.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/zelda-items/bow.png",
-        "imageWidth": 62,
-        "imageHeight": 67,
-        "location": "Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Bow is a common item found in most The Legend of Zelda series games. In The Legend of Zelda, the Bow is first found in Level 1: The Eagle, but it cannot be used until Link has purchased the Arrows from an Item Shop. Once Link has purchased them, he can use the Bow. There is no arrow inventory - instead, Link will lose a Rupee every time he shoots an arrow. The Bow is the only item capable of killing Gohma.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 11,
-        "image": "/hearts/zelda-items/silver-arrow.png",
-        "imageWidth": 62,
-        "imageHeight": 137,
-        "location": "Silver Arrow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Silver_Arrow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Silver Arrow is an alternate type of Arrow found in The Legend of Zelda. Its primary use is to defeat Ganon, as it is the only weapon capable of doing so. It is found deep inside Level 9: Death Mountain, and can also be used to kill regular enemies such as a Pols Voice or Keese. Similarly to a regular arrow, using a Silver Arrow will cost Link one rupee per shot.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/zelda-items/candle.png",
-        "imageWidth": 62,
-        "imageHeight": 71,
-        "location": "Candle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Candle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Blue Candle is an item found exclusively in The Legend of Zelda. It is used to either light dark rooms inside a dungeon, burn bushes hiding secret staircases, or even to kill enemies. It is sold by the Merchant in his Item Shop for 60 Rupees. However, it can only be used once per screen. The Red Candle is the only upgrade to the Blue Candle in The Legend of Zelda. It is found deep within Level 7: The Demon, and has the same basic functions as the Blue Candle. The only difference is that the Red Candle can be used unlimited times in each screen, a major upgrade over the one per screen limit the Blue Candle had.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/zelda-items/recorder.png",
-        "imageWidth": 62,
-        "imageHeight": 52,
-        "location": "Recorder",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Recorder",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Recorder is the only musical instrument found in The Legend of Zelda. It is found inside Level 5: The Lizard, and has three uses. Firstly, it is required to kill Digdogger, as it is the only item that can harm it while it's in its original form. Secondly, the Recorder is used to reveal the entrance to Level 7: The Demon. Lastly, if played in the Overworld, it will transport Link to the entrance of a dungeon that he has completed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/zelda-items/letter.png",
-        "imageWidth": 62,
-        "imageHeight": 78,
-        "location": "Letter",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Letter",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Letter is an optional item found in The Legend of Zelda. It is given to Link by the Old Man in a specific cave found up a staircase northeast of the Lost Hills. The Old Man will tell Link to \"show it to the Old Woman\". If Link does so, the Old Woman will start selling potion at her Potion Shops. Although optional, completing this mini-quest can turn out to be very beneficial to Link, as the potions will restore all of Link's hearts. In the Second Quest it is not found in the same location.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/zelda-items/magical-rod.png",
-        "imageWidth": 62,
-        "imageHeight": 126,
-        "location": "Magical Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Magical_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Magical Rod is an optional item found in The Legend of Zelda. It is basically a rod that will propel a beam that can harm enemies. It is especially useful against enemies that are best attacked from afar, e.g. Wizzrobes, Wallmasters. It has the same attack power as a White Sword attack, but Link does not need to have full health in order to shoot a beam, unlike the White Sword. The Magical Rod is found deep inside Level 6: The Dragon. The Magical Rod can also be used against specific Bosses, including Digdogger, Aquamentus, and Gleeok.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/zelda-items/raft.png",
-        "imageWidth": 62,
-        "imageHeight": 64,
-        "location": "Raft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Raft",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Raft is an item found exclusively in The Legend of Zelda. It is found deep inside Level 3: The Manji, and can be used to cross large bodies of water. Only two places in The Legend of Zelda require the Raft to reach. The first is the fourth dungeon, The Snake, and the second is a secret cave where the Old Man will offer Link a Heart Container and a 2nd Potion. Link can only take one, and the Heart Container is the obvious choice.",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/zelda-items/book-of-magic.png",
-        "imageWidth": 62,
-        "imageHeight": 69,
-        "location": "Book of Magic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Book_of_Magic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Book of Magic is an item found exclusively in The Legend of Zelda. It is actually an upgrade to the Magical Rod, and is found deep within Level 8: The Lion. The Book of Magic upgrades the Magical Rod so that its beam will act like a beam of fire. Whenever it comes into contact with something, it will now burst into flames, which can light rooms and harm enemies. This upgrade essentially makes the Red Candle useless, as the Magical Rod now does what it can, but much more efficiently.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/zelda-items/blue-ring.png",
-        "imageWidth": 62,
-        "imageHeight": 73,
-        "location": "Blue Ring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Blue_Ring",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Blue Ring is a tunic upgrade found exclusively in The Legend of Zelda. It will cut all damage taken by Link in half, so he can now sustain double the damage. It also changes the color of Link's tunic, from green to white. It can be purchased in an Item Shop for 250 Rupees, easily the most expensive item in the game.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/zelda-items/red-ring.png",
-        "imageWidth": 62,
-        "imageHeight": 73,
-        "location": "Red Ring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Red_Ring",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Red Ring is the second and final tunic upgrade available in The Legend of Zelda. The Red Ring will reduce the damage taken by Link by a half of the Blue Ring, or a quarter of Link's original tunic. It is completely optional, but is very useful against the tougher enemies. It is found deep inside Level 9: Death Mountain. Also, it will change the color of Link's tunic into a brownish-reddish color.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/zelda-items/stepladder.png",
-        "imageWidth": 62,
-        "imageHeight": 62,
-        "location": "Stepladder",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Stepladder",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Stepladder is very similar to the Raft, and is found exclusively in The Legend of Zelda. It can be used to cross short gaps that can be found throughout the Overworld and Dungeons. It is the only item that can be used to cross these gaps, and thus is required to complete the game. It is found deep inside the fourth dungeon of the game, The Snake.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/zelda-items/magical-key.png",
-        "imageWidth": 62,
-        "imageHeight": 70,
-        "location": "Magical Key",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Magical_Key",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Magical Key acts as the master key in The Legend of Zelda. It can be used to unlock any Locked Door that Link may come across in the dungeons of the game. It makes Small Keys useless, as it does exactly what they do but while having unlimited uses. It is found inside Level 8: The Lion, along with the Book of Magic.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/zelda-items/power-bracelet.png",
-        "imageWidth": 62,
-        "imageHeight": 69,
-        "location": "Power Bracelet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Legend_of_Zelda_Items#Power_Bracelet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Power Bracelet is a completely optional item found in The Legend of Zelda. It can be found underneath an Armos statue east of the Graveyard. It can be used to move certain snail-like rocks found in the Overworld, revealing a staircase. At the bottom of these staircases, the Old Man will stand beside three more staircases, and tell Link to take anyone he wants. This is the lone warping system of the game, and is completely optional.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       }
     ]
   },
   {
     "id": "alttp-heartpieces",
+    "gameId": "alttp",
+    "gameTitle": "A Link to the Past",
     "title": "A Link to the Past",
     "titleLogo": "/titles/alttp.webp",
     "navIcon": "/icons/alttp.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 4,
     "heartRow": true,
-    "gameId": "alttp",
-    "gameTitle": "A Link to the Past",
+    "worlds": {
+      "light": "Light World",
+      "dark": "Dark World"
+    },
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -711,389 +213,89 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/alttp-heartpieces/heart-01.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lost_Woods_(A_Link_to_the_Past)",
-        "conditions": [],
-        "conditionText": "",
-        "world": "light",
-        "category": null,
-        "description": "Enter the Lost Woods through the entrance north of the Fortune Teller's Hut and proceed northwards until you see the Den of Thieves, a cave in a tree stump. Cut the patch of 3x3 grass directly northeast of the hideout and fall down the hole in the center to grab the first Piece of Heart."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/alttp-heartpieces/heart-02.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_to_the_Past)",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": "light",
-        "category": null,
-        "description": "Go northwest of the Street Merchant, and you should see a well next to a cave. Head up on top of the ledge above them and jump off into the well. Place a Bomb on the cracked wall next to the Treasure Chests and go through the wall to open the chest, gaining the second Piece of Heart."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/alttp-heartpieces/heart-03.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_to_the_Past)",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": "light",
-        "category": null,
-        "description": "Go to northern Kakariko Village and you should see Blind's Hideout, a gray building with a grassy roof, next to Sahasrahla's Cottage. Head inside his hideout, go down the stairs, and bomb the cracked wall directly to the right. Head through this new door and make sure to open the chest to obtain the third Piece of Heart."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/alttp-heartpieces/heart-04.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "15-Second Game",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/15-Second_Game",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": "light",
-        "category": null,
-        "description": "To the south of Kakariko Village you can find the House of Quarreling Brothers, the red-roofed house that extends past the screen. Enter their house and use a bomb on the cracked wall to open the western side of the house. Now exit the house from the left room and talk to the lady, one of two 15-Second Game Operators, and she will tell you to complete the race in under fifteen seconds. To do this, head up and take your first left, then when you get to a fork, take another left. When you reach the sign, go down and you will use a secret jump. After the jump, talk to the male operator to earn the fourth Piece of Heart if you completed the race in 15 seconds or less."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/alttp-heartpieces/heart-05.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Great Swamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Swamp",
-        "conditions": [],
-        "conditionText": "",
-        "world": "light",
-        "category": null,
-        "description": "In the southwest of the Great Swamp, you can find the Swamp Ruins. In the ruins, push the middle block up and then push the right or left block out. After going through the north door, pull the switch on the right. When you exit the ruins now, the water level has fallen and to the west should be the fifth Piece of Heart."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/alttp-heartpieces/heart-06.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Desert of Mystery",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Desert_of_Mystery",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": "light",
-        "category": null,
-        "description": "Enter the cave in the northeast corner of the Desert of Mystery and head up the stairs into the next portion of the cave where Aginah can be found. Here, you will see a crack on the bottom wall. Place a Bomb on the wall to reveal a small chamber. Open the treasure chest and get the sixth Piece of Heart."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/alttp-heartpieces/heart-07.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "West of the Sanctuary",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sanctuary_(A_Link_to_the_Past)",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Acquire the Pegasus Boots",
-        "world": "light",
-        "category": null,
-        "description": "From the Sanctuary, go left one screen, go up onto the cliff, and head right once. You should now be on the Sanctuary screen, but on top of a cliff. Now, use the Pegasus Boots to run into the pile of rocks to reveal a staircase. Head down the stairs and open the chest to obtain the seventh Piece of Heart."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/alttp-heartpieces/heart-08.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Desert of Mystery",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Desert_of_Mystery",
-        "conditions": [
-          "Book of Mudora"
-        ],
-        "conditionText": "Acquire the Book of Mudora",
-        "world": "light",
-        "category": null,
-        "description": "Using the Book of Mudora to enter the Desert Palace, go up and take the left pathway where you'll see a Beamos. Then, you should head up, left, and down a screen. Next, go through the door on the very bottom of the room, then go outside through the southern door. Since you have gone through the western exit, while making sure to stay on the cliff, keep on going south and obtain the eighth Piece of Heart."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/alttp-heartpieces/heart-09.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Zora's Waterfall",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Waterfall",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Acquire Zora's Flippers",
-        "world": "light",
-        "category": null,
-        "description": "After purchasing the Zora's Flippers from King Zora, travel south from the Zora and swim over the first waterfall. Before the second waterfall, turn west and follow the path of shallow water until you reach a grassy cliff. Then, keep continuing west until you reach the ninth Piece of Heart."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/alttp-heartpieces/heart-10.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Acquire Power Glove",
-        "world": "light",
-        "category": null,
-        "description": "Next to the path back to Kakariko Village on Death Mountain is a large ladder. Climb up the ladder, and once you are at the top, go right until you see Spectacle Rock. Below Spectacle Rock, jump off the ledge down to the cave on the right and enter it. Head upstairs and follow the path until you come across the Piece of Heart."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/alttp-heartpieces/heart-11.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Spectacle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Spectacle_Rock",
-        "conditions": [
-          "Magic Mirror"
-        ],
-        "conditionText": "Acquire the Magic Mirror",
-        "world": "dark",
-        "category": null,
-        "description": "On Death Mountain, enter the first Magical Warp Tile that is south of the Tower of Hera. In the Dark World, travel left until you come across the first brown, diamond-like patch and use the Magic Mirror. You should appear on Spectacle Rock where the Piece of Heart is."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/alttp-heartpieces/heart-12.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Near the House of Lumberjacks",
-        "locationUrl": null,
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Acquire the Pegasus Boots",
-        "world": "light",
-        "category": null,
-        "description": "After defeating Agahnim for the first time, you should see a tree that is lighter green than the rest near the House of Lumberjacks. Use the Pegasus Boots to dash into the tree which will uncover a cave entrance in the stump. Enter the stump and go through the door on the right side of the wall after climbing up the stairs to claim the twelfth Piece of Heart."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/alttp-heartpieces/heart-13.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Pyramid of Power",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Pyramid_of_Power",
-        "conditions": [
-          "Reach the Dark World"
-        ],
-        "conditionText": "Reach the Dark World",
-        "world": "dark",
-        "category": null,
-        "description": "When atop the Pyramid of Power in the Dark World, climb down the first set of stairs and then down the stairs on the right. Continue a little to the right and drop off the small ledge down to the next level. Go right and up to find the Piece of Heart."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/alttp-heartpieces/heart-14.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "South of the Haunted Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Haunted_Grove",
-        "conditions": [
-          "Magic Mirror"
-        ],
-        "conditionText": "Acquire the Magic Mirror",
-        "world": "light",
-        "category": null,
-        "description": "In the Dark World, there is a small circle of flowers to the south of the Haunted Grove. Stand near or in the center of these flowers and use the Magic Mirror to warp to the Light World. Enter the cave on the plateau and grab the fourteen Piece of Heart."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/alttp-heartpieces/heart-15.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(A_Link_to_the_Past)",
-        "conditions": [
-          "Magic Mirror",
-          "Zora's Flippers"
-        ],
-        "conditionText": "Acquire the Magic Mirror, Zora's Flippers",
-        "world": "light",
-        "category": null,
-        "description": "In the northwestern corner of the Ice Lake of the Dark World, you will find a large circle of stones surrounding a large patch of shallow water. Stand in the shallow water and use the Magic Mirror to warp to Lake Hylia. You will appear on an island with the fifteen Piece of Heart."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/alttp-heartpieces/heart-16.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Graveyard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(A_Link_to_the_Past)",
-        "conditions": [
-          "Pegasus Boots",
-          "Magic Mirror",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Pegasus Boots, Magic Mirror, Bombs",
-        "world": "light",
-        "category": null,
-        "description": "In the Ghostly Garden in the Dark World, travel to the north side of the garden by either using the Pegasus Boots to break the piled rocks in the area or using the Titan's Mitt to lift the skulls in the northeastern corner of the Ghostly Garden. When you arrive at the north side of the area, you should see a short ladder. Climb up and use the Magic Mirror to warp to the Graveyard. Enter the cave and bomb the northern wall to find the Piece of Heart."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/alttp-heartpieces/heart-17.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Village of Outcasts",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Village_of_Outcasts",
-        "conditions": [
-          "Enough Rupees to play the Game of Chance (30)"
-        ],
-        "conditionText": "Enough Rupees to play the Game of Chance (30)",
-        "world": "dark",
-        "category": null,
-        "description": "In the Village of Outcasts, enter the building with a symbol of a treasure chest on the roof on the west side of the village, being the Game of Chance. Pay the operator 30 Rupees to play the game, only allowing you to open two treasure chests. One of the treasure chests contains a Piece of Heart. You may need to play multiple times and it can be quite costly."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/alttp-heartpieces/heart-18.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Treasure Field",
-        "locationUrl": null,
-        "conditions": [
-          "Enough Rupees to play the Digging Game (80)"
-        ],
-        "conditionText": "Enough Rupees to play the Digging Game (80)",
-        "world": "light",
-        "category": null,
-        "description": "In the same area where the 15-Second Game is located in the Light World, the Treasure Field is found to the south of the Village of Outcasts. Pay the operator 80 Rupees to play the Digging Game where you get to dig up as many treasures as you want in thirty seconds. Once he lends you his shovel for the mini-game, start digging right away. Similarly to the Game of Chance, this Piece of Heart is completely random, so you may need to play multiple times to dig up the Heart Piece."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/alttp-heartpieces/heart-19.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Base of Death Mountain (Dark World)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Hookshot",
-          "Magic Cape"
-        ],
-        "conditionText": "Acquire the Hookshot, Magic Cape",
-        "world": "dark",
-        "category": null,
-        "description": "In the Dark World, travel south of the Item Shop east of the Skeleton Forest to the base of Death Mountain. Nearby, while you can see the Piece of Heart on the ledge, you cannot access it. Enter the cave and follow the path, while defeating the Hardhat Beetles and avoiding the Bumper, and climb up the stairs to the second floor. You will see a hole that you cannot travel across without the Hookshot. Use the Hookshot to grapple onto one of the skulls and cross the hole. Now head south until you are stopped by a Bumper blocking the way forward. You should use the Magic Cape to turn invisible and walk through it. Keep going south until you come across the end of the cave. Exit the cave to get the nineteenth Piece of Heart."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/alttp-heartpieces/heart-20.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Stake Garden",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Stake_Garden",
-        "conditions": [
-          "Titan's Mitt",
-          "Magic Hammer"
-        ],
-        "conditionText": "Acquire the Titan's Mitt, Magic Hammer",
-        "world": "dark",
-        "category": null,
-        "description": "To the east of the Village of Outcasts you can find the Stake Garden. While it is blocked by the dark stones, you can use the Titan's Mitt to lift them up. Afterwards, there are 22 purple stakes in the garden that need to be pounded with the Magic Hammer, the order in which is done so does not matter. Once they are all pounded, the stump below the stakes will disappear and reveal an entrance to a cave. Once you have gone into the cave, you will find a Piece of Heart."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/alttp-heartpieces/heart-21.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Swamp_of_Evil",
-        "conditions": [
-          "Titan's Mitt",
-          "Flute"
-        ],
-        "conditionText": "Acquire the Titan's Mitt, Flute",
-        "world": "dark",
-        "category": null,
-        "description": "Use the Flute to warp to Location 6, the Desert of Mystery, and then lift the heavy rock with the Titan's Mitt on your right to reveal a Magical Warp Tile. Warp to the Swamp of Evil through the tile and jump of the ledge, making your way north until you see a similar structure to the entrance to Misery Mire. This building is west of the dungeon. Once inside, avoid the Sparks and go down the stairs, making your way to the block puzzle at the end of the room. In order to get the Piece of Heart, you need to push the block in the bottom left corner to the left and then push the one to the right of the first block to the right. Push the one on the lower left hand side upwards and push the block blocking the chest to the left. There are two treasure chests, open the one on the left to obtain the Piece of Heart."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/alttp-heartpieces/heart-22.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Desert of Mystery",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Desert_of_Mystery",
-        "conditions": [
-          "Titan's Mitt",
-          "Flute",
-          "Magic Mirror"
-        ],
-        "conditionText": "Acquire the Titan's Mitt, Flute, Magic Mirror",
-        "world": "light",
-        "category": null,
-        "description": "Using the Flute, warp to Location 6, the Desert of Mystery, and lift the rock to your right to reveal the Magical Warp Tile. Warping to the Swamp of Evil, travel to the far northeast corner of the swamp and enter the little cul-de-sac. Here, use the Magic Mirror to warp back to the Desert of Mystery and lift the boulder to reveal a cave entrance. Head down the stairs and complete the puzzle. If needed, refer to the image. Once you have completed the puzzle, you can obtain the twenty-second Piece of Heart."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/alttp-heartpieces/heart-23.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Magic Mirror",
-          "Power Glove",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Magic Mirror, Power Glove, Bombs",
-        "world": "light",
-        "category": null,
-        "description": "From Turtle Rock in the Dark World, travel west and then south until you reach the first large rock. When you lift it, it reveals a cave entrance. Enter the cave and go north until you come to a gap between the rest of the path. Like in other places, there is an invisible bridge. While you do not need to use the Ether Medallion in order to cross the gap, it will make for an easier time getting across. Make your way across the bridge and bomb the wall. Once through, you will come to a room with three cracked walls. To get the Piece of Heart, bomb the western wall and go to the next room. Finally, exit the cave by going through the door at the bottom. Use the Magic Mirror to warp to the Light World to find the Piece of Heart."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/alttp-heartpieces/heart-24.png",
-        "imageWidth": 500,
-        "imageHeight": 195,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Cane of Somaria",
-          "Quake Medallion",
-          "Magic Mirror"
-        ],
-        "conditionText": "Acquire the Cane of Somaria, Quake Medallion, Magic Mirror",
-        "world": "light",
-        "category": null,
-        "description": "In Turtle Rock, there are two rooms where Link can choose which pipe to take. In the lava-filled room, take the left pipe and go through the door it takes him to. In this room, defeat the two Hokkubokku and continue through the door to the south. Travel west and you should see a door to the south that leads outside. Dodge the Laser Eyes and exit through it. Once outside, you should be on a ledge. Go to the far right side of the ledge, but do not go back inside the dungeon. Instead, use the Magic Mirror to warp back to the Light World and then go inside the cave. In order to go to the next room, defeat the four green Goriyas. Once you have, proceed to the next room where you will find a treasure chest containing the final Piece of Heart."
+        "id": 24
       }
-    ],
-    "worlds": {
-      "light": "Light World",
-      "dark": "Dark World"
-    }
+    ]
   },
   {
     "id": "oot-heartpieces",
+    "gameId": "oot",
+    "gameTitle": "Ocarina of Time",
     "title": "Ocarina of Time",
     "titleLogo": "/titles/oot.webp",
     "navIcon": "/icons/oot.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 4,
     "heartRow": true,
-    "gameId": "oot",
-    "gameTitle": "Ocarina of Time",
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -1101,485 +303,125 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/oot-heartpieces/heart-01.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village - Man on a Roof",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_01%3A_Kakariko_Village_-_Man_on_a_Roof",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Grab a Cucco and take it near the entrance of the Windmill. From there, jump to the north with the Cucco to get over the fence. On the other side, climb up a pair of ladders to get all the way up top, near the Windmill. From the Windmill, grab the Cucco that is here and jump off, gliding down to the building with the purple roof. On the west side of the roof, drop down to find a man sitting and admiring Death Mountain. He is impressed you made it up there and will reward you with a Piece of Heart."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/oot-heartpieces/heart-02.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Graveyard - Under the Gravestone",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_02%3A_Graveyard_-_Under_the_Gravestone",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At nighttime in the Graveyard, pull the grave that is on the second row at the far-right. Inside, open the chest to get the heart piece."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/oot-heartpieces/heart-03.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Graveyard - Grave-Digging Tour",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_03%3A_Graveyard_-_Grave-Digging_Tour",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At nighttime in the Graveyard, speak with Dampé to play the Heart-Pounding Grave-Digging Tour. Link can walk up to one of the buried soil locations and Dampé will offer to dig it up for 10 Rupees. The reward for what is underneath the soil in a location is random. However, in some instances, there is something hard buried underneath the soil and Dampé will ask for additional rupees. Which that itself is random, as sometimes he wants just five rupees, and other times he wants twenty rupees. The Piece of Heart is always found in a soil location that requires Dampé to dig twice, but that location can be any one of the soil locations."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/oot-heartpieces/heart-04.png",
-        "imageWidth": 656,
-        "imageHeight": 225,
-        "location": "Lon Lon Ranch - Storage Shed",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_04%3A_Lon_Lon_Ranch_-_Storage_Shed",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the southwest corner of the Lon Lon Ranch, there is a storage shed. Move the crates that are in the room to creating an opening. Crawl through the small hole to find the piece of heart."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/oot-heartpieces/heart-05.png",
-        "imageWidth": 628,
-        "imageHeight": 225,
-        "location": "Gerudo Valley - Fly with a Cucco",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_05%3A_Gerudo_Valley_-_Fly_with_a_Cucco",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you enter Gerudo Valley, grab a nearby Cucco. South of the bridge, on the west side, there is a flat area with a treasure chest. Glide over and open it get a piece of heart."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/oot-heartpieces/heart-06.png",
-        "imageWidth": 628,
-        "imageHeight": 225,
-        "location": "Gerudo Valley - Behind the Waterfall",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_06%3A_Gerudo_Valley_-_Behind_the_Waterfall",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Grab a Cucco in Gerudo Valley and glide down to the area way below. Land on the west side of the river. Walk north, behind the waterfall. Climb up to the top to find the Piece of Heart."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/oot-heartpieces/heart-07.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia - Fishing Pond",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_07%3A_Lake_Hylia_-_Fishing_Pond",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At Lake Hylia, Link can visiting the Fishing Pond and pay 10 rupees in order to get a Fishing Rod. Generally, a bigger fish can be found in the center of the pond, slightly towards the southeast part of the water. Line yourself up so that you can toss the line at one of the larger Hyrule Bass. When the lure is near them, move it slowly to get the attention of the fish until it bites the line. Once you have a bit from the fish, you want to hold the direction that the fish is swimming. If it is swimming to the left, hold left. If it swims to the right, hold right. Occasionally a fish will jump out of the water. Each time a fish jumps out of the water, it will change the direction that it is swimming. After a while, a fish will tire and you reel it in by pressing ZR. After a fish starting moving again, it will always move in the same direction it was moving, before it had tired. If Link is able to catch a fish that is at least 50cm, the Fishing-Pond Man will reward him with a Piece of Heart."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/oot-heartpieces/heart-08.png",
-        "imageWidth": 633,
-        "imageHeight": 225,
-        "location": "Lost Woods - Play Simon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_08%3A_Lost_Woods_-_Play_Simon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Enter the Lost Woods and take the first right. Drop down below to find a pair of Skull Kids. Stand on the stump and pull out the Fairy Ocarina. They will play some notes, and you have to repeat them. There are three rounds of this game. In the first round they give three notes, and then add a fourth, and fifth. Successfully completing this earns Link a Blue Rupee. The second round starts with four notes and the reward is a Red Rupee. The third rounds begins with six notes and ends with eight notes. Successfully playing it earns Link a Piece of Heart."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/oot-heartpieces/heart-09.png",
-        "imageWidth": 633,
-        "imageHeight": 225,
-        "location": "Lost Woods - Saria's Song",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_09%3A_Lost_Woods_-_Saria%27s_Song",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Enter the Lost Woods and take the first left. Stand on the tree stump and pull out the Fairy Ocarina. Play Saria's Song and the Skull Kid will reward Link with a Piece of Heart."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/oot-heartpieces/heart-10.png",
-        "imageWidth": 682,
-        "imageHeight": 225,
-        "location": "Hyrule Castle Town - Little Richard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_10%3A_Hyrule_Castle_Town_-_Little_Richard",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "This event is triggered after Link shows Zelda's Letter to the guard in Kakariko Village and the guard opens the gate leading to the Death Mountain Trail. Mamamu Yan is upset that her precious dog, Richard has gone missing. At nighttime, when entering Hyrule Castle Town from Hyrule Field, Mamamu Yan can seen up ahead on the right. You can speak to her to find that her dog is lost. She can be found wandering the town at other times. Richard is white-coated dog, usually found running around the back alley at the northwest part of town. Run over and press 'A' to play with the dog. You will know when it is Richard, as the dog will do a 360° twirl before following you. Bring Richard back to Mamamu Yan and she will thank you, rewarding you with a Piece of Heart."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/oot-heartpieces/heart-11.png",
-        "imageWidth": 646,
-        "imageHeight": 225,
-        "location": "Goron City - Goron Vase",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_11%3A_Goron_City_-_Goron_Vase",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After meeting Darunia, Link can use the torch in his chamber to light a Deku Stick. Use the flame to light the torches that are in the main part of Goron City. Lighting all of the torches causes the large Goron Vase to start spinning. On the second floor of Goron City there is a Bomb Flower. Link will need to have acquired the Goron Bracelet in order to lift it. If Link grabs the bomb flower, runs over and tosses it so it lands in the vase, the vase will spin around. If it stops with the smile face facing you, a Piece of Heart will fall out. This can be achieved with a Bomb Flower, but the timing is really precise. This becomes far easier after acquiring the Bomb Bag from Dodongo Cavern."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/oot-heartpieces/heart-12.png",
-        "imageWidth": 605,
-        "imageHeight": 225,
-        "location": "Death Mountain Crater - Business Scrub",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_12%3A_Death_Mountain_Crater_-_Business_Scrub",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After entering the Death Mountain Crater, run to the left and drop down to find a Business Scrub. Defeat the scrub and purchase the Piece of Heart for 100 rupees. Note that Link will burn up while in the crater. However, if he is low on hearts, once he purchases the Piece of Heart, his health will be fully replenished."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/oot-heartpieces/heart-13.png",
-        "imageWidth": 605,
-        "imageHeight": 225,
-        "location": "Death Mountain Crater - Climb Down",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_13%3A_Death_Mountain_Crater_-_Climb_Down",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Near the center of the Death Mountain Crater, there is a grating that Link is able to climb down, or simply fall down to the ledge. The piece of heart is located right there. As a child, Link will lose health because of the heat, but as soon as he gets the piece of heart, his health will be fully replenished. Alternatively, this heart can be gotten when Link is an adult. If Link plans a Magic Bean at the Fresh Soil at the north part of the crater, as an adult, the bean leaf will take Link right to this heart piece."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/oot-heartpieces/heart-14.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village - Owl Ride",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_14%3A_Kakariko_Village_-_Owl_Ride",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "From the top of Death Mountain, speak with Kaepora Gaebora and ride the owl back down to Kakarko Village. Link will appear on top of the blue roof of the building at south part of town. If he looks to the south, there is a piece of heart on the small red roof. Alternatively, Link can get this heart piece as an adult by using the Hookshot to grapple onto some vines just east of the house, and then jump onto the roof."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/oot-heartpieces/heart-15.png",
-        "imageWidth": 682,
-        "imageHeight": 225,
-        "location": "Hyrule Castle Town - Bombchu Bowling",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_15%3A_Hyrule_Castle_Town_-_Bombchu_Bowling",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After completing Dodongo Cavern, the Bombchu Bowling Alley will open up in Castle Town. Play and win the game three times to get the piece of heart. The difficulty will increase each time. The first time, Link will get Bombchus, then an upgraded Bomb Bag, and then the heart piece."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/oot-heartpieces/heart-16.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River - Cucco Ride",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_16%3A_Zora_River_-_Cucco_Ride",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Near the entrance of the Zora River, Link will find a Bean Seller. Right behind him is a gate, and on the other side of it, there is a Cucco. Grab the Cucco and carry it all the way to the end of Zora River, by the entrance to Zora Domain. When passing over the river at one point you'll have to toss the cucco up and then climb up. At the end of the river, glide with the cucco to the piece of heart on the ledge."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/oot-heartpieces/heart-17.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River - Two Cuccos",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_17%3A_Zora_River_-_Two_Cuccos",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the center of Zora River, a piece of heart can be seen on a higher ledge. Just like the previous heart piece, this requires a Cucco, or two rather. Grab the same cucco from near the entrance of Zora River and this time carry it halfway up the river. Once you pass the halfway point of the river, along the south part of the area, jump and glide westward with the cucco to reach a platform that has some vines up ahead. Climb the vines and then jump across the gap to the south to find a Secret Grotto. Inside there is a second Cucco. Grab it and leave the Grotto. Use this second Cucco to glide to the heart piece found in the center of Zora River."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/oot-heartpieces/heart-18.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora Domain - Light Torches",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_18%3A_Zora_Domain_-_Light_Torches",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In King Zoras chamber, use one of the torches to light a Deku Stick on fire. Light a number of torches as you head down the stairs, around the corner, and into the shallow water. The Deku Stick will burn up after a while. To avoid that, put the stick away and pull it back out. Continue lighting torches until you light the two behind the waterfall, causing a chest to appear that contains the piece of heart."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/oot-heartpieces/heart-19.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village - Windmill",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_19%3A_Kakariko_Village_-_Windmill",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the Graveyard, pull back the gravestone that is the first one on the left, at the north part of the map With the gravestone pulled back, the entrance to the Tomb of Gravekeeper Dampé is open, and inside you'll find Dampé. Speak with him and follow him through to the end to get the Hookshot. Use the Hookshot on the target and exit to find yourself within the Windmill. Carefully jump over and collect the heart piece on the higher ledge."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/oot-heartpieces/heart-20.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Graveyard - Dampé's Tomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_20%3A_Graveyard_-_Damp%C3%A9%27s_Tomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After acquiring the Hookshot, return to the Tomb of Gravekeeper Dampé. You can race him through the maze once again, this time you are being timed. This time through there are additional obstacles, such as a ReDead. Complete the race within one minute and get the piece of heart."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/oot-heartpieces/heart-21.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village - Gold Skulltulas",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_21%3A_Kakariko_Village_-_Gold_Skulltulas",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After collecting 50 Gold Skulltulas, return to the House of Skulltula and you will be rewarded with a piece of heart."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/oot-heartpieces/heart-22.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Graveyard - Magic Bean Leaf",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_22%3A_Graveyard_-_Magic_Bean_Leaf",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As a child, plant a Magic Bean in the Fresh Soil on the left side of the graveyard. Return as an adult and ride the bean leaf up and collect the heart piece."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/oot-heartpieces/heart-23.png",
-        "imageWidth": 508,
-        "imageHeight": 225,
-        "location": "Death Mountain Trail - Magic Bean Leaf",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_23%3A_Death_Mountain_Trail_-_Magic_Bean_Leaf",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As a child, plant a Magic Bean in the Fresh Soil just outside of Dodongo Cavern. Return as an adult and ride the bean leaf up and collect the heart piece."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/oot-heartpieces/heart-24.png",
-        "imageWidth": 692,
-        "imageHeight": 225,
-        "location": "Hyrule Field - Fairy Thought Business Scrub",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_24%3A_Hyrule_Field_-_Fairy_Thought_Business_Scrub",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just east of Hyrule Castle Town, north of the river, there is a Secret Grotto. It can be opened up using a Bomb. As an adult, just north of the grotto there is a Fairy Thought that mentions the secret password is 'Sell somethin', will ya?' If you enter the grotto and tell the Business Scrub the secret, he mentions he had a secret item but just sold it. Return to this grotto as a child and tell the secret to the scrub. Purchase the heart piece for 100 rupees."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/oot-heartpieces/heart-25.png",
-        "imageWidth": 692,
-        "imageHeight": 225,
-        "location": "Hyrule Field - Fairy Thought Treasure Chest",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_25%3A_Hyrule_Field_-_Fairy_Thought_Treasure_Chest",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Northwest of Lon Lon Ranch there are some higher plateaus. Underneath the plateau as an adult, there is an already opened treasure chest. Just next to the chest there is a Fairy Thought that Link can read, and it gives a hint of a secret. Return here as a child and open the chest to get a Piece of Heart."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/oot-heartpieces/heart-26.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River - Frog Song of Storms",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_26%3A_Zora_River_-_Frog_Song_of_Storms",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As a child, around halfway through the Zora River, against the northern wall, you'll find a frog sitting on a broken tree stump. Walk over and pull out the Ocarina, causing four other frogs to join. Play the Song of Storms and the frogs will reward Link with a piece of heart."
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/oot-heartpieces/heart-27.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River - Frog Ocarina Songs",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_27%3A_Zora_River_-_Frog_Ocarina_Songs",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As a child, make your way over to the frogs again at the north end of Zora River. Play the other five fixed, non-warp Ocarina songs - Zelda's Lullaby, Saria's Song, Epona's Song, Sun's Song, and the Song of Time. Each time you play, one of the frogs will grow in size. Furthermore, each time Link will be rewarded with some rupees in escalating value. Link will earn, 5, 10, 15, 20, and then 30 rupees, for a total of 80 rupees. After all five frogs have grown into the Fabulous Five Froggish Tenors, Link is then able to play a mini-game. An insect will appear above one of the frogs and Link will need to play the corresponding note. With default controls the two frogs at the back are represented by the L and R buttons, where as the three in the front are represented by Y, X and A. You have to be fairly quick, as well as accurate. If you successfully clear it in time, you'll be rewarded with a Piece of Heart."
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/oot-heartpieces/heart-28.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia - Magic Bean Leaf",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_28%3A_Lake_Hylia_-_Magic_Bean_Leaf",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As a child, plant a Magic Bean near the Lakeside Laboratory. Return as an adult and ride the bean up and jump on top of the room. Climb up to the very top of the structure to find the piece of heart."
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/oot-heartpieces/heart-29.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia - Gold Scale Dive",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_29%3A_Lake_Hylia_-_Gold_Scale_Dive",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Link will first need to acquire the Gold Scale from the Fishing Hole. He can reach the Fishing Hole by riding the magic bean plant or playing the Scarecrow Song near the Fishing Hole. Alternatively, after clearing the Water Temple, Link can just swim to the fishing hole. Enter the Lakeside Laboratory and jump into the water. Dive to the very bottom with the gold scale. Exit the water and speak with the Lake Scientist and they'll award you with a piece of heart."
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/oot-heartpieces/heart-30.png",
-        "imageWidth": 623,
-        "imageHeight": 225,
-        "location": "Death Mountain Crater - Magic Bean Leaf",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_30%3A_Death_Mountain_Crater_-_Magic_Bean_Leaf",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After learning the Bolero of Fire, return to the Death Mountain Crater as a child and plant a Magic Bean in the Fresh Soil. Ride the bean plant up to the heart piece."
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/oot-heartpieces/heart-31.png",
-        "imageWidth": 626,
-        "imageHeight": 225,
-        "location": "Zora Fountain - Ice Blocks",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_31%3A_Zora_Fountain_-_Ice_Blocks",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In Zora Fountain, there are a series of ice blocks floating on the water to the east. Jump from block to block, eventually reaching the piece of heart."
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/oot-heartpieces/heart-32.png",
-        "imageWidth": 626,
-        "imageHeight": 225,
-        "location": "Zora Fountain - Bottom of the Lake",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_32%3A_Zora_Fountain_-_Bottom_of_the_Lake",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After acquiring the Iron Boots from the Ice Cavern, put them on while in the Zora Fountain. Link can sink to the bottom to the sea where he'll find the heart piece. Link will lose health unless he is wearing the Zora Tunic, so either move quickly, or get the Zora Tunic from King Zora first."
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/oot-heartpieces/heart-33.png",
-        "imageWidth": 682,
-        "imageHeight": 225,
-        "location": "Hyrule Castle Town - Treasure-Chest Shop",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_33%3A_Hyrule_Castle_Town_-_Treasure-Chest_Shop",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At nighttime as a child, the Treasure-Chest Shop is open, found at the far west end of Hyrule Castle Town in the back alley. Link can pay the Treasure-Chest Shopkeeper to play and he'll be given a Small Key. Link needs to open five consecutive chests that have a small key in order to win. Normally this would be a 1 in 32 chance to win. However, if Link wears the Lenses of Truth, he can see what is inside the chest before opening it. In the final room, open the chest to get the Piece of Heart."
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/oot-heartpieces/heart-34.png",
-        "imageWidth": 675,
-        "imageHeight": 225,
-        "location": "Gerudo Fortress - Treasure Chest",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_34%3A_Gerudo_Fortress_-_Treasure_Chest",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After acquiring the Gerudo Pass, Link can freely navigate the Gerudo Fortress. Link can use the Longshot to reach the vines up by the jail cell. From there, he can jump off to the east, landing on the higher level. From here he can enter the first door and take a left. This leads back to a long ladder that link can climb up. From here, use the Longshot onto the Treasure Chest and open it to get a Piece of Heart. There is an alternative way of reaching this higher level from a different direction by playing the Scarecrow Song and summoning Pierre."
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/oot-heartpieces/heart-35.png",
-        "imageWidth": 675,
-        "imageHeight": 225,
-        "location": "Gerudo Fortress - Horseback Riding",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_35%3A_Gerudo_Fortress_-_Horseback_Riding",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After acquiring the Gerudo Pass, head to the Horseback Archery at the back of Gerudo Fortress. With Epona near by, speak with the Horseback-Archery Attendant and pay her 30 rupees to play. You need to score at least 750 points to earn the Piece of Heart. Shoot the pots to get 100 points, as well as the bullseye to get 100 points. On the circular targets, you can get 60points and 30points, for hitting the two outer rings."
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/oot-heartpieces/heart-36.png",
-        "imageWidth": 679,
-        "imageHeight": 225,
-        "location": "Evil Desert Colossus - Magic Bean Leaf",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Heart_Pieces#Heart_Piece_36%3A_Evil_Desert_Colossus_-_Magic_Bean_Leaf",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As a child just outside of the Spirit Temple, plant a Magic Bean in the Fresh Soil. Return and ride the bean plant. It will take some time as it moves around the desert, but eventually comes to the archway that is right in front of the Spirit Temple. Jump over and collect the piece of heart."
+        "id": 36
       }
     ]
   },
   {
     "id": "oot-skulltulas",
+    "gameId": "oot",
+    "gameTitle": "Ocarina of Time",
     "title": "Ocarina of Time — Gold Skulltulas",
     "titleLogo": "/titles/oot.webp",
     "navIcon": "/icons/oot.png",
     "collectionIcon": "/icons/skulltula.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "oot",
-    "gameTitle": "Ocarina of Time",
     "labels": {
       "item": "Gold Skulltula",
       "itemPlural": "Gold Skulltulas",
@@ -1587,1317 +429,317 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/oot-skulltulas/skulltula-001.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Great Deku Tree (3F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Great_Deku_Tree_%28Gold_Skulltulas_1-4%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in the same room as the Compass. Raise the platforms and jump over to the area to the left."
-      },
-      {
-        "id": 2,
-        "image": "/hearts/oot-skulltulas/skulltula-002.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Great Deku Tree (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Great_Deku_Tree_%28Gold_Skulltulas_1-4%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you break the spider web and reach the basement, turn around and look at the vines. Shoot the skulltula with the Fairy Slingshot"
-      },
-      {
-        "id": 3,
-        "image": "/hearts/oot-skulltulas/skulltula-003.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Great Deku Tree (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Great_Deku_Tree_%28Gold_Skulltulas_1-4%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After breaking the web and reaching the basement, the Skulltula can be found along the north wall"
-      },
-      {
-        "id": 4,
-        "image": "/hearts/oot-skulltulas/skulltula-004.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Great Deku Tree (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Great_Deku_Tree_%28Gold_Skulltulas_1-4%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the room with the Gohma Larva, burn the web to the northwest and shoot the skulltula on the vines."
-      },
-      {
-        "id": 5,
-        "image": "/hearts/oot-skulltulas/skulltula-005.png",
-        "imageWidth": 682,
-        "imageHeight": 225,
-        "location": "Hyrule Castle Town (Guard House)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Hyrule_Castle_%28Gold_Skulltulas_5-6%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in the Guard House, which is the first building on the right when entering Hyrule Castle Town. Roll into the crate to find the Skulltula."
-      },
-      {
-        "id": 6,
-        "image": "/hearts/oot-skulltulas/skulltula-006.png",
-        "imageWidth": 564,
-        "imageHeight": 225,
-        "location": "Hyrule Castle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Hyrule_Castle_%28Gold_Skulltulas_5-6%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "When sneaking into Hyrule Castle, there is a tree along the west side of the castle. Roll into the tree to get a Skulltula to fall out."
-      },
-      {
-        "id": 7,
-        "image": "/hearts/oot-skulltulas/skulltula-007.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Graveyard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltulas_7-12%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Drop a Bug into the Fresh Soil. There is a bug underneath the rock, just to the right when you enter the Graveyard. Alternatively, you can Find Bugs in Hyrule Field."
-      },
-      {
-        "id": 8,
-        "image": "/hearts/oot-skulltulas/skulltula-008.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltulas_7-12%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Roll into the tree found near the entrance of Kakariko Village"
-      },
-      {
-        "id": 9,
-        "image": "/hearts/oot-skulltulas/skulltula-009.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltulas_7-12%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found at nighttime next to the House of Skulltula"
-      },
-      {
-        "id": 10,
-        "image": "/hearts/oot-skulltulas/skulltula-010.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village (Child Only)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltulas_7-12%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Located on the higher ledge of the construction site at the south part of town."
-      },
-      {
-        "id": 11,
-        "image": "/hearts/oot-skulltulas/skulltula-011.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltulas_7-12%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the ladder leading up to the massive watch tower in the center of town."
-      },
-      {
-        "id": 12,
-        "image": "/hearts/oot-skulltulas/skulltula-012.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltulas_7-12%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Behind the house located at the northwest part of town."
-      },
-      {
-        "id": 13,
-        "image": "/hearts/oot-skulltulas/skulltula-013.png",
-        "imageWidth": 656,
-        "imageHeight": 225,
-        "location": "Lon Lon Ranch",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lon_Lon_Ranch_%28Gold_Skulltula_13%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "When you first enter the ranch, turn left immediate and walk around the building. Roll into the tree to get the skulltula."
-      },
-      {
-        "id": 14,
-        "image": "/hearts/oot-skulltulas/skulltula-014.png",
-        "imageWidth": 628,
-        "imageHeight": 225,
-        "location": "Gerudo Valley",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Gerudo_Valley_%28Gold_Skulltula_14%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Use a Cucco to glide down to the bottom of the area, on the west side of the river. There is some Fresh Soil. Drop a Bug into the soil to get the Skulltula."
-      },
-      {
-        "id": 15,
-        "image": "/hearts/oot-skulltulas/skulltula-015.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lake_Hylia_%28Gold_Skulltulas_15-16%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Next to the Lakeside Laboratory there is some Fresh Soil. Drop a Bug into the soil to get the skulltula."
-      },
-      {
-        "id": 16,
-        "image": "/hearts/oot-skulltulas/skulltula-016.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lake_Hylia_%28Gold_Skulltulas_15-16%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the far southwest corner of the lake, crawl through the small hole to find the skulltula."
-      },
-      {
-        "id": 17,
-        "image": "/hearts/oot-skulltulas/skulltula-017.png",
-        "imageWidth": 692,
-        "imageHeight": 225,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Hyrule_Field_%28Gold_Skulltula_17%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "There is a tree almost directly in the middle between Lon Lon Ranch and the entrance to Kokiri Forest. Roll into this tree and a Gold Skulltula will drop out."
-      },
-      {
-        "id": 18,
-        "image": "/hearts/oot-skulltulas/skulltula-018.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Kokiri Forest",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kokiri_Forest_%28Gold_Skulltulas_18-19%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Behind the Know-It-All Brothers' house, at the west side of the map."
-      },
-      {
-        "id": 19,
-        "image": "/hearts/oot-skulltulas/skulltula-019.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Kokiri Forest (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kokiri_Forest_%28Gold_Skulltulas_18-19%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Drop a Bug in the Fresh Soil, just east of the Kokiri Shop"
-      },
-      {
-        "id": 20,
-        "image": "/hearts/oot-skulltulas/skulltula-020.png",
-        "imageWidth": 633,
-        "imageHeight": 225,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lost_Woods_%28Gold_Skulltulas_20-21%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "From the Kokiri Forest entrance, take a left and then another left. Drop a Bug in the Fresh Soil."
-      },
-      {
-        "id": 21,
-        "image": "/hearts/oot-skulltulas/skulltula-021.png",
-        "imageWidth": 633,
-        "imageHeight": 225,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lost_Woods_%28Gold_Skulltulas_20-21%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "From the Kokiri Forest entrance, take a right, left, right, left, and then left. Behind the Business Scrub on the right, there is some Fresh Soil. Drop a Bug to get the skulltula."
-      },
-      {
-        "id": 22,
-        "image": "/hearts/oot-skulltulas/skulltula-022.png",
-        "imageWidth": 508,
-        "imageHeight": 225,
-        "location": "Death Mountain Trail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Dodongo_Cavern_%28Gold_Skulltulas_22-26%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just outside of Dodongo Cavern, there is some Fresh Soil. Drop a bug into the soil to get the skulltula"
-      },
-      {
-        "id": 23,
-        "image": "/hearts/oot-skulltulas/skulltula-023.png",
-        "imageWidth": 654,
-        "imageHeight": 225,
-        "location": "Dodongo Cavern (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Dodongo_Cavern_%28Gold_Skulltulas_22-26%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the main chamber, take the path to the southeast. In the hallway, there is a wall to the south that can be be bombed. If one of the Baby Dodongo is defeated near the wall, its body will blowup the wall. The Skulltula is then found on the wall."
-      },
-      {
-        "id": 24,
-        "image": "/hearts/oot-skulltulas/skulltula-024.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Dodongo Cavern (2F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Dodongo_Cavern_%28Gold_Skulltulas_22-26%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the west side of the dungeon, after using a Bomb Flower to blowup and create a massive staircase, climb up and walk around. At the south end of the room up on the fencing, there is a gold skulltula."
-      },
-      {
-        "id": 25,
-        "image": "/hearts/oot-skulltulas/skulltula-025.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Dodongo Cavern (2F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Dodongo_Cavern_%28Gold_Skulltulas_22-26%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the upper floor in the main chamber, there is a boulder at the northeast that can be blown up with bombs. Inside the room, there are two Dodongos that are guarding the skulltula."
-      },
-      {
-        "id": 26,
-        "image": "/hearts/oot-skulltulas/skulltula-026.png",
-        "imageWidth": 654,
-        "imageHeight": 225,
-        "location": "Dodongo Cavern (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Dodongo_Cavern_%28Gold_Skulltulas_22-26%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just before the boss room, at the far northwest end of the dungeon, there is a wall that can be blown up with a bomb. Inside, the skulltula is hiding behind the Armos statue."
-      },
-      {
-        "id": 27,
-        "image": "/hearts/oot-skulltulas/skulltula-027.png",
-        "imageWidth": 508,
-        "imageHeight": 225,
-        "location": "Death Mountain Trail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Death_Mountain_%28Gold_Skulltulas_27-29%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just south of Dodongo Cavern on the path heading back to Kakariko Village, there are some boulders on the east side. Use a Bomb to blast them and find the Skulltula behind."
-      },
-      {
-        "id": 28,
-        "image": "/hearts/oot-skulltulas/skulltula-028.png",
-        "imageWidth": 646,
-        "imageHeight": 225,
-        "location": "Goron City",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Death_Mountain_%28Gold_Skulltulas_27-29%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In Goron City on the top floor, either blast the rocks or walk across the narrow bridge to reach the northwest part of the area. Here there is a maze of blocks that can be blown up with bombs, beginning with the one on the right. In the back of this cave, there is a wooden crate. Roll into the crate to find the skulltula"
-      },
-      {
-        "id": 29,
-        "image": "/hearts/oot-skulltulas/skulltula-029.png",
-        "imageWidth": 605,
-        "imageHeight": 225,
-        "location": "Death Mountain Crater",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Death_Mountain_%28Gold_Skulltulas_27-29%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you enter the Death Mountain Crater, walk forward and to the left there are two wooden crates. Roll into the further crate to find the Gold Skulltula."
-      },
-      {
-        "id": 30,
-        "image": "/hearts/oot-skulltulas/skulltula-030.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_River_and_Fountain_%28Gold_Skulltulas_30-32%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Near the entrance of the Zora River, drop a Bug in the Fresh Soil near the Bean Seller"
-      },
-      {
-        "id": 31,
-        "image": "/hearts/oot-skulltulas/skulltula-031.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_River_and_Fountain_%28Gold_Skulltulas_30-32%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Right near the waterfall that leads to Zora Domain. Drop down below and at nighttime a Skulltula is against the wall"
-      },
-      {
-        "id": 32,
-        "image": "/hearts/oot-skulltulas/skulltula-032.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Zora Fountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_River_and_Fountain_%28Gold_Skulltulas_30-32%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Roll into the tree located at the south end of the Zora Fountain"
-      },
-      {
-        "id": 33,
-        "image": "/hearts/oot-skulltulas/skulltula-033.png",
-        "imageWidth": 681,
-        "imageHeight": 225,
-        "location": "Lord Jabu-Jabu's Belly (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lord_Jabu-Jabu%27s_Belly_%28Gold_Skulltulas_33-36%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Step on the floor switch to raise the water. Climb the vines to get the skulltula"
-      },
-      {
-        "id": 34,
-        "image": "/hearts/oot-skulltulas/skulltula-034.png",
-        "imageWidth": 681,
-        "imageHeight": 225,
-        "location": "Lord Jabu-Jabu's Belly (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lord_Jabu-Jabu%27s_Belly_%28Gold_Skulltulas_33-36%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After falling down the hole after removing the green tentacle, the skulltula is on the wall. Use the Boomerang to defeat it."
-      },
-      {
-        "id": 35,
-        "image": "/hearts/oot-skulltulas/skulltula-035.png",
-        "imageWidth": 681,
-        "imageHeight": 225,
-        "location": "Lord Jabu-Jabu's Belly (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lord_Jabu-Jabu%27s_Belly_%28Gold_Skulltulas_33-36%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Right next to the previous skulltula. It is located up above in the room just before battling the Big Octo"
-      },
-      {
-        "id": 36,
-        "image": "/hearts/oot-skulltulas/skulltula-036.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Lord Jabu-Jabu's Belly (2F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lord_Jabu-Jabu%27s_Belly_%28Gold_Skulltulas_33-36%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Two rooms before the battle with Barinade, the Skulltula is on the vines and it's impossible to miss"
-      },
-      {
-        "id": 37,
-        "image": "/hearts/oot-skulltulas/skulltula-037.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Zora Fountain (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_Fountain_%28Gold_Skulltulas_37%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Immediately after completing Jabu-Jabu's Belly and back at Zora Fountain, the gold skulltula can be found against the southwest wall at nighttime. Use the boomerang to reach it."
-      },
-      {
-        "id": 38,
-        "image": "/hearts/oot-skulltulas/skulltula-038.png",
-        "imageWidth": 656,
-        "imageHeight": 225,
-        "location": "Lon Lon Ranch (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lon_Lon_Ranch_%28Gold_Skulltulas_38-39%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Upon entering the ranch, head forward and look up on the left. On the outside of the window at night a skulltula can be heard crawling around."
-      },
-      {
-        "id": 39,
-        "image": "/hearts/oot-skulltulas/skulltula-039.png",
-        "imageWidth": 656,
-        "imageHeight": 225,
-        "location": "Lon Lon Ranch (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lon_Lon_Ranch_%28Gold_Skulltulas_38-39%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the storage shed at the southwest part of the ranch. At nighttime a skulltula can be seen crawling on the vines. Use the boomerang to defeat the skulltula."
-      },
-      {
-        "id": 40,
-        "image": "/hearts/oot-skulltulas/skulltula-040.png",
-        "imageWidth": 628,
-        "imageHeight": 225,
-        "location": "Gerudo Valley (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Gerudo_Valley_%28Gold_Skulltula_40%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you enter Gerudo Valley, there is a wooden ramp above the water. The Skulltula can be found underneath the ramp at night. Use the boomerang to reach the skulltula."
-      },
-      {
-        "id": 41,
-        "image": "/hearts/oot-skulltulas/skulltula-041.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lake_Hylia_%28Gold_Skulltula_41%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found on the backside of the Lakeside Laboratory at night. The boomerang can be used to reach the skulltula."
-      },
-      {
-        "id": 42,
-        "image": "/hearts/oot-skulltulas/skulltula-042.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Graveyard (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Graveyard_%28Gold_Skulltula_42%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found just on the side of Dampé's house. Use the skulltula at nighttime to defeat the skulltula."
-      },
-      {
-        "id": 43,
-        "image": "/hearts/oot-skulltulas/skulltula-043.png",
-        "imageWidth": 692,
-        "imageHeight": 225,
-        "location": "Hyrule Field (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Hyrule_Field_%28Gold_Skulltula_43%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found at the southwest part of Hyrule Field, in the bushes. There is a Secret Grotto next to a large Peahat. Use Bombs to open the grotto and inside, use the Boomerang to get the skulltula."
-      },
-      {
-        "id": 44,
-        "image": "/hearts/oot-skulltulas/skulltula-044.png",
-        "imageWidth": 640,
-        "imageHeight": 225,
-        "location": "Kakariko Village (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kakariko_Village_%28Gold_Skulltula_44%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After acquiring the Hookshot, use it on the vines at the south end of town, next to the building with the blue roof. From there, you'll find a Skulltula on the wall at nighttime."
-      },
-      {
-        "id": 45,
-        "image": "/hearts/oot-skulltulas/skulltula-045.png",
-        "imageWidth": 589,
-        "imageHeight": 225,
-        "location": "Ganondorf's Castle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Ganondorf%27s_Castle_%28Gold_Skulltula_45%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Make your way to Ganondorf's Castle and once you walk back by the broken arch on the right, turn around and look upt to find the skulltula."
-      },
-      {
-        "id": 46,
-        "image": "/hearts/oot-skulltulas/skulltula-046.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Kokiri Forest (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Kokiri_Forest_%28Gold_Skulltula_46%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Located behind the house at the far southeast end of town. Aim up with the hookshot at nighttime to find the skulltula."
-      },
-      {
-        "id": 47,
-        "image": "/hearts/oot-skulltulas/skulltula-047.png",
-        "imageWidth": 470,
-        "imageHeight": 225,
-        "location": "Sacred Grove (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Sacred_Grove_%28Gold_Skulltula_47%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After going through the maze, defeating the Moblins and reaching the Great Moblin. Turn back around and climb the ladder. There is a skulltula along the wall to the east."
-      },
-      {
-        "id": 48,
-        "image": "/hearts/oot-skulltulas/skulltula-048.png",
-        "imageWidth": 627,
-        "imageHeight": 225,
-        "location": "Forest Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Forest_Temple_%28Gold_Skulltulas_48-52%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the entrance room, climb up the vines on the right and then shoot the skulltula that is also on the vines."
-      },
-      {
-        "id": 49,
-        "image": "/hearts/oot-skulltulas/skulltula-049.png",
-        "imageWidth": 627,
-        "imageHeight": 225,
-        "location": "Forest Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Forest_Temple_%28Gold_Skulltulas_48-52%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the central chamber of the temple. There is a door at the north end of the room. Turn around and look to the east to see the Skulltula on the wall."
-      },
-      {
-        "id": 50,
-        "image": "/hearts/oot-skulltulas/skulltula-050.png",
-        "imageWidth": 627,
-        "imageHeight": 225,
-        "location": "Forest Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Forest_Temple_%28Gold_Skulltulas_48-52%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After getting the Boss Key and dropping dow to the floor below, you'll exit and be back in the west courtyard. The Skulltula is found higher up against the south wall."
-      },
-      {
-        "id": 51,
-        "image": "/hearts/oot-skulltulas/skulltula-051.png",
-        "imageWidth": 627,
-        "imageHeight": 225,
-        "location": "Forest Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Forest_Temple_%28Gold_Skulltulas_48-52%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After falling down, you'll be in a black and white, checker board room. Exit to the west to be back in the east courtyard. Here you can play the Scarecrow Song and Pierre will appear. Hookshot to Pierre to find the Skulltula."
-      },
-      {
-        "id": 52,
-        "image": "/hearts/oot-skulltulas/skulltula-052.png",
-        "imageWidth": 576,
-        "imageHeight": 225,
-        "location": "Forest Temple (B2)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Forest_Temple_%28Gold_Skulltulas_48-52%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After reaching the lowest basement, take the south path and defeat the Skulltula. The Gold Skulltula is up on the wall to the side."
-      },
-      {
-        "id": 53,
-        "image": "/hearts/oot-skulltulas/skulltula-053.png",
-        "imageWidth": 564,
-        "imageHeight": 225,
-        "location": "Hyrule Castle (Child)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Hyrule_Castle_%28Gold_Skulltula_53%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "There is a Secret Grotto near where Link first met Talon outside Hyrule Castle. At the southeast of this area, play the Song of Storms to unlock the grotto. Inside blowup the boulders and one of the alcoves has a skulltula up top."
-      },
-      {
-        "id": 54,
-        "image": "/hearts/oot-skulltulas/skulltula-054.png",
-        "imageWidth": 633,
-        "imageHeight": 225,
-        "location": "Lost Woods (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lost_Woods_%28Gold_Skulltula_54%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "From the Kokiri Forest entrance of the Lost Woods, head right, left, right, left, and left. Use the leaf from the Magic Bean to reach the higher ledge with the skulltula."
-      },
-      {
-        "id": 55,
-        "image": "/hearts/oot-skulltulas/skulltula-055.png",
-        "imageWidth": 692,
-        "imageHeight": 225,
-        "location": "Hyrule Field (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Hyrule_Field_%28Gold_Skulltula_55%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "There is a secret grotto found almost right in the middle between Kokiri Forest and Lake Hylia. Use a bomb to enter it as a child. Inside, read the Fairy Thought and defeat the regular Skulltula. Then return here as an adult and the Fairy Thought message has changed. Roll into the crate to get the Gold Skulltula."
-      },
-      {
-        "id": 56,
-        "image": "/hearts/oot-skulltulas/skulltula-056.png",
-        "imageWidth": 654,
-        "imageHeight": 225,
-        "location": "Dodongo Cavern (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Dodongo_Cavern_%28Gold_Skulltula_56%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Enter Dodogon Cavern as an adult. In the main chamber, take the path to the southeast. In this first room, look up to the higher ledge and play the Scarecrow Song. Hookshot up to Pierre and collect the skulltula."
-      },
-      {
-        "id": 57,
-        "image": "/hearts/oot-skulltulas/skulltula-057.png",
-        "imageWidth": 639,
-        "imageHeight": 225,
-        "location": "Goron City (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Goron_City_%28Gold_Skulltula_57%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Drop down to the second highest level of the city and make your way to the northeast part of the map. From there look towards the center of the room and the skulltula is underneath the middle platform."
-      },
-      {
-        "id": 58,
-        "image": "/hearts/oot-skulltulas/skulltula-058.png",
-        "imageWidth": 605,
-        "imageHeight": 225,
-        "location": "Death Mountain Crater (Child)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Death_Mountain_Crater_%28Gold_Skulltula_58%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After learning the Bolero of Fire, return to the Death Mountain Crater as a child. Drop a Bug into the Fresh Soil to get the gold skulltula."
-      },
-      {
-        "id": 59,
-        "image": "/hearts/oot-skulltulas/skulltula-059.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Fire Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Fire_Temple_%28Gold_Skulltulas_59-63%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "From the entrance, head right a screen to the large open room. At the northeast corner, ride the platform up to the time block. Play the Song of Time and head through the door. Avoid the Flying Tiles and Like Like to find the skulltula."
-      },
-      {
-        "id": 60,
-        "image": "/hearts/oot-skulltulas/skulltula-060.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Fire Temple (3F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Fire_Temple_%28Gold_Skulltulas_59-63%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you reach the large room with the rolling boulders on the 3F, head to the north part of the room. Use a bomb on the boulders to find the skulltula behind it."
-      },
-      {
-        "id": 61,
-        "image": "/hearts/oot-skulltulas/skulltula-061.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Fire Temple (4F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Fire_Temple_%28Gold_Skulltulas_59-63%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the room with the rolling boulders on the 3F, head to the north side of the room on the higher ledges. Play the Scarecrow Song and hookshot to Pierre. Then Hookshot to the target next to Pierre and ride it up. Go through the door and climb the grating here. The skulltula can be found on the wall here"
-      },
-      {
-        "id": 62,
-        "image": "/hearts/oot-skulltulas/skulltula-062.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Fire Temple (5F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Fire_Temple_%28Gold_Skulltulas_59-63%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Immediately after getting the previous skulltula, head through the door to be in a giant open room on the 5F. The skulltula can be found against the wall just to the right when entering."
-      },
-      {
-        "id": 63,
-        "image": "/hearts/oot-skulltulas/skulltula-063.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Fire Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Fire_Temple_%28Gold_Skulltulas_59-63%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Late in the temple, return to the entrance of the temple and use the Megaton Hammer to clear the blocks on the right. Progress two rooms until you reach a room with a Like Like and more flying tiles. Break the boulder here to find the Skulltula"
-      },
-      {
-        "id": 64,
-        "image": "/hearts/oot-skulltulas/skulltula-064.png",
-        "imageWidth": 508,
-        "imageHeight": 225,
-        "location": "Death Mountain Trail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Death_Mountain_Trail_%28Gold_Skulltulas_64-65%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Near the top of the Death Mountain Trail, just down the wall from the Death Mountain Crater, there is a large rock on the east side of the path. Smash it with the Megaton Hammer to find the skulltula."
-      },
-      {
-        "id": 65,
-        "image": "/hearts/oot-skulltulas/skulltula-065.png",
-        "imageWidth": 508,
-        "imageHeight": 225,
-        "location": "Death Mountain Trail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Death_Mountain_Trail_%28Gold_Skulltulas_64-65%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Outside of Goron City, there is another large rock that can be smashed with the hammer. Another Skulltula is found just beyond the wall."
-      },
-      {
-        "id": 66,
-        "image": "/hearts/oot-skulltulas/skulltula-066.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River (Adult / Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_River_%28Gold_Skulltulas_66-67%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the center part of the river, make your way up to the higher plateau to the south. You can reach this by riding a bean plant, or by climbing up from the water on the south end. Against the southern wall, a skulltula can be seen at nighttime and it can be defeated with the Hookshot."
-      },
-      {
-        "id": 67,
-        "image": "/hearts/oot-skulltulas/skulltula-067.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora River (Adult / Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_River_%28Gold_Skulltulas_66-67%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Towards the back end of the river, closer to the Zora Domain entrance. When the path crosses a bridge and turns east, a skulltula can be seen along the north wall, way up there. Standing on the very edge, Link is barely able to reach the skulltula with the Hookshot."
-      },
-      {
-        "id": 68,
-        "image": "/hearts/oot-skulltulas/skulltula-068.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Zora Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_Domain_%28Gold_Skulltulas_68%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Make your way to the top of the waterfall. Look against the wall to the left and you'll barely see the Skulltula."
-      },
-      {
-        "id": 69,
-        "image": "/hearts/oot-skulltulas/skulltula-069.png",
-        "imageWidth": 586,
-        "imageHeight": 225,
-        "location": "Ice Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Ice_Cavern_%28Gold_Skulltulas_69-71%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you reach the central room that requires Link to collect five diamonds, look up to the wall on the left, just above the red ice. Use the hookshot to defeat the skulltula."
-      },
-      {
-        "id": 70,
-        "image": "/hearts/oot-skulltulas/skulltula-070.png",
-        "imageWidth": 586,
-        "imageHeight": 225,
-        "location": "Ice Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Ice_Cavern_%28Gold_Skulltulas_69-71%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the east end of the dungeon, right after you get the Compass from the chest, turn around and the skulltula is on the right."
-      },
-      {
-        "id": 71,
-        "image": "/hearts/oot-skulltulas/skulltula-071.png",
-        "imageWidth": 586,
-        "imageHeight": 225,
-        "location": "Ice Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Ice_Cavern_%28Gold_Skulltulas_69-71%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the west side of the dungeon, in the large block pushing room, look at the wall to the southeast to find the skulltula."
-      },
-      {
-        "id": 72,
-        "image": "/hearts/oot-skulltulas/skulltula-072.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia Lakeside Laboratory",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lake_Hylia_%28Gold_Skulltula_72%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Enter the Lakeside Laboratory and jump in the water. Use the Iron Boots to sink to the bottom and then roll into the wooden crate to get the Skulltula."
-      },
-      {
-        "id": 73,
-        "image": "/hearts/oot-skulltulas/skulltula-073.png",
-        "imageWidth": 667,
-        "imageHeight": 225,
-        "location": "Water Temple (B1)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Water_Temple_%28Gold_Skulltulas_73-77%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After raising the water level to middle-level, a platform rises in the central pillar. Use the Iron Boots and sink below. Hit the switch, clear the enemies, and float back up. There is a chest here with a Red Rupee, but also a Gold Skulltula on the opposite wall."
-      },
-      {
-        "id": 74,
-        "image": "/hearts/oot-skulltulas/skulltula-074.png",
-        "imageWidth": 654,
-        "imageHeight": 225,
-        "location": "Water Temple (2F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Water_Temple_%28Gold_Skulltulas_73-77%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After raising the water to the middle level, take the east path on the 1F. Float up to the 2nd floor and there is a cracked wall here. Break it with a bomb or hammer and you'll find a Gold Skulltula in the next room."
-      },
-      {
-        "id": 75,
-        "image": "/hearts/oot-skulltulas/skulltula-075.png",
-        "imageWidth": 654,
-        "imageHeight": 225,
-        "location": "Water Temple (2F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Water_Temple_%28Gold_Skulltulas_73-77%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After defeating Dark Link and getting the Longshot, you'll drop down into some waterways. At the second turn near the end of the waterway, a skulltula can be found along the north wall. Link can use Iron Boots and shoot the skulltula down with the Longshot from underwater."
-      },
-      {
-        "id": 76,
-        "image": "/hearts/oot-skulltulas/skulltula-076.png",
-        "imageWidth": 589,
-        "imageHeight": 225,
-        "location": "Water Temple (3F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Water_Temple_%28Gold_Skulltulas_73-77%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After getting the Longshot, return to the middle room where you can raise the water to the middle level. Aim the Longshot at the ceiling to find a skulltula."
-      },
-      {
-        "id": 77,
-        "image": "/hearts/oot-skulltulas/skulltula-077.png",
-        "imageWidth": 585,
-        "imageHeight": 225,
-        "location": "Water Temple (1F)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Water_Temple_%28Gold_Skulltulas_73-77%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After getting the Boss Key, exit the room and there is a small waterfall. Look up beyond the waterfall to find a skulltula."
-      },
-      {
-        "id": 78,
-        "image": "/hearts/oot-skulltulas/skulltula-078.png",
-        "imageWidth": 694,
-        "imageHeight": 225,
-        "location": "Lake Hylia (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Lake_Hylia_%28Gold_Skulltula_78%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the island where Link warps to after playing the Serenade of Water, there is a tree with some vines at the top. Use the Longshot to grapple and you'll find a skulltula here."
-      },
-      {
-        "id": 79,
-        "image": "/hearts/oot-skulltulas/skulltula-079.png",
-        "imageWidth": 553,
-        "imageHeight": 225,
-        "location": "Bottom of the Well",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Bottom_of_the_Well_%28Gold_Skulltulas_79-81%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "There are two locked doors in the center room of the dungeon, both leading to Skulltulas. One of the small keys is at the west end of the dungeon. You'll to use the Golden Scale to dive under the fence. In the room, defeat the Gibdo and burn the casket straight ahead to find a small key. Use it on the locked door to the west and get the skulltula."
-      },
-      {
-        "id": 80,
-        "image": "/hearts/oot-skulltulas/skulltula-080.png",
-        "imageWidth": 553,
-        "imageHeight": 225,
-        "location": "Bottom of the Well",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Bottom_of_the_Well_%28Gold_Skulltulas_79-81%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the southeast part of the dungeon, wear the Lenses of Truth to see through a fake wall that leads to a chest containing a small key. Use the key on the door to the east. Inside, wear the lenses to see where the path is and reach the skulltula."
-      },
-      {
-        "id": 81,
-        "image": "/hearts/oot-skulltulas/skulltula-081.png",
-        "imageWidth": 553,
-        "imageHeight": 225,
-        "location": "Bottom of the Well",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Bottom_of_the_Well_%28Gold_Skulltulas_79-81%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Enter the room at the northeast part of the room. Wear the Lenses of Truth to avoid falling in holes. In the next room, defeat the Like Like and use the Boomerang to get the Skulltula."
-      },
-      {
-        "id": 82,
-        "image": "/hearts/oot-skulltulas/skulltula-082.png",
-        "imageWidth": 670,
-        "imageHeight": 225,
-        "location": "Shadow Temple (B3)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Shadow_Temple_%28Gold_Skulltulas_82-86%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found at the east end of the B3 Floor. Defeat all of the Fire Keese and the Like Like in the room. The skulltula along with two chests are in the subsequent room."
-      },
-      {
-        "id": 83,
-        "image": "/hearts/oot-skulltulas/skulltula-083.png",
-        "imageWidth": 670,
-        "imageHeight": 225,
-        "location": "Shadow Temple (B3)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Shadow_Temple_%28Gold_Skulltulas_82-86%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the west end of the B3 Floor, in the room where spikes are falling from the ceiling. Climb up on top of the spikes and make your way to the northeast part of the room. Use the hookshot to get the skulltula."
-      },
-      {
-        "id": 84,
-        "image": "/hearts/oot-skulltulas/skulltula-084.png",
-        "imageWidth": 670,
-        "imageHeight": 225,
-        "location": "Shadow Temple (B3)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Shadow_Temple_%28Gold_Skulltulas_82-86%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "While making your way through the narrow corridors with large fans, use the Iron Boots when you are at the 3rd fan and turn around. The skulltula is down below."
-      },
-      {
-        "id": 85,
-        "image": "/hearts/oot-skulltulas/skulltula-085.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Shadow Temple (B4)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Shadow_Temple_%28Gold_Skulltulas_82-86%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "When you reach the room with the giant ferry boat, look to the west before climbing on the boat. Up above, you can play the Scarecrow Song to summon Pierre. Use the hookshot to reach the platform and find the skulltula."
-      },
-      {
-        "id": 86,
-        "image": "/hearts/oot-skulltulas/skulltula-086.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Shadow Temple (B4)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Shadow_Temple_%28Gold_Skulltulas_82-86%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the far west end of the B4 Floor, there is an optional room that has three large spinning skulls. Toss bombs into the skulls to break them, with one of them holding a gold skulltula."
-      },
-      {
-        "id": 87,
-        "image": "/hearts/oot-skulltulas/skulltula-087.png",
-        "imageWidth": 628,
-        "imageHeight": 225,
-        "location": "Gerudo Valley (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Gerudo_Valley_%28Gold_Skulltulas_87-88%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After crossing the broken bridge to the west side of the valley, look at the large pillar to the south. A skulltula can be seen here at nighttime."
-      },
-      {
-        "id": 88,
-        "image": "/hearts/oot-skulltulas/skulltula-088.png",
-        "imageWidth": 628,
-        "imageHeight": 225,
-        "location": "Gerudo Valley (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Gerudo_Valley_%28Gold_Skulltulas_87-88%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "A skulltula can be found on the wall behind the tent at nighttime."
-      },
-      {
-        "id": 89,
-        "image": "/hearts/oot-skulltulas/skulltula-089.png",
-        "imageWidth": 675,
-        "imageHeight": 225,
-        "location": "Gerudo Fortress (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Gerudo_Fortress_%28Gold_Skulltulas_89-90%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "From the jail cell, jump and land on the higher ledge. Enter the first door and wrap around to the left. Climb the large ladder here and hookshot over to the treasure chest. Walk forward and the skulltula can be found at the wall to the south during the nighttime."
-      },
-      {
-        "id": 90,
-        "image": "/hearts/oot-skulltulas/skulltula-090.png",
-        "imageWidth": 675,
-        "imageHeight": 225,
-        "location": "Gerudo Fortress (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Gerudo_Fortress_%28Gold_Skulltulas_89-90%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the Horseback Archery game, head over to the far bullseye post. The skulltula can be found on the backside."
-      },
-      {
-        "id": 91,
-        "image": "/hearts/oot-skulltulas/skulltula-091.png",
-        "imageWidth": 633,
-        "imageHeight": 225,
-        "location": "Mirage Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Mirage_Desert_%28Gold_Skulltula_91%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After following the flags in the Mirage Desert, you'll come to a strucure in the desert. Drop down to the basement area to find the skulltula."
-      },
-      {
-        "id": 92,
-        "image": "/hearts/oot-skulltulas/skulltula-092.png",
-        "imageWidth": 679,
-        "imageHeight": 225,
-        "location": "Evil Desert Colossus (Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Evil_Desert_Colossus_%28Gold_Skulltulas_92-94%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the far northwest part of the desert, there are a bunch of enemy Guay flying around. Against the wall to the west at nighttime, there is a skulltula."
-      },
-      {
-        "id": 93,
-        "image": "/hearts/oot-skulltulas/skulltula-093.png",
-        "imageWidth": 679,
-        "imageHeight": 225,
-        "location": "Evil Desert Colossus (Child)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Evil_Desert_Colossus_%28Gold_Skulltulas_92-94%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Return as a child and drop a Bug in the Fresh Soil that is right next to the entrance to the Spirit Temple"
-      },
-      {
-        "id": 94,
-        "image": "/hearts/oot-skulltulas/skulltula-094.png",
-        "imageWidth": 679,
-        "imageHeight": 225,
-        "location": "Evil Desert Colossus (Adult / Night)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Evil_Desert_Colossus_%28Gold_Skulltulas_92-94%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As an adult, ride the magic bean plant and it will take you to the higher platform at the northeast part of the desert. At nighttime, there is a skulltula found here."
-      },
-      {
-        "id": 95,
-        "image": "/hearts/oot-skulltulas/skulltula-095.png",
-        "imageWidth": 656,
-        "imageHeight": 225,
-        "location": "Spirit Temple (Child)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Spirit_Temple_%28Gold_Skulltulas_95-99%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The skulltula is in the room on the west side of the dungeon where child Link acquires a small key. Use the Boomerang to defeat the skulltula."
-      },
-      {
-        "id": 96,
-        "image": "/hearts/oot-skulltulas/skulltula-096.png",
-        "imageWidth": 708,
-        "imageHeight": 225,
-        "location": "Spirit Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Spirit_Temple_%28Gold_Skulltulas_95-99%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in the large central chamber of the temple with the giant statue. The skulltula is on the lowest level at the top-right corner of the map."
-      },
-      {
-        "id": 97,
-        "image": "/hearts/oot-skulltulas/skulltula-097.png",
-        "imageWidth": 645,
-        "imageHeight": 225,
-        "location": "Spirit Temple (Child)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Spirit_Temple_%28Gold_Skulltulas_95-99%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in the room after collecting the five diamonds and a small key. As soon as you enter the small hallway, turn around to find the skulltula above the door."
-      },
-      {
-        "id": 98,
-        "image": "/hearts/oot-skulltulas/skulltula-098.png",
-        "imageWidth": 656,
-        "imageHeight": 225,
-        "location": "Spirit Temple (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Spirit_Temple_%28Gold_Skulltulas_95-99%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found at the east side of the temple, in one of the first rooms as an adult. Located in the room with the rolling boulders, it is in one of the small openings on the side."
-      },
-      {
-        "id": 99,
-        "image": "/hearts/oot-skulltulas/skulltula-099.png",
-        "imageWidth": 645,
-        "imageHeight": 225,
-        "location": "Spirit Temple (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Spirit_Temple_%28Gold_Skulltulas_95-99%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in the large central chamber of the temple with the giant statue. At the northwest corner of the room, play the Scarecrow Song to summon Pierre. Use the Longshot to reach him and find the skulltula."
-      },
-      {
-        "id": 100,
-        "image": "/hearts/oot-skulltulas/skulltula-100.png",
-        "imageWidth": 626,
-        "imageHeight": 225,
-        "location": "Zora Fountain (Adult)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Gold_Skulltulas#Zora_Fountain_%28Gold_Skulltula_100%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After acquiring the Silver Gauntlets, return to Zora Fountain and head to the southeast part of the map. Lift the large rocks to find a passageway. Wear the Lenses of Truth to see the Skulltulas here. Climb further up until you are overlooking Zora Fountain. Turn around and at nighttime, a skulltula can be seen up above."
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      },
+      {
+        "id": 6
+      },
+      {
+        "id": 7
+      },
+      {
+        "id": 8
+      },
+      {
+        "id": 9
+      },
+      {
+        "id": 10
+      },
+      {
+        "id": 11
+      },
+      {
+        "id": 12
+      },
+      {
+        "id": 13
+      },
+      {
+        "id": 14
+      },
+      {
+        "id": 15
+      },
+      {
+        "id": 16
+      },
+      {
+        "id": 17
+      },
+      {
+        "id": 18
+      },
+      {
+        "id": 19
+      },
+      {
+        "id": 20
+      },
+      {
+        "id": 21
+      },
+      {
+        "id": 22
+      },
+      {
+        "id": 23
+      },
+      {
+        "id": 24
+      },
+      {
+        "id": 25
+      },
+      {
+        "id": 26
+      },
+      {
+        "id": 27
+      },
+      {
+        "id": 28
+      },
+      {
+        "id": 29
+      },
+      {
+        "id": 30
+      },
+      {
+        "id": 31
+      },
+      {
+        "id": 32
+      },
+      {
+        "id": 33
+      },
+      {
+        "id": 34
+      },
+      {
+        "id": 35
+      },
+      {
+        "id": 36
+      },
+      {
+        "id": 37
+      },
+      {
+        "id": 38
+      },
+      {
+        "id": 39
+      },
+      {
+        "id": 40
+      },
+      {
+        "id": 41
+      },
+      {
+        "id": 42
+      },
+      {
+        "id": 43
+      },
+      {
+        "id": 44
+      },
+      {
+        "id": 45
+      },
+      {
+        "id": 46
+      },
+      {
+        "id": 47
+      },
+      {
+        "id": 48
+      },
+      {
+        "id": 49
+      },
+      {
+        "id": 50
+      },
+      {
+        "id": 51
+      },
+      {
+        "id": 52
+      },
+      {
+        "id": 53
+      },
+      {
+        "id": 54
+      },
+      {
+        "id": 55
+      },
+      {
+        "id": 56
+      },
+      {
+        "id": 57
+      },
+      {
+        "id": 58
+      },
+      {
+        "id": 59
+      },
+      {
+        "id": 60
+      },
+      {
+        "id": 61
+      },
+      {
+        "id": 62
+      },
+      {
+        "id": 63
+      },
+      {
+        "id": 64
+      },
+      {
+        "id": 65
+      },
+      {
+        "id": 66
+      },
+      {
+        "id": 67
+      },
+      {
+        "id": 68
+      },
+      {
+        "id": 69
+      },
+      {
+        "id": 70
+      },
+      {
+        "id": 71
+      },
+      {
+        "id": 72
+      },
+      {
+        "id": 73
+      },
+      {
+        "id": 74
+      },
+      {
+        "id": 75
+      },
+      {
+        "id": 76
+      },
+      {
+        "id": 77
+      },
+      {
+        "id": 78
+      },
+      {
+        "id": 79
+      },
+      {
+        "id": 80
+      },
+      {
+        "id": 81
+      },
+      {
+        "id": 82
+      },
+      {
+        "id": 83
+      },
+      {
+        "id": 84
+      },
+      {
+        "id": 85
+      },
+      {
+        "id": 86
+      },
+      {
+        "id": 87
+      },
+      {
+        "id": 88
+      },
+      {
+        "id": 89
+      },
+      {
+        "id": 90
+      },
+      {
+        "id": 91
+      },
+      {
+        "id": 92
+      },
+      {
+        "id": 93
+      },
+      {
+        "id": 94
+      },
+      {
+        "id": 95
+      },
+      {
+        "id": 96
+      },
+      {
+        "id": 97
+      },
+      {
+        "id": 98
+      },
+      {
+        "id": 99
+      },
+      {
+        "id": 100
       }
     ]
   },
   {
     "id": "oot-upgrades",
+    "gameId": "oot",
+    "gameTitle": "Ocarina of Time",
     "title": "Ocarina of Time — Upgrades",
     "titleLogo": "/titles/oot.webp",
     "navIcon": "/icons/oot.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "oot",
-    "gameTitle": "Ocarina of Time",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -2905,199 +747,43 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/oot-upgrades/initial-bomb-bag.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Initial Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "The Bomb Bag is the dungeon item of Dodongo Cavern. It holds 20 bombs. It can be upgraded twice, to the Big Bomb Bag (Bigger Bomb Bag in the Switch 2 version) and Biggest Bomb Bag. Which order the upgrades are performed in does not matter, each will upgrade Link's carrying capacity by 10 bombs, to an ultimate maximum of 40.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/oot-upgrades/bombchu-bowling-alley-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Bombchu Bowling Alley Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Bombchu_Bowling_Alley_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "One Bomb Bag upgrade is available at the Bombchu Bowling Alley as a prize for hitting all three targets once, using a maximum of 10 Bombchu. In Ocarina of Time (N64) and Ocarina of Time 3D, there are four other prizes; which one Link is playing for is shown only after he has paid. In Ocarina of Time (Switch 2), it is always the second reward in Bombchu Bowling.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/oot-upgrades/hot-rodder-goron-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Hot Rodder Goron Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Hot_Rodder_Goron_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "The other Bomb Bag upgrade is available in Goron City. By using a bomb to stop the giant Hot Rodder Goron from rolling near the sign within the enclosed corridor, he will upgrade Link's Bomb Bag by 10 bombs.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/oot-upgrades/initial-deku-seed-bag.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Initial Deku-Seed Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Deku-Seed_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Seed Bag",
-        "description": "The Fairy Slingshot is the dungeon item Inside the Deku Tree, and comes with a Deku Seeds Bullet Bag or Deku-Seed Bag which holds 30 Deku Seeds. This can be upgraded twice, each time increasing the capacity by 10 Deku Seeds, to an ultimate maximum of 50 Deku Seeds. Which order the upgrades are performed in makes no difference:",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/oot-upgrades/lost-woods-target-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Lost Woods Target Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Lost_Woods_Target_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Seed Bag",
-        "description": "Coming into the Lost Woods from the northern exit from Kokiri Forest, turn right and go through the doorway to find a target hanging from a dead tree. Using the Fairy Slingshot to shoot the centre three times in a row will lead the Deku Scrub on top of the stump to walk out and spit an upgraded Deku-Seed Bag to Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/oot-upgrades/market-shooting-gallery-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Market Shooting Gallery Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Market_Shooting_Gallery_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Seed Bag",
-        "description": "Successfully shooting all the targets with the Fairy Slingshot within one game of the Shooting Gallery in the Hyrule Castle Town Market gives an upgraded Deku-Seed Bag as the prize.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/oot-upgrades/initial-deku-nut-bag.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Initial Deku-Nut Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Deku-Nut_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Nut Bags",
-        "description": "Link can carry up to 20 Deku Nuts, useful for stunning enemies, from the start of Ocarina of Time. In Ocarina of Time (Switch 2), they are held in a Deku-Nut Bag.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/oot-upgrades/business-scrub-deku-nut-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Business Scrub Deku Nut Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Business_Scrub_Deku_Nut_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Nut Bags",
-        "description": "A boulder outside the Sacred Grove conceals a Secret Grotto. Destroying the boulder with a bomb opens the grotto, which holds two Business Scrubs. Bounce back the nuts they launch and then go speak to the first one, who will sell Link a Deku Nut capacity upgrade for 40 Rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/oot-upgrades/forest-stage-deku-nut-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Forest Stage Deku Nut Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Forest_Stage_Deku_Nut_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Nut Bags",
-        "description": "Deep in the Lost Woods is the Forest Stage. If Link goes inside wearing the Mask of Truth, the young Deku Scrubs will react. Then go and speak to the Forest Stage Leader, who will tell Link that all of the Deku Scrubs agree that he has a horrible face, but they will give Link a larger Deku-Nut Bag to make him go away.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/oot-upgrades/initial-deku-stick-bag.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Initial Deku-Stick Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Deku-Stick_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Stick Bag",
-        "description": "Link can carry up to 10 Deku Sticks from the start of Ocarina of Time. They are useful for lighting torches and deal twice the damage of the Kokiri Sword, but break upon hitting any object and cannot be used as Adult Link. In Ocarina of Time (Switch 2), this carrying capacity is held in a Deku-Stick Bag.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/oot-upgrades/business-scrub-deku-stick-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Business Scrub Deku Stick Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Business_Scrub_Deku_Stick_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Stick Bag",
-        "description": "Below the bridge connecting Kokiri Forest to Hyrule Field, there is a Business Scrub. Bounce back the nuts they launch and, once stunned, they will sell Link a larger Deku-Stick Bag for 40 Rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/oot-upgrades/forest-stage-deku-stick-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Forest Stage Deku Stick Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Forest_Stage_Deku_Stick_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Deku-Stick Bag",
-        "description": "Deep in the Lost Woods is the Forest Stage. If Link goes inside wearing the Skull Mask, the young Deku Scrubs will react. Then go and speak to the Forest Stage Leader, who will tell Link that all of the Deku Scrubs agree that he looks like their totem, so they will reward him with a larger Deku-Stick Bag.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
         "id": 13,
-        "image": "/hearts/oot-upgrades/silver-scale.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Silver Scale",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Silver_Scale",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Dive Time Up",
-        "description": "The Silver Scale allows Link to dive up to six metres deep. It is the prize for the Diving Game in Zora Domain. Link must collect all the rupees - scales, in the Switch 2 version - thrown down the waterfall by the game owner within the time limit, then return to claim his prize. This is required to obtain Ruto's Letter, and use the warps between Zora Domain & Lake Hylia (unless the Domain is frozen), and between the Lost Woods and Zora River.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-items",
           "id": 49
@@ -3105,142 +791,34 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 14,
-        "image": "/hearts/oot-upgrades/golden-scale.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Golden Scale",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Golden_Scale",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Dive Time Up",
-        "description": "The Golden Scale allows Link to dive up to nine metres deep. It is the prize at the Fishing Pond at Lake Hylia for catching a fish weighting 13 pounds or more in the N64 version and Ocarina of Time 3D, or 60cm or more in length in the Switch 2 version, then giving it to the owner. It is not required to complete the game, but allows Link to get a Piece of Heart from the Lake Scientist by diving to touch the pool floor in the Lakeside Laboratory.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-items",
           "id": 50
         }
       },
       {
-        "id": 15,
-        "image": "/hearts/oot-upgrades/gift-of-improved-spin.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Gift of Improved Spin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Gift_of_Improved_Spin",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "This upgrades Link's basic Spin Attack to have a wider, magically-enhanced area of effect. In Ocarina of Time (N64) and Ocarina of Time 3D, this is obtained from the Great Fairy of Courage on the Death Mountain Summit along with a Magic Meter, and using it costs magic. In Ocarina of Time (Switch 2), it is obtained from the same Great Fairy, but they now reside in the \"Dead End\" at Hyrule Castle, and must be obtained after the Death Mountain Summit Great Fairy (who is now a Great Fairy of Magic who grants Din's Fire), who now requires an \"offering\" of 50 rupees. However, it does not cost magic to use.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/oot-upgrades/gift-of-halved-damage.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Gift of Halved Damage",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Gift_of_Halved_Damage",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Gift of Halved Damage is obtained from the Great Fairy of Courage in the grounds around Ganondorf's Castle. The Golden Gauntlets are required to move the giant stone, near the remains of the gatehouse of Hyrule Castle, out of the way to allow Link to enter the Great Fairy's Fountain. The enhanced defensive power is visually shown by adding a line around Link's Heart Containers (white in the N64 version and Ocarina of Time 3D, golden in the Switch 2 version).",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/oot-upgrades/initial-magic-meter.png",
-        "imageWidth": 112,
-        "imageHeight": 26,
-        "location": "Initial Magic Meter",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Magic_Meter",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Magic Meter",
-        "description": "Obtained from the Great Fairy on the summit of Death Mountain. Darunia tells Link to go and see her immediately after the completion of Dodongo Cavern. Travelling to the summit of the Death Mountain Trail from there leads to a bombable wall on top, which opens the Great Fairy's Fountain. Playing Zelda's Lullaby on the Triforce mark (and making an \"offering\" of 25 rupees in the Switch 2 version) inside summons the Great Fairy, who endows Link with magic and another reward.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/oot-upgrades/gift-of-doubled-magic.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Gift of Doubled Magic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Gift_of_Doubled_Magic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Magic Meter",
-        "description": "Obtained from the Great Fairy of Wisdom inside the Death Mountain Crater. The Megaton Hammer from the Fire Temple is required to break the boulders and allow entry to the Great Fairy's Fountain. Again, playing Zelda's Lullaby on the Triforce mark summons the fairy, who grants her boon - in the Switch 2 version, for a cost of 200 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/oot-upgrades/initial-quiver.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Initial Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Initial_Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "The Fairy Bow is the dungeon item of the Forest Temple, and comes with a Quiver which holds 30 Arrows. This can be upgraded twice, each time increasing the capacity by 10 arrows, to an ultimate maximum of 50 arrows. Which order the upgrades are performed in makes no difference:",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/oot-upgrades/kakariko-village-shooting-gallery-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Kakariko Village Shooting Gallery Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Kakariko_Village_Shooting_Gallery_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "After obtaining the Fairy Bow, successfully shooting all the targets with arrows within one game of the Shooting Gallery in Kakariko Village gives an upgraded Quiver as the prize.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/oot-upgrades/horseback-archery-upgrade.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Horseback Archery Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Horseback_Archery_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "If Link scores 1000 points at Horseback Archery, the Gerudo Master of Horseback Archery will tell Link to \"set a new goal of 1,500 points and try again\". Beating the 1500 point target after this point will lead her to give Link her personal quiver as an upgrade. In the Switch 2 version, the targets are reduced to 750 points and 1400 points, respectively; and both can be earned from a single run.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
         "id": 22,
-        "image": "/hearts/oot-upgrades/goron-bracelet.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Goron Bracelet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Goron_Bracelet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Strength Upgrades",
-        "description": "The Goron Bracelet allows Link to pick up Bomb Flowers, and is required to beat the game. It is obtained from Darunia after playing Zelda's Lullaby to get into his room in Goron City, and then Saria's Song to cheer him up.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-items",
           "id": 46
@@ -3248,18 +826,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 23,
-        "image": "/hearts/oot-upgrades/silver-gauntlets.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Silver Gauntlets",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Silver_Gauntlets",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Strength Upgrades",
-        "description": "The Silver Gauntlets allow Adult Link to push aside the massive stone preventing him from entering the Spirit Temple. They are obtained as the dungeon item for Young Link in the Spirit Temple, but can only be used as Adult Link.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-items",
           "id": 47
@@ -3267,67 +833,19 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 24,
-        "image": "/hearts/oot-upgrades/golden-gauntlets.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Golden Gauntlets",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Golden_Gauntlets",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Strength Upgrades",
-        "description": "The Golden Gauntlets allow Adult Link to throw aside the massive pillar blocking the way to the Light Barrier (And Fire Barrier in the Switch 2 version) inside Ganondorf's Castle, and another one blocking the Great Fairy's Fountain in the area outside the castle where the Great Fairy of Courage resides and will double his defensive power. They are found in a chest in the Shadow Barrier trial within Ganondorf's Castle itself.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-items",
           "id": 48
         }
       },
       {
-        "id": 25,
-        "image": "/hearts/oot-upgrades/kokiri-wallet.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Kokiri Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Kokiri_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Link can carry only 99 rupees at once in the beginning of Ocarina of Time (N64) and Ocarina of Time 3D; or 200 rupees in Ocarina of Time (Switch 2), where his starting wallet is named as the Kokiri Wallet. There are two wallet upgrades he can obtain to change this:",
-        "sprite": true,
-        "pixelated": false
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/oot-upgrades/adult-s-wallet.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Adult's Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Adult%27s_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Collecting 10 Gold Skulltula Tokens and going to the House of Skulltula in Kakariko Village will lead the newly uncursed family member to give Link a bigger wallet, holding 200 rupees. In Ocarina of Time (Switch 2), the Cursed Rich Man gives the reward, and the Adult's Wallet holds 500 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/oot-upgrades/giant-s-wallet.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Giant's Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Upgrades#Giant%27s_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "After Link collects 30 Gold Skulltula Tokens, he can return to the House of Skulltula, where another newly uncursed family member will upgrade his wallet once again, to hold 500 rupees. In Ocarina of Time (Switch 2), the Cursed Rich Man gives the reward, and the Giant's Wallet holds 1000 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 27
       }
     ],
     "defaultIds": [
@@ -3338,14 +856,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     "id": "oot-items",
+    "gameId": "oot",
+    "gameTitle": "Ocarina of Time",
     "title": "Ocarina of Time — Items",
     "titleLogo": "/titles/oot.webp",
     "navIcon": "/icons/oot.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "oot",
-    "gameTitle": "Ocarina of Time",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -3353,694 +871,142 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/oot-items/deku-stick.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Deku Stick",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Deku_Stick",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"A long branch gathered from the Great Deku Tree. You can use it as a weapon, but it will break. \" \"A long stick taken from the Deku Tree. It can be swung, or lit and used as a torch.\" \"This kind of branch can be set ablaze or used to give your foes a painful whack.\" Deku Sticks are an item commonly found in Kokiri Forest and inside the Great Deku Tree, usually dropped by Withered Deku Babas, but they can also be found in pots, in bushes, and can be purchased in most shops. These can be lit on fire to light torches, solving certain puzzles in dungeons, and can only be wielded by Young Link. They also deal +1 weapon damage, making them more powerful than the Kokiri Sword, although they do break after just one hit.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/oot-items/deku-nut.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Deku Nut",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Deku_Nut",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Set it to and try throwing it! It will flash and stun the enemy!\" \"A nut harvested from the Deku Tree. It explodes with a blinding flash if thrown.\" \"A nut variety that can be found all over Hyrule. When one is split open, it will release a flash that can stun monsters.\" Deku Nuts are commonly found in Kokiri Forest and in many other places in the overworld, most commonly from Deku Babas. These can be thrown at enemies to temporarily stun them, making many enemies, such as Keese, Floormasters, and ReDeads much easier to vanquish.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/oot-items/fairy-slingshot.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Fairy Slingshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Fairy_Slingshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Press to take it out and hold it. As you hold you can aim with . Release to unleash a Deku Seed. If you want to shoot right away, when you first press , hold down a little longer to get a seed ready.\" \"A toy weapon used to attack from afar. Its rubber sling can launch Deku Seeds.\" \"The stretchy sling on this child-sized toy is perfect for launching Deku seeds at distant targets.\" The Fairy Slingshot is an item found inside the Great Deku Tree. This allows Link to have a more ranged attack, shooting Deku Seeds at faraway targets. This item makes Skullwalltulas and even some Gold Skulltulas very easy to defeat. Only Young Link can use this item.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/oot-items/bomb.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Bomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Bomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Use to lift and place it. Press while running to throw it. If you see something suspicious, bomb it!\" \"A shell packed with explosive powder. Clears the area with a single blast.\" \"Each bomb is packed with explosive powder and will blow away anything nearby when it goes BOOM!\" Bombs are usually found all over, from the overworld to any dungeon. They are originally encountered in Dodongo Cavern. Bombs can be used as an attack method to defeat certain enemies, Beamos and Dodongos being the most notable. They are also used for opening up any cracked walls or finding secret holes in the ground.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/oot-items/bombchu.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Bombchu",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Bombchu",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Carry and place with . This is a new type bomb that can even crawl up walls. Aim well and release it!\" \"A newly developed, self-propelled bomb. It is even capable of climbing walls!\" \"Once placed on the ground, this wall-climbing bomb zooms off on its own before exploding after a certain distance.\" A mouse-like explosive, these little guys scurry along a straight pattern wherever Link places them, even climbing the walls and the ceiling. The red blinking light from its tail will indicate when it will explode, blinking more and more rapidly as it approaches the explosion point. Bombchus can only be found in chests in dungeons, or they can also be purchased from the shop in Hyrule Castle Town's Back Alley at night. They are at first very expensive, but after Link collects the Spiritual Stone of Fire, they will be lowered in price.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/oot-items/boomerang.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Press to use it to attack distant enemies!\" \"A weapon that returns when thrown. It can even snag out-of-reach items.\" \"A trusty weapon that always returns. You can even use it to collect distant, out-of-reach items.\" The Boomerang can be found inside Lord Jabu-Jabu's belly. This item can defeat some enemies, such as Keese, Guay, or Stingers, but merely stuns most others. It also can be used to retrieve hearts, rupees, and other items on the ground, and also is key in getting many of the Gold Skulltula Tokens. It can only be used by Young Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/oot-items/magic-beans.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Magic Beans",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Magic_Beans",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Find a suitable spot for a garden and plant it with . Then, wait for something fun to happen!\" \"Beans that can be planted in soft ground. If the plant grows large enough, it may just come in handy.\" \"Magical beans that can be planted in fresh soil. Leave them to grow for long enough, and the result may prove useful.\" These are to be planted in any small hole to grow into a small sapling. Only Young Link can plant the beans, but Adult Link can use the plants that these saplings grow into to find Pieces of Heart and shortcuts in certain areas. They can be purchased from the Bean Seller sitting near the Zora River, but this man can only be found as a child.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/oot-items/fairy-bow.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Fairy Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Fairy_Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Press to take it out and hold it. As you hold down you can aim with . Release to let fly with an arrow.\" \"A weapon that adults can use for ranged attacks. Draw, aim and fire.\" \"You can use this weapon to attack distant targets, but it takes adult strength to draw and fire arrows.\" This item is found in the Forest Temple. It can be thought of a better version of the Fairy Slingshot, except that only Adult Link can use it. It is powerful and helpful for taking out faraway enemies. It can be upgraded with items like the Fire Arrow, Ice Arrow, and Light Arrow.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/oot-items/fire-arrow.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Fire Arrow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Fire_Arrow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Set it to and your arrows will be powered up! If you hit your target, it will catch fire.\" \"An arrow enchanted with magical fire. Sets targets ablaze on impact.\" \"Magically enchant your arrows with fire (uses 1 magic power). Sets targets ablaze on impact.\" The Fire Arrow is found after shooting an arrow at the sun at the correct angle. This must be done in Lake Hylia after the Water Temple has been completed. The Fire Arrows are useful in destroying webs and harming enemies in a fiery blaze. They do cost a small bit of Magic Power to use.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/oot-items/ice-arrow.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Ice Arrow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Ice_Arrow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Set it to and your arrows will be powered up! If you hit your target, it will freeze. This arrow magic is granted only to those who complete the difficult training of the Gerudos, so use it with pride!\" \"An arrow enchanted with magical ice. Freezes targets on impact.\" \"Magically enchant your arrows with ice (uses 1 magic power). Freezes targets on impact.\" The Ice Arrow is the prize for successfully completing the Gerudo Proving Grounds. There is no real useful trait to them, other than a sort of gimmick item, and can freeze enemies on the spot. Because they do take about as much magic power as the Fire Arrow, it is better to just use a Deku Nut to freeze an enemy instead. The real prize of having an Ice Arrow is less of its functionality, and more of the effort put into obtaining it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/oot-items/light-arrow.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Light Arrow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Light_Arrow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Set it to and your arrows will be powered up! The light of justice will smite evil!\" \"An arrow enchanted with magical light. Its sacred power binds evil upon impact.\" \"Magically enchant your arrows with light (uses 1 magic power). Repels evil power with sacred brilliance.\" The Light Arrow is an item Link obtains from Princess Zelda as an adult. The Light Arrows are key in defeating Ganondorf. They take a slight bit more Magic Power to use than the Fire Arrows or Ice Arrows. If a regular enemy is defeated with a Light Arrow, they will drop a purple rupee, worth 50 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/oot-items/hookshot.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Hookshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Hookshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"It's a spring-loaded chain that you can cast out to hook things. You can use it to drag distant items toward you, or you can use it to pull yourself toward something. While holding , you can aim with . Shoot it by releasing .\" \"A spring-loaded chain that fires and retracts. Hook a distant target to zip there in a flash.\" \"Long hidden within the Kakariko Village graveyard, this contraption lets the user latch on and zip to distant targets.\" The Hookshot is an item Link receives from the ghost of Dampé after he completes the race in the Graveyard. The Hookshot's sole purpose is to cling to distant wooden objects and pull Link towards them. Objects such as crates, certain trees, and black target-like objects are the most common things to hook to. It can also be used to stun enemies, and even defeat a few, such as Keese or Guay. It can only be used by Adult Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/oot-items/longshot.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Longshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Longshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"It's an upgraded Hookshot. It extends twice as far!\" \"An enhanced version of the Hookshot. Its chain stretches to hook far-off targets.\" \"Enhancements to this upgraded version of the Hookshot enable it to latch on to targets that are much farther away.\" The Longshot is found in the Water Temple after defeating Dark Link. It has the same purpose as the Hookshot, the only difference being in appearance and the distance it can be shot, vital for many of the puzzles in the Water Temple and in dungeons afterward. It can only be used by Adult Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/oot-items/megaton-hammer.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Megaton Hammer",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Megaton_Hammer",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Press to smash and break junk! It's so heavy, you need to use two hands to swing it!\" \"A massive hammer so heavy it must be held with both hands. It can crush all kinds of things with one mighty swing.\" \"So heavy it takes both hands to swing, this massive hammer grants whoever holds it unparalleled smashing power!\" The Megaton Hammer is a powerful item found in the Fire Temple. Being very heavy, this hammer allows Link to do a variety of things. It can serve as a replacement of the Master Sword or the Biggoron Sword. One of which is to flip Torch Slugs over, leaving them completely harmless. Another is to press down Rusty Switches, and destroy red boulders. It is also key in defeating Volvagia. It can only be used by Adult Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/oot-items/din-s-fire.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Din's Fire",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Din%27s_Fire",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Its fireball engulfs everything! It's attack magic you can use with .\" \"Offensive magic that draws on the power of the goddess Din to create a fiery dome centred around you.\" \"Din's power has been infused into this magic, creating a fiery dome around you when cast (uses 2 magic power).\" Din's Fire is a Magic Spell which can be acquired from the Great Fairy located in the Great Fairy Fountain on the trail to Hyrule Castle. Link must crawl though a small hole located behind a rock, which can be blown up using a bomb. Din's Fire creates a great orb of fire to surround Link, expanding and spreading, setting fire to any enemies or torches around Link. It consumes 6 MP of Magic Power per use, and is key in accessing the Shadow Temple.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/oot-items/farore-s-wind.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Farore's Wind",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Farore%27s_Wind",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"This is warp magic you can use with . Warp when you are in danger! You will teleport to the Warp Point. When you first use the magic, you will create a Warp Point. When you use the magic again, you can either dispel the Warp Point you created last time or warp to that point.\" \"Magic that draws upon the power of the goddess Farore to warp you to a preset location within a dungeon.\" \"Farore's power has been infused into this magic, creating a warp point when cast in a dungeon (uses 2 magic power).\" Farore's Wind is a magic spell which can be obtained from the Great Fairy of Magic in the Great Fairy Fountain toward the back of Zora Fountain behind a giant, bombable wall. Farore's Wind can only be used in dungeons with a Dungeon Map, and is used to make warp points in the dungeon, which can be returned to any time. Each warp point can only be returned to once per casting, although the spell can be cast again after use, and only one warp point can be set at a time. It costs 6 MP to set a warp point. It is useful in getting back to certain areas where there are steep drops, or merely if you save and quit halfway through, and want to restart without having to get back to the desired area.",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/oot-items/nayru-s-love.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Nayru's Love",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Nayru%27s_Love",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"Cast this to create a powerful protective barrier. It's defensive magic you can use with .\" \"Defensive magic that summons the power of the goddess Nayru to grant temporary invulnerability to your foes' attacks.\" \"Nayru's power has been infused into this magic, granting temporary invulnerability when cast (uses 4 magic power).\" Nayru's Love is a magic spell which is given to Link by the Great Fairy of Magic found in the Great Fairy Fountain located in the Evil Desert Colossus, behind a cracked section of the eastern wall which can be opened with a bomb. Nayru's Love allows Link to become invulnerable, but only as long as his Magic Power allows. Link will still get knocked back by enemies, but he will take no damage. This item takes the most Magic Power at once than any other in Link's arsenal at 12 MP per casting.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/oot-items/business-scrub-seed.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Business Scrub Seed",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Business_Scrub_Seed_%28Switch_2%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Items",
-        "description": "\"An odd type of seed that smells strongly of business and can be used to summon Business Scrubs.\"",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/oot-items/kokiri-sword.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Kokiri Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Kokiri_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This is a hidden treasure of the Kokiri, but you can borrow it for a while. Be sure to practice with it before you really fight!\" \"A short blade, suitable for a child. This sword is a treasure of the Kokiri.\" \"This small, child-sized sword is a treasure of Kokiri Forest.\" The Kokiri Sword is the first sword Link finds on his adventure. It is found in Kokiri Forest, near the back, past the small hole in the Forest Training Center. It is one of the two items needed to get past Mido and speak to the Great Deku Tree, the other being the Deku Shield. It can only be wielded by Young Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/oot-items/master-sword.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Master Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Master_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"The Master Sword is a sacred blade which evil ones may never touch.... Only one worthy of the title of \"Hero of Time\" can pull it from the Pedestal of Time....\" \"The legendary sword wielded by the Hero of Time. It has the power to transcend time itself in order to smite evil.\" \"Wielded only by the Hero of Time, the Blade of Evil's Bane has the power to transcend time in order to smite evil.\" The Master Sword, also known as the \"Blade of Evil's Bane\", can be found within the Temple of Time. When Young Link draws it from the pedestal, he will move forward in time seven years, and when he returns it, he will revert to his young self. Only Adult Link can wield this sword, and it is much more powerful than the Kokiri Sword. It is key in defeating Ganondorf.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/oot-items/biggoron-sword.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Biggoron Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Biggoron_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This blade was forged by a master smith and won't break!\" \"A huge, sturdy and very sharp sword. You can't use a shield while wielding it.\" \"This large sword is both sharp and sturdy. While it is equipped, you cannot use a shield.\" It is found after completing the entire From a Pocket Egg Comes... quest. It is very large, and Link must use both hands to wield it, meaning he cannot use his shield with this sword. This blade is unbreakable, unlike the Giant's Knife.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/oot-items/deku-shield.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Deku Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Deku_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"Once equipped, you can defend with . If set on fire, it will burn!\" \"A child-sized wooden shield. It's light, but also flammable.\" \"Made of lightweight wood, this shield is the perfect size for a child to use, but it will burn up if it gets lit on fire.\" The Deku Shield is the first shield Link can obtain. It is found in the Kokiri Shop for 40 rupees. It can also be found in various dungeons inside treasure chests. Being made of wood, it is very flammable, and will be destroyed if it comes in contact with any fire. It can only be used by Young Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/oot-items/hylian-shield.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Hylian Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Hylian_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This is a big, heavy shield just like the ones Hylian Knights use. It can stand up to flame attacks!\" \"A big shield just like the Hylian Knights use. It's light, sturdy and can stand up to flame attacks.\" \"A mainstay for adult Hylian soldiers, this shield is sturdy, but it's a little heavy for a child.\" The Hylian Shield is the second shield Link can get. It can be found in various places. The first place is in the Graveyard in Kakariko Village, inside the grave with the flowers in front of it. It can also be purchased in the Bazaar in Hyrule Castle Town Market for 80 rupees. This price can be lowered when the gate to the Death Mountain Trail is opened. It can be used by both Young Link and Adult Link, but only Adult Link can stand and use it, while Young Link crouches to use it, in a turtle-like position. It is made of metal, and can never burn.",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/oot-items/mirror-shield.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Mirror Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Mirror_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"The shield's polished surface can reflect light or energy. Press to use it.\" \"A shield with a polished, gleaming sheen. Its mirrored surface reflects light brilliantly.\" \"Use this shield's pristine mirrored surface to reflect and redirect beams of light.\" The Mirror Shield is the final shield found by Link. It is found after defeating an Iron Knuckle within the Spirit Temple when Link is an adult. This shield allows Link to reflect light off of it to distant objects, key in both puzzles and the boss within the Spirit Temple. It is the only shield that only the Adult version of Link can wield.",
-        "sprite": true,
-        "pixelated": false
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/oot-items/kokiri-tunic.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Kokiri Tunic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Kokiri_Tunic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"Link begins the game wearing this.\" \"A humble but comfortable green garment. Everyone in the Kokiri Forest wears one.\" \"A comfortable green garment worn by everyone living in Kokiri Forest.\" The Kokiri Tunic is the first tunic in the game, and can be thought of as the default tunic. It holds no special properties. In the N64 and 3DS versions, both Young and Adult Link's green clothes are referred to as the Kokiri Tunic; but in the Switch 2 version, only Young Link's tunic is.",
-        "sprite": true,
-        "pixelated": false
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/oot-items/hero-s-clothes.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Hero's Clothes",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Hero%27s_Clothes_%28Switch_2%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"Made for the Hero of Time, these clothes were bestowed on you with the blessing of Rauru, the Sage of Light.\" The adult version of the Kokiri Tunic in the Switch 2 version.",
-        "sprite": true,
-        "pixelated": false
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/oot-items/goron-tunic.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Goron Tunic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Goron_Tunic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This heat-resistant tunic is adult size, so it won't fit a kid... Going to a hot place? No worry!\" \"A heat-resistant outfit crafted with Goron techniques. Wearing this, you'll keep cool in even the hottest places.\" \"Wearing this heat-resistant tunic made by the Gorons, you'll be able to tolerate even scorching temperatures.\" The Goron Tunic is the second Tunic Link finds. It is found inside Goron City when Link is an adult. He receives it from Link the Goron, but he can also buy one from the shop for 200 rupees if he ever loses it. It is heat resistant, and will allow Link to be able to walk into the Death Mountain Crater and the Fire Temple.",
-        "sprite": true,
-        "pixelated": false
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/oot-items/zora-tunic.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Zora Tunic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Zora_Tunic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This diving suit is adult size, so it won't fit a kid. Wear it, and you won't drown underwater.\" \"A diving tunic woven with Zora techniques. It allows the wearer to breathe underwater.\" \"Wearing this diving tunic made by the Zora, you can stay underwater as long as you want without coming up for air.\" The Zora Tunic is found in Zora Domain in two different ways. They can be given to you for free if you melt King Zora out of the ice with Blue Fire, and it can also be purchased from the Zora Shop for 300 rupees, but it also blocked by ice that must be melted by Blue Fire. This tunic gives Link the ability to breathe underwater, a key factor in completing the Water Temple.",
-        "sprite": true,
-        "pixelated": false
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/oot-items/lens-es-of-truth.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Lens(es) of Truth",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Lens%28es%29_of_Truth",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"Set it to and press to look through it! Mysterious things are hidden everywhere! Be sure to try to use it outside of the well. Seeing the truth will cost magic power, so press again to stop using it.\" \"A magic lens that reveals hidden wonders. Use it to see the truth beneath an illusion.\" \"Magic goggles that reveal the truth, also known as the eyes of truth. These will consume magic power when worn.\" The Lens of Truth - Lenses of Truth in the Switch 2 version - is an item found after defeating Dead Hand at the Bottom of the Well as a child. Using Magic Power, it allows Link to see invisible walls, see through walls that weren't really there, as well as invisible enemies. This is essential, especially in the Bottom of the Well and the Shadow Temple.",
-        "sprite": true,
-        "pixelated": false
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/oot-items/keaton-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Keaton Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Keaton_Mask",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"You'll be a popular guy with this mask on!\" \"A mask of the ever-popular Keaton. Wearing it could make anyone popular!\" \"This mask looks like everyone's favorite: Keaton! Wearing one may make you more popular too!\" The Keaton Mask is the first Mask Link will receive from the Happy Mask Salesman. He must take it to the Kakariko Village gatekeeper in Kakariko Village, who will purchase it for 20 rupees. After he does so, Link can go back to the Happy Mask Shop and pay the Happy Mask Salesman 10 rupees. This will allow Link to use the next mask.",
-        "sprite": true,
-        "pixelated": false
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/oot-items/skull-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Skull Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Skull_Mask",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"You feel like a monster while you wear this mask!\" \"A mask crafted to look like a monster. It makes you look scary, but also tough.\" \"This mask looks like a monster's face— anyone who wears it looks extra tough.\" The Skull Mask is the second mask Link receives from the Happy Mask Salesman. Link must take this mask and show it to the lone Skull Kid in the Lost Woods. He will purchase it, but for only 10 rupees, half of the actual price. This mask can also be used to get a Deku Stick expansion from the Forest Stage in the Lost Woods, as well as keeping Keese from attacking Link. When Link goes back to the Happy Mask Salesman, he must pay him 20 rupees to get the next mask.",
-        "sprite": true,
-        "pixelated": false
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/oot-items/spooky-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Spooky Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Spooky_Mask",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"You can scare many people with this mask!\" \"A wooden mask with a woeful expression. A mask like this would scare anybody.\" \"The woeful expression on this wooden mask is enough to unnerve anyone.\" The Spooky Mask is the third mask Link can borrow from the Happy Mask Shop. He must take it to the Graveyard Boy in the Graveyard. The boy will purchase it from Link for full price (30 rupees). Link can then go to the Happy Mask Shop and pay the fee to get the next mask.",
-        "sprite": true,
-        "pixelated": false
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/oot-items/bunny-hood.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Bunny Hood",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Bunny_Hood",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"The hood's long ears are so cute!\" \"A mask with a rabbit motif. Who could resist those floppy ears?\" \"This stylish headpiece is extra rabbity. Who can resist those floppy ears?\" The Bunny Hood is a mask that can be borrowed from the Happy Mask Shop, the fourth in the Happy Mask Shopkeeper side quest. Unlike in Majora's Mask, the Bunny Hood gives Link no real speed or agility powers, but it does make it so the Stalchildren no longer come out at night, as long as he is wearing it. It can be given to the Running Man, who will purchase it for 500 rupees in the N64 and 3DS versions, or 200 rupees in the Switch 2 version. Link can then go to the Happy Mask Shop, pay the 50 rupees needed for borrowing the mask, and is now given access to four different masks.",
-        "sprite": true,
-        "pixelated": false
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/oot-items/mask-of-truth.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Mask of Truth",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Mask_of_Truth",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"You borrowed a Mask of Truth. Wear it with to show it off! Show it to many people!\" \"A mysterious mask of the Sheikah. It is said to reveal truths to the wearer.\" \"This mask is a mysterious Sheikah artifact that allows its wearer to hear the secrets of the world.\" The Mask of Truth is a mask that can be borrowed from the Happy Mask Shop once the Happy Mask Shopkeeper side quest has been completed. This Mask will allow Link to be able to hear the hidden messages from the Gossip Stones. It can also be presented on the Forest Stage to receive a Deku-Nut Bag upgrade.",
-        "sprite": true,
-        "pixelated": false
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/oot-items/goron-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Goron Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Goron_Mask",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"Wear it with to show it off! It will make your head look big, though.\" \"A mask made to look like a Goron's face. Oversized with big, beady eyes to match.\" \"Just like a Goron, this mask has a big, round face and dark, beady eyes.\" The Goron Mask is a mask that can be worn only after completing the Happy Mask Shopkeeper side quest. Unlike in Majora's Mask, this mask will only allow Link to wear it around, not turn him into a Goron. It is used as a gag item, getting humorous reactions from other characters.",
-        "sprite": true,
-        "pixelated": false
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/oot-items/zora-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Zora Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Zora_Mask",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"With this mask, you can become one of the Zoras! \" \"A mask in the shape of a Zora's face. The eye and nose lines are quite striking.\" \"Look just like a Zora in this angular, striking mask.\" The Zora Mask is a mask that can be attained only after completing the Happy Mask Shopkeeper side quest. This mask gives Link no special powers of any kind. It is just a sort of gag item, used to get funny reactions from other characters.",
-        "sprite": true,
-        "pixelated": false
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/oot-items/gerudo-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Gerudo Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Gerudo_Mask",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This mask will make you look like...a girl?\" \"A mask that looks like a Gerudo woman. It is both beautiful and exotic.\" \"This mask looks just like one of the ladies of the Gerudo. It has a certain striking allure to it.\" The Gerudo Mask is a mask that can be borrowed from the Happy Mask Shop after completing the Happy Mask Shopkeeper side quest. It gives Link no special powers, and is mainly a gag item. It can be worn to illicit funny reactions from other characters.",
-        "sprite": true,
-        "pixelated": false
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/oot-items/kokiri-boots.png",
-        "imageWidth": 124,
-        "imageHeight": 129,
-        "location": "Kokiri Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Kokiri_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This is Link's standard choice of footwear.\" The Kokiri Boots are the main boots both Young Link and Adult Link wear. They hold no special properties.",
-        "sprite": true,
-        "pixelated": false
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/oot-items/iron-boots.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Iron Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Iron_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"So heavy, you can't run. So heavy, you can't float.\" \"Boots so heavy that they make it impossible to run. If you enter the water wearing them, you will sink.\" \"The weight of these hefty boots makes it impossible to run or swim— but they're excellent for sinking.\" These extremely heavy boots allow Link to dive deep underwater and walk around. They are found in the Ice Cavern. Another trait is the ability to resist high winds experienced inside the Shadow Temple and Ganondorf's Castle. They can only be worn by Adult Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/oot-items/hover-boots.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Hover Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Hover_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"With these mysterious boots you can hover above the ground. The downside? No traction! You can even use these to walk for short periods where there is no solid ground. Be brave and trust in the boots!\" \"Strange boots that float just off the ground. They allow you to walk on air, though only briefly.\" \"With these remarkable boots on, you'll float just off the ground, allowing you to briefly walk on thin air.\" The Hover Boots give their wearer the ability to float over gaps in the ground, as well as water, for a short amount of time at the cost of low traction. They are located within the Shadow Temple after defeating Dead Hand. This is very important to make progress within the Shadow Temple, and comes in handy in at least one puzzle in the Spirit Temple. Only Adult Link can wear them.",
-        "sprite": true,
-        "pixelated": false
+        "id": 40
       },
       {
-        "id": 41,
-        "image": "/hearts/oot-items/echo-gem.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Echo Gem",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Echo_Gem_%28Switch_2%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"Equipping this gem will help you detect nearby Gold Skulltulas through a combination of light and sound.\"",
-        "sprite": true,
-        "pixelated": false
+        "id": 41
       },
       {
-        "id": 42,
-        "image": "/hearts/oot-items/fairy-kid-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Fairy-Kid Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Fairy-Kid_Mask_%28Switch_2%2C_amiibo-exclusive%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"A nostalgic mask that reminds you of when you first set out from Kokiri Forest on your adventure.\"",
-        "sprite": true,
-        "pixelated": false
+        "id": 42
       },
       {
-        "id": 43,
-        "image": "/hearts/oot-items/princess-mask.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Princess Mask",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Princess_Mask_%28Switch_2%2C_amiibo-exclusive%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "\"This nostalgic mask reminds you of when you first met the princess in the Hyrule Castle courtyard.\"",
-        "sprite": true,
-        "pixelated": false
+        "id": 43
       },
       {
-        "id": 44,
-        "image": "/hearts/oot-items/fairy-ocarina.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Fairy Ocarina",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Fairy_Ocarina",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"This is a memento from Saria. Set it to and press to start playing it! ... You can play different notes with and the four Buttons. Press to quit playing, or to start your song over again.\" \"A treasured keepsake from Saria. Its gentle tones create soothing melodies.\" \"A gift from your friend Saria, this ocarina is a treasured keepsake. Its gentle tone lends itself to soothing melodies.\" Saria gives you this Ocarina just as you are leaving Kokiri Forest for the first time. This allows Link to learn and play the mystical songs he finds along his journey, Zelda's Lullaby being the first. This Ocarina is superseded when Link receives the Ocarina of Time, making it an item only used by Young Link.",
-        "sprite": true,
-        "pixelated": false
+        "id": 44
       },
       {
-        "id": 45,
-        "image": "/hearts/oot-items/ocarina-of-time.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "location": "Ocarina of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Ocarina_of_Time",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"This is the Royal Family's hidden treasure which Zelda left behind. It glows with a mystical light... \" \"A treasure of Hyrule's Royal Family. Its music possesses mystical powers.\" \"A treasure of the royal family of Hyrule, this instrument's tone is imbued with a mysterious, otherworldly power.\" The Ocarina of Time has the ability to open the Door of Time once the Song of Time is played at the Pedestal of Time. Link retrieves it from the moat surrounding the Hyrule Castle, where Princess Zelda had thrown it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 45
       },
       {
         "id": 46,
-        "image": "/hearts/oot-upgrades/goron-bracelet.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Goron Bracelet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Goron_Bracelet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"Now you can pull up Bomb Flowers. Stand next to one and use to pull it up!\" \"A bracelet that grants Goron strength. While wearing it you can even pick bomb flowers.\" \"Housing the strength of a Goron, this bracelet grants you the ability to pick bomb flowers when worn.\" The Goron Bracelet is an item Link is given after he agrees to help Darunia. This item allows Link to pick up Bomb Flowers, as well as grass clumps from the ground.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-upgrades",
           "id": 22
@@ -4048,18 +1014,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 47,
-        "image": "/hearts/oot-upgrades/silver-gauntlets.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Silver Gauntlets",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Silver_Gauntlets",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"If you equip them, you can easily push and pull very heavy things!\" \"Mystical gauntlets surging with strength. Wearing them allows you to lift very large objects.\" \"These wondrous gauntlets impart great magical strength. With these on, you can move heavy objects with ease.\" The Silver Gauntlets are an item found inside the Spirit Temple as a child. After Link defeats an Iron Knuckle, he will find the Silver Gauntlets, but won't be able to wear them until he is an adult. These gauntlets will allow Link to be able to lift and throw the silver stones, as well as push the large, gray blocks found within the Spirit Temple.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-upgrades",
           "id": 23
@@ -4067,18 +1021,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 48,
-        "image": "/hearts/oot-upgrades/golden-gauntlets.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Golden Gauntlets",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Golden_Gauntlets",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"You can feel even more power coursing through your arms! Grab with and lift stuff up!\" \"Gauntlets overflowing with magic strength. While wearing them you can lift even the heaviest objects.\" \"Brilliant gauntlets that flood the wearer with magical strength. With these on, you can lift even the heaviest of objects.\" Golden Gauntlets are found inside Ganondorf's Castle, located in the Shadow trial. These will allow Link to lift and throw the large black pillars found inside the castle, as well as on the trail nearby.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-upgrades",
           "id": 24
@@ -4086,18 +1028,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 49,
-        "image": "/hearts/oot-upgrades/silver-scale.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Silver Scale",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Silver_Scale",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"Jump into the water and press . You can dive deeper than you could before.\" \"A silver Zora scale. While wearing it, you can dive deeper than you could before.\" \"With this shimmering Zora scale, you can dive deeper than you could before, and you don't even need to equip it!\" This item allows Link to dive six meters underwater before needing to go up for air. It can only be obtained after completing the Diving Game in Zora Domain. It is needed to reach the bottle with Ruto's Letter.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-upgrades",
           "id": 13
@@ -4105,112 +1035,25 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 50,
-        "image": "/hearts/oot-upgrades/golden-scale.png",
-        "imageWidth": 140,
-        "imageHeight": 140,
-        "location": "Golden Scale",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Items#Golden_Scale",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Collection",
-        "description": "\"Jump into the water and press . Now you can dive much deeper than you could before!\" \"A brilliant golden Zora scale. With this, you can dive to great depths.\" \"With this brilliant golden Zora scale, you can dive to great depths.\" This item allows Link to dive 9 meters underwater before needing to go up for air. It is found after catching a fish 13 pounds or higher[Switch 2?] at the Fishing Pond in Lake Hylia. It is not necessary to complete the game, but does allow Link to get the Piece of Heart in the Lakeside Laboratory by diving to the very bottom of the tank in the lab.",
-        "sprite": true,
-        "pixelated": false,
         "sync": {
           "collection": "oot-upgrades",
           "id": 14
         }
       },
       {
-        "id": 51,
-        "image": "/hearts/oot-items/potion-shop-bottle.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "locationImage": null,
-        "locationImageWidth": null,
-        "locationImageHeight": null,
-        "location": "Potion Shop Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Bottles#Potion_Shop_%28Switch_2_only%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "In Ocarina of Time (Switch 2), when Link first enters Hyrule Castle Town, the Potion Shop is in uproar after a bug escaped. If Link enters the shop, the Potion Shopkeeper gives him a bottle to capture the bug and take it away; he can keep the bottle afterward and is given Red Potion to fill it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 51
       },
       {
-        "id": 52,
-        "image": "/hearts/oot-items/cucco-lady-s-bottle.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "locationImage": null,
-        "locationImageWidth": null,
-        "locationImageHeight": null,
-        "location": "Cucco Lady's Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Bottles#Cucco_Lady",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "When Link arrives at Kakariko Village, he can speak with the Cucco Lady beside her empty Cucco Pen. Her Cuccos have flown away and she asks you to return them to the pen. There are seven Cuccos in total and if you return them all, the Cucco Lady will reward you with an Empty Bottle. View the Ocarina of Time Cucco Locations for a detailed guide.",
-        "sprite": true,
-        "pixelated": false
+        "id": 52
       },
       {
-        "id": 53,
-        "image": "/hearts/oot-items/talon-s-bottle.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "locationImage": null,
-        "locationImageWidth": null,
-        "locationImageHeight": null,
-        "location": "Talon's Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Bottles#Super_Cuccos",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "After Link wakes up Talon outside of Hyrule Castle, he will return to Lon Lon Ranch. When you arrive at Lon Lon Ranch, enter the first building on the left to find Talon. For 10 Rupees, you can play the Cucco-Finding Game. Talon will release three Super Cuccos and you have 30 seconds to find them. They get mixed in with the other identical-looking Cuccos. You can pick them up one by one, and Talon will indicate if the one you grabbed is a Super Cucco. One trick is before you speak with Talon, grab all of the Cuccos and toss them behind the table as they will likely stay there while you play the mini-game. This way when Talon releases the Super Cuccos, you'll immediately know which ones are correct. If you are able to find the three Super Cuccos within 30 seconds, you will be given a Bottle that is filled with Lon Lon Milk. After drinking the Milk, you are able to keep the bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 53
       },
       {
-        "id": 54,
-        "image": "/hearts/oot-items/ruto-s-letter-bottle.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "locationImage": null,
-        "locationImageWidth": null,
-        "locationImageHeight": null,
-        "location": "Ruto's Letter Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Bottles#Ruto%27s_Letter",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "This is the one bottle in the game that is required to get as it is part of the main storyline. After arriving at Zora Domain, you will meet up with King Zora. Just to the left of his throne room, you will find a Zora who runs the Diving Game. If you successfully grab all the objects they throw within the allocated amount of time, you will win the game. Return to the Zora to acquire the Silver Scale. Using the Silver Scale, you can swim deep underneath the water at Zora Domain, where there is a waterway that connects with Lake Hylia. Once you arrive at Lake Hylia, you will notice a bottle nearby. Swim all the way down to retrieve the bottle, which has Ruto's Letter inside. Return to King Zora and show him Ruto's Letter. This will cause him to move aside, allowing you to access Zora Fountain. More importantly, Link will now be able to keep the Empty Bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 54
       },
       {
-        "id": 55,
-        "image": "/hearts/oot-items/poe-collector-s-bottle.png",
-        "imageWidth": 124,
-        "imageHeight": 124,
-        "locationImage": null,
-        "locationImageWidth": null,
-        "locationImageHeight": null,
-        "location": "Poe Collector's Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ocarina_of_Time_Bottles#Big_Poes",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "After Acquiring Epona and acquiring the Fairy Bow from the Forest Temple, you can complete another side quest to earn an Empty Bottle. While riding around on Epona in Hyrule Field, you will encounter 10 Big Poes - in the Switch 2 version, Epona must jump over the logs and fences lit with purple lanterns to make them appear. You must shoot each Big Poe twice with an arrow to defeat them. You can then store them in a bottle. Bring the Big Poes to the Poe Collector, located at the Ghost Shop, which is the first building when you enter the ruins of Hyrule Castle Town. When you bring him Big Poes, he will reward you with some rupees. In Ocarina of Time (N64) and Ocarina of Time 3D, once you have brought him all 10 Big Poes, he will reward you with an Empty Bottle. In the Switch 2 version, only five are required for the bottle (bringing all ten earns a Gold Rupee).",
-        "sprite": true,
-        "pixelated": false
+        "id": 55
       }
     ],
     "defaultIds": [
@@ -4220,14 +1063,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     "id": "alttp-upgrades",
+    "gameId": "alttp",
+    "gameTitle": "A Link to the Past",
     "title": "A Link to the Past — Upgrades",
     "titleLogo": "/titles/alttp.webp",
     "navIcon": "/icons/alttp.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "alttp",
-    "gameTitle": "A Link to the Past",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -4235,34 +1078,10 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/alttp-upgrades/arrow-capacity.png",
-        "imageWidth": 60,
-        "imageHeight": 60,
-        "location": "Arrow Capacity",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Arrow_Capacity",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Arrows",
-        "description": "When Link first gets the Bow and Arrow he can hold a maximum of 30 Arrows. This can be upgraded all the way to 70 Arrows. Go to the Pond of Happiness which is located in the cave in the middle of Lake Hylia at the southeast portion of the Overworld. You will need Flippers in order to reach the island. Go inside and you will find a lake. It will ask if you would like to throw in Rupees. Throw in the biggest amount that it allows. It will say that you will have good luck or bad luck. Wait about 20 seconds and go to the pond again and throw in some more Rupees. Although on the Switch version of the game, you do not need to leave the pond area at all to continue throwing in Rupees. It will automatically restart the process about every 8 seconds. Once the total reaches 100 Rupees, a Fairy will come up and ask if you would like to upgrade Arrows or Bombs. It will upgrade your capacity, and you can keep upgrading until you reach a total of 70 Arrows.",
-        "sprite": true,
-        "pixelated": true
+        "id": 1
       },
       {
         "id": 2,
-        "image": "/hearts/alttp-upgrades/silver-arrows.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Silver Arrows",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Silver_Arrows",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Arrows",
-        "description": "After Link has acquired the Fifth and Sixth Crystal, he can buy a Super Bomb at the Bomb Shop, which is the Dark World counterpart of Link's house. Buy one and it will follow you around. Walk with the Super Bomb around the overworld to the Pyramid of Power found right in the center of the map. There is a crack in the wall on the left portion of the Pyramid and the bomb can be used to blow open a hole. Inside, you'll find a Fairy, and if you throw in the Bow and Arrow, the fairy will return it to you and will give you the Silver Arrows. These are much more powerful and will kill almost every basic enemy with a single shot. They are required in order to defeat Ganon using traditional means.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 18
@@ -4270,52 +1089,16 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 3,
-        "image": "/hearts/alttp-upgrades/bombs.png",
-        "imageWidth": 51,
-        "imageHeight": 54,
-        "location": "Bomb Capacity",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Bombs",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "When Link first acquires some Bombs, he can hold a maximum of 10 Bombs. This can be upgraded all the way to 50 Bombs. Go to the Pond of Happiness which is located in the cave in the middle of Lake Hylia at the southeast portion of the Overworld. You will need Flippers in order to reach the island. Go inside and you will find a lake. It will ask if you would like to throw in Rupees. Throw in the biggest amount that it allows. It will say that you will have good luck or bad luck. Wait about 20 seconds and go to the pond again and throw in some more Rupees. Once the total reaches 100 Rupees, a Fairy will come up and ask if you would like to upgrade Arrows or Bombs. It will upgrade your capacity, and you can keep upgrading until you reach a total of 50 Bombs.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 19
         }
       },
       {
-        "id": 4,
-        "image": "/hearts/alttp-upgrades/magic-meter.png",
-        "imageWidth": 32,
-        "imageHeight": 90,
-        "location": "Magic Meter",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Magic_Meter",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the small area at the east side of Kakariko Village, where there is a single building, there is a cave with a hole next to it. Go up the stairs and use your Magic Hammer to pound the peg and then jump down into the hole. Walk up a screen and you'll find a green structure with a little bowl. Sprinkle some Magic Powder on it and a Bat will come out and cast a spell at you. This will make it so magical items will only consume half of the magic that they originally used. The bat makes it seem like he's hurting you, but he's actually helping you.",
-        "sprite": true,
-        "pixelated": true
+        "id": 4
       },
       {
         "id": 5,
-        "image": "/hearts/alttp-upgrades/boomerang.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Boomerangs",
-        "description": "While you walk through Hyrule Castle for the first time, you'll come across a treasure chest with the Boomerang. It can fetch items on the ground for you, as well as stun enemies.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 20
@@ -4323,18 +1106,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 6,
-        "image": "/hearts/alttp-upgrades/magical-boomerang.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Magical Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Magical_Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Boomerangs",
-        "description": "You can upgrade to the Magical Boomerang at the Waterfall of Wishing, located near the northeast portion of the Overworld. After acquiring the Flippers, simply walk into the waterfall, located just before the entrance to Zora's Waterfall. Inside you will find a pond where you can toss an item inside. Drop the Boomerang and the Fairy will appear and give you the upgraded Boomerang. This one is red and sparkly, but the big change is that it keeps flying until it hits the edge of the screen. This helps a lot in later dungeons where you can use this to hit a switch in the distance and retrieve items that are further away.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 21
@@ -4342,18 +1113,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 7,
-        "image": "/hearts/alttp-upgrades/fighter-s-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Fighter's Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Fighter%27s_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Swords",
-        "description": "Link's Uncle will give you this sword at the very beginning of the quest when Link ventures to Hyrule Castle. While it functions as Link's primary weapon for the early part of the quest, it is one of the weakest weapons that he has in his arsenal.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 1
@@ -4361,18 +1120,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 8,
-        "image": "/hearts/alttp-upgrades/master-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Master Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Master_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Swords",
-        "description": "After acquiring all three Pendants of Virtue, Link can go to the northwestern corner of the Lost Woods where he can pull the Master Sword from its pedestal. This sword is twice as powerful as the Fighter's Sword and it will shoot beam blades when Link has full health. This item is required to break the barrier that leads to the Hyrule Castle Tower, where Agahnim awaits.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 2
@@ -4380,18 +1127,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 9,
-        "image": "/hearts/alttp-upgrades/tempered-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Tempered Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Tempered_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Swords",
-        "description": "In the Dark World, go to the area just south of the Village of Outcasts, located where the Library was in the Light World. Use the Titan's Mitt to lift the rock and you'll find the Cursed Dwarven Swordsmith here. Talk with him and he will start to follow right behind you. Return to the Light World and head to the building that is one screen east of the main portion of Kakariko Village. Inside you can reunite the Dwarven Swordsmiths. Leave the house and go back in, and ask them to temper your sword, and they will do so for 10 Rupees. They will take it from you and will tell you to return shortly. Just leave the building, walk away for one screen, and then return to get the Tempered Sword. This red sword wields double the attack power as the Master Sword.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 3
@@ -4399,18 +1134,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 10,
-        "image": "/hearts/alttp-upgrades/golden-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Golden Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Golden_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Swords",
-        "description": "After Link has acquired the Fifth and Sixth Crystal, he can buy a Super Bomb at the Bomb Shop, which is located in the Dark World, right where Link's house was. Buy one and it will follow you around. Walk with the Super Bomb around the overworld to the Pyramid of Power found right in the center of the map. There is a crack in the wall on the left portion of the Pyramid and the bomb can be used to blow open a hole. Inside, you'll find a Fairy, and if you throw in the Tempered Sword, the fairy will return it to you and will give you the upgraded Golden Sword. This is the strongest sword in the game dealing twice the damage of the Tempered Sword and four times the damage as the Master Sword.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 4
@@ -4418,18 +1141,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 11,
-        "image": "/hearts/alttp-upgrades/fighter-s-shield.png",
-        "imageWidth": 50,
-        "imageHeight": 60,
-        "location": "Fighter's Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Fighter%27s_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Shields",
-        "description": "Link's Uncle will give you this shield at the very beginning of the quest when Link ventures to Hyrule Castle. It is the weakest shield in the game and is not able to block many attacks at all.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 5
@@ -4437,18 +1148,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 12,
-        "image": "/hearts/alttp-upgrades/red-shield.png",
-        "imageWidth": 56,
-        "imageHeight": 64,
-        "location": "Red Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Red_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Shields",
-        "description": "Link can get the Red Shield two different ways. It is sold in a shop in the Dark World for 500 Rupees, but the free way to get it is by getting it right after you get the Zora Flippers. Once you get the Zora Flippers and leave Zora's Waterfall. There is a small waterfall located at the top-left of the area just outside of Zora's Waterfall. Swim into the waterfall and it will take you to a fountain. It will ask you to throw something in. Throw in your Fighter's Shield and in return the fairy will give you the Red Shield. This upgrade allows Link to block weak fire attacks.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 6
@@ -4456,18 +1155,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 13,
-        "image": "/hearts/alttp-upgrades/mirror-shield.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Mirror Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Mirror_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Shields",
-        "description": "The Mirror Shield is the dungeon item found in Turtle Rock. It is much stronger than any other shield in the game, and it can block strong beam attacks. While it is the dungeon item of Turtle Rock, it is a completely optional item.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 7
@@ -4475,18 +1162,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 14,
-        "image": "/hearts/alttp-upgrades/green-jerkin.png",
-        "imageWidth": 60,
-        "imageHeight": 51,
-        "location": "Green Jerkin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Green_Jerkin",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Mails",
-        "description": "The Green Jerkin is the one that Link has at the very start of the game. It is Link's classic green tunic and it will be the tunic worn through the majority of Link's quest.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 8
@@ -4494,18 +1169,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 15,
-        "image": "/hearts/alttp-upgrades/blue-mail.png",
-        "imageWidth": 60,
-        "imageHeight": 51,
-        "location": "Blue Mail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Blue_Mail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Mails",
-        "description": "The Blue Mail is the dungeon item found in the fifth dungeon of the Dark World, the Ice Palace. This will reduce the damage that Link takes from attacks by 1/2. This tunic is completely optional during Link's quest.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 9
@@ -4513,18 +1176,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 16,
-        "image": "/hearts/alttp-upgrades/red-mail.png",
-        "imageWidth": 60,
-        "imageHeight": 51,
-        "location": "Red Mail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Red_Mail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Mails",
-        "description": "The Red Mail is the final dungeon item that Link will acquire, found deep within Ganon's Tower. Link will take 1/2 the amount of damage he took with the Blue Mail, or 1/4 the amount of damage he took while wearing the Green Mail. This tunic is completely optional during Link's quest.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 10
@@ -4532,18 +1183,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 17,
-        "image": "/hearts/alttp-upgrades/power-glove.png",
-        "imageWidth": 48,
-        "imageHeight": 54,
-        "location": "Power Glove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Power_Glove",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Gloves",
-        "description": "The Power Glove is the dungeon item of the Desert Palace. It gives Link the ability to lift up the white rocks, allowing Link to traverse new areas of the Overworld, as well as uncover new secrets.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 12
@@ -4551,18 +1190,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 18,
-        "image": "/hearts/alttp-upgrades/titan-s-mitt.png",
-        "imageWidth": 48,
-        "imageHeight": 54,
-        "location": "Titan's Mitt",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Upgrades#Titan%27s_Mitt",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Gloves",
-        "description": "Found as the dungeon item in Thieves' Town, the Titan's Mitt lets you lift up the black, heavy rocks found throughout the game. This item is required to navigate portions of the world, including being able to reach each of the final three crystals in the Dark World.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-items",
           "id": 13
@@ -4575,14 +1202,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     "id": "alttp-items",
+    "gameId": "alttp",
+    "gameTitle": "A Link to the Past",
     "title": "A Link to the Past — Items",
     "titleLogo": "/titles/alttp.webp",
     "navIcon": "/icons/alttp.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "alttp",
-    "gameTitle": "A Link to the Past",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -4591,18 +1218,6 @@ export const COLLECTIONS: Collection[] = [
     "heartPieces": [
       {
         "id": 1,
-        "image": "/hearts/alttp-upgrades/fighter-s-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Fighter's Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Fighter%27s_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Fighter's Sword is the first weapon Link possesses. He receives it from his Uncle in the basement of Hyrule Castle.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 7
@@ -4610,18 +1225,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 2,
-        "image": "/hearts/alttp-upgrades/master-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Master Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Master_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Master Sword is found in the Lost Woods and is the second sword. Link is able to draw the weapon from its resting place once he has retrieved the three pendants from the Eastern Palace, Desert Palace, and Tower of Hera.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 8
@@ -4629,18 +1232,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 3,
-        "image": "/hearts/alttp-upgrades/tempered-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Tempered Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Tempered_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Reunite the Dwarven Swordsmiths and pay them 10 Rupees to temper the sword. Return later to obtain the Tempered Sword.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 9
@@ -4648,18 +1239,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 4,
-        "image": "/hearts/alttp-upgrades/golden-sword.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Golden Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Golden_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "After obtaining the Tempered Sword and finding the Cursed Fairy in the Pyramid of Power, Link can throw in the Tempered Sword to receive the Golden Sword upgrade.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 10
@@ -4667,18 +1246,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 5,
-        "image": "/hearts/alttp-upgrades/fighter-s-shield.png",
-        "imageWidth": 50,
-        "imageHeight": 60,
-        "location": "Fighter's Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Fighter%27s_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Fighter's Shield is the first shield acquired in the game, and is received from Link's Uncle.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 11
@@ -4686,18 +1253,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 6,
-        "image": "/hearts/alttp-upgrades/red-shield.png",
-        "imageWidth": 56,
-        "imageHeight": 64,
-        "location": "Red Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Red_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Red Shield is an upgraded version of the Fighter's Shield, as it can protect Link from small fireballs fired by River Zoras and other creatures.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 12
@@ -4705,18 +1260,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 7,
-        "image": "/hearts/alttp-upgrades/mirror-shield.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Mirror Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Mirror_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Mirror Shield is found in Turtle Rock. It is able to reflect lasers from Laser Eyes.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 13
@@ -4724,18 +1267,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 8,
-        "image": "/hearts/alttp-upgrades/green-jerkin.png",
-        "imageWidth": 60,
-        "imageHeight": 51,
-        "location": "Green Jerkin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Green_Jerkin",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Green Jerkin is Link's starting outfit, and offers no special protection.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 14
@@ -4743,18 +1274,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 9,
-        "image": "/hearts/alttp-upgrades/blue-mail.png",
-        "imageWidth": 60,
-        "imageHeight": 51,
-        "location": "Blue Mail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Blue_Mail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Blue Mail is the second outfit found, and is located in the Ice Palace. It reduces the overall damage Link receives by 50%.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 15
@@ -4762,52 +1281,16 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 10,
-        "image": "/hearts/alttp-upgrades/red-mail.png",
-        "imageWidth": 60,
-        "imageHeight": 51,
-        "location": "Red Mail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Red_Mail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Red Mail is the third and final outfit, and is located in Ganon's Tower. It reduces the overall damage Link receives by 75%.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 16
         }
       },
       {
-        "id": 11,
-        "image": "/hearts/alttp-items/pegasus-boots.png",
-        "imageWidth": 51,
-        "imageHeight": 51,
-        "location": "Pegasus Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Pegasus_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Pegasus Boots allow Link to charge at high speeds with his sword, as well as smash certain rocks. They are obtained from Sahasrahla after gaining the Pendant of Courage in the Eastern Palace.",
-        "sprite": true,
-        "pixelated": true
+        "id": 11
       },
       {
         "id": 12,
-        "image": "/hearts/alttp-upgrades/power-glove.png",
-        "imageWidth": 48,
-        "imageHeight": 54,
-        "location": "Power Glove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Power_Glove",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Power Gloves allow Link to lift small and large gray stones, and are found in the Desert Palace.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 17
@@ -4815,97 +1298,25 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 13,
-        "image": "/hearts/alttp-upgrades/titan-s-mitt.png",
-        "imageWidth": 48,
-        "imageHeight": 54,
-        "location": "Titan's Mitt",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Titan%27s_Mitt",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Titan's Mitts are the upgraded version of the Power Gloves, allowing Link to lift black rocks. They are acquired in Thieves' Town.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 18
         }
       },
       {
-        "id": 14,
-        "image": "/hearts/alttp-items/zora-s-flippers.png",
-        "imageWidth": 54,
-        "imageHeight": 57,
-        "location": "Zora's Flippers",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Zora%27s_Flippers",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Zora's Flippers allow Link to swim in deeper water without drowning. They can be purchased at the hefty price of 500 Rupees at Zora's Waterfall.",
-        "sprite": true,
-        "pixelated": true
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/alttp-items/moon-pearl.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Moon Pearl",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Moon_Pearl",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Moon Pearl enables Link to keep his original form upon entering the Dark World. It is obtained in the Tower of Hera.",
-        "sprite": true,
-        "pixelated": true
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/alttp-items/lamp.png",
-        "imageWidth": 42,
-        "imageHeight": 54,
-        "location": "Lamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Lamp",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Lamp is the first item found in A Link to the Past. Found in a chest in Link's house, it relies on magic to light candles found in various places.",
-        "sprite": true,
-        "pixelated": true
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/alttp-items/bow.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Bow is a projectile weapon found in the Eastern Palace. Link starts out only being able to carry 30 arrows, but can carry as many as 70 by donating Rupees at the Pond of Happiness.",
-        "sprite": true,
-        "pixelated": true
+        "id": 17
       },
       {
         "id": 18,
-        "image": "/hearts/alttp-upgrades/silver-arrows.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Silver Arrow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Silver_Arrow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Silver Arrows can be found by tossing the bow in the fountain at the Pyramid of Power. The Silver Arrows are needed to defeat Ganon.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 2
@@ -4913,18 +1324,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 19,
-        "image": "/hearts/alttp-upgrades/bombs.png",
-        "imageWidth": 51,
-        "imageHeight": 54,
-        "location": "Bomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Bombs are explosive items that Link can place to damage walls, enemies, and activate switches. They are available in most shops and can be found in dungeons. Link starts out only being able to carry 10 bombs at a time, but can hold a maximum of 50 by donating Rupees at the Pond of Happiness.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 3
@@ -4932,18 +1331,6 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 20,
-        "image": "/hearts/alttp-upgrades/boomerang.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Boomerang is a ranged weapon that can be used to stun enemies or activate switches. It is found in Hyrule Castle on the way to rescuing Princess Zelda.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 5
@@ -4951,277 +1338,61 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         "id": 21,
-        "image": "/hearts/alttp-upgrades/magical-boomerang.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Magical Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magical_Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Magical Boomerang is an upgraded version of the previous Boomerang, having the ability to fly farther and cut down plants. It is found by throwing the normal boomerang into the Waterfall of Wishing.",
-        "sprite": true,
-        "pixelated": true,
         "sync": {
           "collection": "alttp-upgrades",
           "id": 6
         }
       },
       {
-        "id": 22,
-        "image": "/hearts/alttp-items/bug-catching-net.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Bug-Catching Net",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bug-Catching_Net",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Bug Catching Net is used to catch bugs and fairies. It is given to Link by the sick child in Kakariko Village.",
-        "sprite": true,
-        "pixelated": true
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/alttp-items/hookshot.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Hookshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Hookshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Hookshot is an item used to latch on to certain things such as items and chests and draw Link to them like a mechanical Grappling Hook. It is found in the Swamp Palace.",
-        "sprite": true,
-        "pixelated": true
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/alttp-items/mushroom.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Mushroom",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Mushroom",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Mushroom is used by Syrup to make Magic Powder. It can be found in Lost Woods.",
-        "sprite": true,
-        "pixelated": true
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/alttp-items/magic-powder.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Magic Powder",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Powder",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Magic Powder is an item used to create fires or turn enemies into something else. It is acquired by bringing the Mushroom from the Lost Woods to Syrup.",
-        "sprite": true,
-        "pixelated": true
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/alttp-items/fire-rod.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Fire Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Fire_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Fire Rod is an item that spits out balls of fire and is capable of burning most enemies. It can also be used to light torches from a distance, and is found in Skull Woods.",
-        "sprite": true,
-        "pixelated": true
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/alttp-items/ice-rod.png",
-        "imageWidth": 54,
-        "imageHeight": 57,
-        "location": "Ice Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Ice_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Ice Rod is an item that shoots out a blue beam to freeze enemies. It is found in a cave on the eastern shore of Lake Hylia.",
-        "sprite": true,
-        "pixelated": true
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/alttp-items/magic-hammer.png",
-        "imageWidth": 57,
-        "imageHeight": 57,
-        "location": "Magic Hammer",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Hammer",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Magic Hammer is an item used for flipping over enemies, or penetrating their hard outer shells. It is also used to knock down certain fence posts blocking Link's path, and is found in the Dark Palace.",
-        "sprite": true,
-        "pixelated": true
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/alttp-items/flute.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Flute",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Flute",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The flute is an instrument used to teleport to one of eight locations via bird-travel. It is acquired by digging it up in the Haunted Grove.",
-        "sprite": true,
-        "pixelated": true
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/alttp-items/book-of-mudora.png",
-        "imageWidth": 45,
-        "imageHeight": 54,
-        "location": "Book of Mudora",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Book_of_Mudora",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Book of Mudora is a book used to translate the Ancient Hyrulean Language in various places throughout the game. It is found in the House of Books south of Kakariko Village.",
-        "sprite": true,
-        "pixelated": true
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/alttp-items/shovel.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Shovel",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Shovel",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Link can use the shovel to help find Flute Boy's flute. It is replaced with the Flute afterwards.",
-        "sprite": true,
-        "pixelated": true
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/alttp-items/cane-of-somaria.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Cane of Somaria",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Cane_of_Somaria",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Cane of Somaria is used to create blocks out of thin air, and is found in the sixth dungeon: Misery Mire.",
-        "sprite": true,
-        "pixelated": true
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/alttp-items/cane-of-byrna.png",
-        "imageWidth": 54,
-        "imageHeight": 57,
-        "location": "Cane of Byrna",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Cane_of_Byrna",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Cane of Byrna is used to protect Link by rapidly spinning around him, forming a protective barrier against most enemies. It is found in a cave on Death Mountain.",
-        "sprite": true,
-        "pixelated": true
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/alttp-items/magic-cape.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Magic Cape",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Cape",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Magic Cape is used to turn Link invisible, rendering him invincible for a short time as well as allowing him to pass through obstacles. It can be found in the Graveyard in the Light World.",
-        "sprite": true,
-        "pixelated": true
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/alttp-items/magic-mirror.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Magic Mirror",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Magic_Mirror",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Magic Mirror is used to transport Link from the Dark World to the corresponding location in the Light World, leaving a portal for him to return if needed. It is acquired from the Lost Old Man inside Death Mountain.",
-        "sprite": true,
-        "pixelated": true
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/alttp-items/ether-medallion.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Ether Medallion",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Ether_Medallion",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The Ether Medallion calls down a strike of lightning, attacking all enemies on screen. Any enemy that is not destroyed is frozen as if hit with the Ice Rod. Ether can be found on a bridge west of the Tower of Hera. A green tablet, that needs the Book of Mudora to translate it, tells Link to raise the Master Sword to the sky. Ether is needed to clear the skies in Misery Mire.",
-        "sprite": true,
-        "pixelated": true
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/alttp-items/quake-medallion.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Quake Medallion",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Quake_Medallion",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Link slams his sword into the ground, unleashing a shockwave that will either destroy an enemy or turn them into a Slime. The Quake Medallion can be found at the Lake of Ill Omen in a circle of stones. By throwing a rock into the circle, a Catfish will appear and offer Link the medallion. Quake is needed to open Turtle Rock.",
-        "sprite": true,
-        "pixelated": true
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/alttp-items/bombos-medallion.png",
-        "imageWidth": 54,
-        "imageHeight": 54,
-        "location": "Bombos Medallion",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_to_the_Past_Items#Bombos_Medallion",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Link sends out a ring of fire from his sword, destroying all enemies on the screen. The Bombos Medallion can be found by going to the swamp in the Dark World, and use the Magic Mirror to end up on a cliff in the Desert of Mystery. Use the Book of Mudora to read the tablet.",
-        "sprite": true,
-        "pixelated": true
+        "id": 38
       }
     ],
     "defaultIds": [
@@ -5230,14 +1401,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     "id": "tww-heartpieces",
+    "gameId": "tww",
+    "gameTitle": "The Wind Waker",
     "title": "The Wind Waker",
     "titleLogo": "/titles/tww.webp",
     "navIcon": "/icons/tww.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 4,
     "heartRow": true,
-    "gameId": "tww",
-    "gameTitle": "The Wind Waker",
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -5245,658 +1416,149 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tww-heartpieces/heart-01.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Forsaken Fortress",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forsaken_Fortress",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the bottom floor of the room with the map in the Forsaken Fortress. In the corner behind the barrels there is a switch; step on it to open the gate of the jail cell and find a chest inside containing the Piece of Heart."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tww-heartpieces/heart-02.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On Windfall Island, play Hide-and-Seek with the Killer Bees and win. Ivan will give this Piece of Heart as a reward."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tww-heartpieces/heart-03.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [
-          "Enough Rupees to play Sinking Ships (10)"
-        ],
-        "conditionText": "Enough Rupees to play Sinking Ships (10)",
-        "world": null,
-        "category": null,
-        "description": "Play Salvatore's mini-game Sinking Ships on Windfall Island and beat the game in less than 24 shots. Link will be rewarded with a Piece of Heart."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tww-heartpieces/heart-04.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Pawprint Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Pawprint_Isle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Sail to Pawprint Isle and crawl into the dome at the center of the island. Drop into the grotto, and then defeat the Red ChuChus along the path nearby. Open the treasure chest at the end for a Piece of Heart."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tww-heartpieces/heart-05.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Postbox",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Postbox",
-        "conditions": [
-          "Sort 25 letters for Baito"
-        ],
-        "conditionText": "Sort 25 letters for Baito",
-        "world": null,
-        "category": null,
-        "description": "Play Mail Sorting on Dragon Roost Island and complete the 25-letter sort for Baito. Afterwards, mail the letter to his mother; the closest postbox is outside near the King of Red Lions. She'll soon mail a reply back, and it will contain a Piece of Heart."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tww-heartpieces/heart-06.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Postbox",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Postbox",
-        "conditions": [
-          "Farore's Pearl"
-        ],
-        "conditionText": "Acquire Farore's Pearl",
-        "world": null,
-        "category": null,
-        "description": "After finishing the Forbidden Woods and obtaining Farore's Pearl, check a postbox for a letter from the Rito Chieftain. After reading it, Link will receive the Piece of Heart."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tww-heartpieces/heart-07.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Five-Star Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Five-Star_Isles",
-        "conditions": [
-          "Treasure Chart #33"
-        ],
-        "conditionText": "Acquire Treasure Chart #33",
-        "world": null,
-        "category": null,
-        "description": "Sail to Five-Star Isles and use Treasure Chart #33 to locate the sunken treasure. Salvage it to receive the Piece of Heart."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tww-heartpieces/heart-08.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Five-Star Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Five-Star_Isles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Enter the submarine to the south of the Five-Star Isles and defeat the enemies inside. Open the chest for Piece of Heart #8."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tww-heartpieces/heart-09.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Angular Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Angular_Isles",
-        "conditions": [
-          "Treasure Chart #15"
-        ],
-        "conditionText": "Acquire Treasure Chart #15",
-        "world": null,
-        "category": null,
-        "description": "Sail to the Angular Isles and use the treasure chart to find the chest. It will contain a Piece of Heart."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tww-heartpieces/heart-10.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Angular Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Angular_Isles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Climb onto the larger of the islands composing the Angular Isles. Push and pull the blocks around the island to get up to the top. Open the chest located here for Piece of Heart #10."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tww-heartpieces/heart-11.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Headstone Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Headstone_Island",
-        "conditions": [
-          "a Hyoi Pear"
-        ],
-        "conditionText": "Acquire a Hyoi Pear",
-        "world": null,
-        "category": null,
-        "description": "Buy some Hyoi Pears and travel to Headstone Island. Use a pear to take control of a Seagull and fly to the top of the island. The Piece of Heart is located here; make sure the seagull grabs it, and then return to controlling Link to claim it."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tww-heartpieces/heart-12.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Diamond Steppe Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Diamond_Steppe_Island",
-        "conditions": [
-          "Treasure Chart #23"
-        ],
-        "conditionText": "Acquire Treasure Chart #23",
-        "world": null,
-        "category": null,
-        "description": "Make your way over to Diamond Steppe Island and find the patch of light using the treasure chart. Salvage the chest and open it to find this Piece of Heart."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tww-heartpieces/heart-13.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Needle Rock Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Needle_Rock_Isle",
-        "conditions": [
-          "a Hyoi Pear"
-        ],
-        "conditionText": "Acquire a Hyoi Pear",
-        "world": null,
-        "category": null,
-        "description": "Use a Hyoi Pear to take control of a Seagull. Fly it to the top of the island, hit the switch, then return to Link. The flames surrounding a chest will disappear, allowing you to grab the Piece of Heart inside."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tww-heartpieces/heart-14.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Greatfish Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Greatfish_Isle",
-        "conditions": [
-          "Deku Leaf"
-        ],
-        "conditionText": "Acquire the Deku Leaf",
-        "world": null,
-        "category": null,
-        "description": "Climb up to the top of the small island on Greatfish Isle. Adjust the wind direction and float with the Deku Leaf northwest to a small ledge nearby. There is a treasure chest located here containing this Piece of Heart."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tww-heartpieces/heart-15.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Six-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Six-Eye_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Board the submarine to the southwest of Six-Eye Reef and defeat the three Moblins inside. Climb the ladder and open the chest for Piece of Heart #15."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tww-heartpieces/heart-16.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Outset Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Outset_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Visit Orca and accept his challenge of attempting to hit him 500 times with a sword. If Link succeeds, Orca will give him Piece of Heart #16."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tww-heartpieces/heart-17.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Stone Watcher Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Stone_Watcher_Island",
-        "conditions": [
-          "Cannon"
-        ],
-        "conditionText": "Acquire the Cannon",
-        "world": null,
-        "category": null,
-        "description": "Look for the enemy outlook platform near Stone Watcher Island and destroy the cannons underneath. Climb up the outlook and open the chest that appears for this Piece of Heart."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tww-heartpieces/heart-18.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Tingle Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tingle_Island",
-        "conditions": [
-          "Cannon (or Boomerang)"
-        ],
-        "conditionText": "Acquire the Cannon (or Boomerang)",
-        "world": null,
-        "category": null,
-        "description": "A Big Octo can be found to the north of Tingle Island; defeat it using your cannon or boomerang and then use the Grappling Hook to haul up the treasure where it was killed. The chest contains Piece of Heart #18."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tww-heartpieces/heart-19.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Spectacle Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Spectacle_Island",
-        "conditions": [
-          "Enough Rupees to play Barrel Shoot (50)"
-        ],
-        "conditionText": "Enough Rupees to play Barrel Shoot (50)",
-        "world": null,
-        "category": null,
-        "description": "Visit Spectacle Island and play the cannon shooting game that Salvatore has set up. If Link completes the mini-game, his reward will be a Piece of Heart."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tww-heartpieces/heart-20.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [
-          "Enough Rupees to win at the Auction House"
-        ],
-        "conditionText": "Enough Rupees to win at the Auction House",
-        "world": null,
-        "category": null,
-        "description": "Take part in the nightly auction on Windfall Island for a chance to bid on this Piece of Heart. Bring lots of Rupees to maximize your chances of winning."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tww-heartpieces/heart-21.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [
-          "Deluxe Picto Box"
-        ],
-        "conditionText": "Acquire the Deluxe Picto Box",
-        "world": null,
-        "category": null,
-        "description": "Take a color photo of Linda and give it to Anton. Go to the cafe later and speak with Linda to discover they are now seeing each other. She'll give Link a Piece of Heart as a reward."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tww-heartpieces/heart-22.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Crescent Moon Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Crescent_Moon_Island",
-        "conditions": [
-          "Treasure Chart #11"
-        ],
-        "conditionText": "Acquire Treasure Chart #11",
-        "world": null,
-        "category": null,
-        "description": "On Crescent Moon Island, use Treasure Chart #11 to find the location of this Piece of Heart, then salvage it up from the bottom of the ocean."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tww-heartpieces/heart-23.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Seven-Star Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Seven-Star_Isles",
-        "conditions": [
-          "Cannon (or Boomerang)"
-        ],
-        "conditionText": "Acquire the Cannon (or Boomerang)",
-        "world": null,
-        "category": null,
-        "description": "Defeat the 12-eyed Big Octo on Seven-Star Isles and collect the treasure that it drops: Piece of Heart #23."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tww-heartpieces/heart-24.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Postbox",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Postbox",
-        "conditions": [
-          "20 Golden Feathers"
-        ],
-        "conditionText": "Acquire 20 Golden Feathers",
-        "world": null,
-        "category": null,
-        "description": "After giving the guard outside the Rito Chieftain's room twenty Golden Feathers, check the postbox for a letter from his girlfriend. Piece of Heart #24 will be included inside."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tww-heartpieces/heart-25.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Flight Control Platform",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Flight_Control_Platform",
-        "conditions": [
-          "Deku Leaf"
-        ],
-        "conditionText": "Acquire the Deku Leaf",
-        "world": null,
-        "category": null,
-        "description": "Head over to the Flight Control Platform and play the Bird-Man Contest located here. Adjust the wind and use the Deku Leaf to cross the goal at the end. Make sure to utilize the cyclones and have the magic meter upgraded. The brothers will be so impressed that they will reward Link with a Piece of Heart."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tww-heartpieces/heart-26.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bomb Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bomb_Island",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "Use a bomb to explode the rock in the center of the island and clear the obstacles inside the grotto that appears. Open the chest at the end to get Piece of Heart #26."
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/tww-heartpieces/heart-27.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Forest Haven",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Haven",
-        "conditions": [
-          "Treasure Chart #31"
-        ],
-        "conditionText": "Acquire Treasure Chart #31",
-        "world": null,
-        "category": null,
-        "description": "At Forest Haven, use Treasure Chart #31 to find and pull up a chest containing this Piece of Heart."
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/tww-heartpieces/heart-28.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Three-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Three-Eye_Reef",
-        "conditions": [
-          "Treasure Chart #38"
-        ],
-        "conditionText": "Acquire Treasure Chart #38",
-        "world": null,
-        "category": null,
-        "description": "Sail over to the Three-Eye Reef, find the glowing spot using Treasure Chart #38 and haul it open to obtain a Piece of Heart."
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/tww-heartpieces/heart-29.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Star Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Star_Island",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "On Star Island, enter the grotto beneath one of the rocks and defeat the enemies found there. Then, open the chest for Piece of Heart #29."
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/tww-heartpieces/heart-30.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Plant 14 of the plants from Zunari's Shop around Windfall Island. When all the pots are filled, speak with the man on the bench for a Piece of Heart."
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/tww-heartpieces/heart-31.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Rock Spire Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "You can purchase this Piece of Heart from Beedle's Shop Ship near Rock Spire Isle for 950 Rupees."
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/tww-heartpieces/heart-32.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Rock Spire Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
-        "conditions": [
-          "Cannon"
-        ],
-        "conditionText": "Acquire the Cannon",
-        "world": null,
-        "category": null,
-        "description": "Destroy the two ships near Rock Spire Isle and recover their treasures. One of them will be a Piece of Heart."
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/tww-heartpieces/heart-33.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Southern Fairy Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Southern_Fairy_Island",
-        "conditions": [
-          "Treasure Chart #4"
-        ],
-        "conditionText": "Acquire Treasure Chart #4",
-        "world": null,
-        "category": null,
-        "description": "Use Treasure Chart #4 when Link is near Southern Fairy Island. Pull up the chest found here and Link will be rewarded with a Piece of Heart."
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/tww-heartpieces/heart-34.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Pawprint Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Pawprint_Isle",
-        "conditions": [
-          "Treasure Chart #30"
-        ],
-        "conditionText": "Acquire Treasure Chart #30",
-        "world": null,
-        "category": null,
-        "description": "Sail to Pawprint Isle and use Treasure Chart #30 to locate the treasure. Once Link finds it, he will be rewarded with the Piece of Heart."
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/tww-heartpieces/heart-35.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Greatfish Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Greatfish_Isle",
-        "conditions": [
-          "Shop Guru Statue"
-        ],
-        "conditionText": "Acquire the Shop Guru Statue",
-        "world": null,
-        "category": null,
-        "description": "Reward for completing the Trading Sequence with the Traveling Merchants. When Link trades the Shop Guru Statue, his prize will be Piece of Heart #35."
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/tww-heartpieces/heart-36.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Various",
-        "locationUrl": null,
-        "conditions": [
-          "Water all of the Forest Trees"
-        ],
-        "conditionText": "Water all of the Forest Trees",
-        "world": null,
-        "category": null,
-        "description": "Water the final Forest Tree with Forest Water. When Link waters the last one, Piece of Heart #36 will pop out of it."
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/tww-heartpieces/heart-37.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [
-          "Fire Arrows"
-        ],
-        "conditionText": "Acquire Fire Arrows",
-        "world": null,
-        "category": null,
-        "description": "If you have yet to do so, walk behind Salvatore's mini-game and climb the ladder. Step on the switch here to cause the windmill to start moving. Enter Salvatore's mini-game and climb the stairs on the left to get back outside. Walk around and jump onto the moving windmill. Once it has reached its peak, shoot a Fire Arrow into the spinning center of the windmill. Head back to the way you came out and speak to Kreeb who will give you a Piece of Heart."
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/tww-heartpieces/heart-38.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [
-          "Fire Arrows",
-          "Deku Leaf"
-        ],
-        "conditionText": "Acquire Fire Arrows, Deku Leaf",
-        "world": null,
-        "category": null,
-        "description": "After lighting the windmill on Windfall Island, use the Deku Leaf to float over to the small island where a chest appeared, which contains a Piece of Heart. This chest can only be opened at night."
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/tww-heartpieces/heart-39.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Speak to Maggie on the top floor of the Auction House and agree to post her Letter to Moe. Do so, and return to the building to start a cutscene. Afterwards, head to the cafe and speak to Ilari to retrieve the Moblin's Letter. Give it to Maggie to obtain a Piece of Heart."
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/tww-heartpieces/heart-40.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Rock Spire Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
-        "conditions": [
-          "Treasure Chart #2"
-        ],
-        "conditionText": "Acquire Treasure Chart #2",
-        "world": null,
-        "category": null,
-        "description": "Found near Rock Spire Isle, use Treasure Chart #2 to pull up the chest containing a Piece of Heart."
+        "id": 40
       },
       {
-        "id": 41,
-        "image": "/hearts/tww-heartpieces/heart-41.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Outset Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Outset_Island",
-        "conditions": [
-          "some All-Purpose Bait"
-        ],
-        "conditionText": "Acquire some All-Purpose Bait",
-        "world": null,
-        "category": null,
-        "description": "Carry the giant black pig all the way across the bridge to the other half of Outset Island. Throw some All-Purpose Bait on the patch of dirt to the left and the pig will dig up Piece of Heart #41."
+        "id": 41
       },
       {
-        "id": 42,
-        "image": "/hearts/tww-heartpieces/heart-42.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bomb Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bomb_Island",
-        "conditions": [
-          "Treasure Chart #20"
-        ],
-        "conditionText": "Acquire Treasure Chart #20",
-        "world": null,
-        "category": null,
-        "description": "Sail to Bomb Island and use your treasure chart to find the sunken treasure. Haul it up to obtain the Piece of Heart."
+        "id": 42
       },
       {
-        "id": 43,
-        "image": "/hearts/tww-heartpieces/heart-43.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Thorned Fairy Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Thorned_Fairy_Island",
-        "conditions": [
-          "Treasure Chart #5"
-        ],
-        "conditionText": "Acquire Treasure Chart #5",
-        "world": null,
-        "category": null,
-        "description": "Head over to Thorned Fairy Island and find the treasure from Treasure Chart #5, a Piece of Heart."
+        "id": 43
       },
       {
-        "id": 44,
-        "image": "/hearts/tww-heartpieces/heart-44.png",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Two-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Two-Eye_Reef",
-        "conditions": [
-          "Treasure Chart #46"
-        ],
-        "conditionText": "Acquire Treasure Chart #46",
-        "world": null,
-        "category": null,
-        "description": "This Piece of Heart can be found within a sunken treasure obtained from Treasure Chart #46. Find it near the Two-Eye Reef and salvage it to get the final piece. NOTE: If playing on the GameCube version, you can find this Heart Piece after completing all fifty levels of the Savage Labyrinth on Outset Island."
+        "id": 44
       }
     ]
   },
   {
     "id": "tww-shards",
+    "gameId": "tww",
+    "gameTitle": "The Wind Waker",
     "title": "The Wind Waker — Triforce Shards",
     "titleLogo": "/titles/tww.webp",
     "navIcon": "/icons/tww.png",
     "collectionIcon": "/icons/triforce.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tww",
-    "gameTitle": "The Wind Waker",
     "labels": {
       "item": "shard",
       "itemPlural": "shards",
@@ -5904,137 +1566,41 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tww-shards/triforce-shard-1.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 1",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_1",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The first Triforce Shard is obtained after Link collects Triforce Chart 1 from the Islet of Steel, gets the chart deciphered by Tingle and then sails to Greatfish Isle to pull it up from the bottom of the Great Sea.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tww-shards/triforce-shard-2.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 2",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_2",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The second Triforce Shard is obtained after Link collects Triforce Chart 2 from the Private Oasis, gets the chart deciphered by Tingle and then sails to Gale Isle to pull it up from the bottom of the Great Sea. In The Wind Waker HD, the second Triforce Shard is found at the Private Oasis in place of the Triforce Chart.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tww-shards/triforce-shard-3.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 3",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_3",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The third Triforce Shard is obtained after Link collects Triforce Chart 3 from Bird's Peak Rock, gets the chart deciphered by Tingle and then sails to Stone Watcher Island to pull it up from the bottom of the Great Sea.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tww-shards/triforce-shard-4.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 4",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_4",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The fourth Triforce Shard is obtained after Link collects Triforce Chart 4 from the Ghost Ship, gets the chart deciphered by Tingle and then sails to Outset Island to pull it up from the bottom of the Great Sea. In The Wind Waker HD, the fourth Triforce Shard is found on the Ghost Ship in place of the Triforce Chart.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tww-shards/triforce-shard-5.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 5",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_5",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The fifth Triforce Shard is obtained after Link collects Triforce Chart 5 from the golden warship near Needle Rock Isle, gets the chart deciphered by Tingle and then sails to Cliff Plateau Isles to pull it up from the bottom of the Great Sea.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tww-shards/triforce-shard-6.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 6",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_6",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The sixth Triforce Shard is obtained after Link collects Triforce Chart 6 from Outset Island, gets the chart deciphered by Tingle and then sails to Southern Triangle Island to pull it up from the bottom of the Great Sea. In The Wind Waker HD, the sixth Triforce Shard is found on Outset Island in place of the Triforce Chart.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tww-shards/triforce-shard-7.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 7",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_7",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The seventh Triforce Shard is obtained after Link collects Triforce Chart 7 from Stone Watcher Island, gets the chart deciphered by Tingle and then sails to Seven-Star Isles to pull it up from the bottom of the Great Sea. In The Wind Waker HD, the seventh Triforce Shard is found on Stone Watcher Island in place of the Triforce Chart.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tww-shards/triforce-shard-8.png",
-        "imageWidth": 300,
-        "imageHeight": 300,
-        "location": "Triforce Shard 8",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Triforce_Shard_8",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The eighth Triforce Shard is obtained after Link collects Triforce Chart 8 from Overlook Island, gets the chart deciphered by Tingle and then sails to Two-Eye Reef to pull it up from the bottom of the Great Sea. In The Wind Waker HD, the eighth Triforce Shard is found on Overlook Island in place of the Triforce Chart.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       }
     ]
   },
   {
     "id": "tww-charts",
+    "gameId": "tww",
+    "gameTitle": "The Wind Waker",
     "title": "The Wind Waker — Treasure Charts",
     "titleLogo": "/titles/tww.webp",
     "navIcon": "/icons/tww.png",
     "collectionIcon": "/icons/charts.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tww",
-    "gameTitle": "The Wind Waker",
     "labels": {
       "item": "chart",
       "itemPlural": "charts",
@@ -6042,707 +1608,155 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Forbidden Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forbidden_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside a Treasure Chest in the highest part of the second room in the dungeon, surrounded by eyeballs. Link must defeat the eyeballs with the Boomerang and retrieve the Treasure Chest by using the Deku Leaf. Treasure: 200 Rupees at Private Oasis.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Given by Maggie's Father in exchange for 20 Skull Necklaces. Treasure: Piece of Heart #40 at Rock Spire Isle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Forest Haven",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Haven",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found on a secluded high section of the island. Link must glide there with the Deku Leaf. Treasure: 200 Rupees at Eastern Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Rock Spire Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Sold for 900 Rupees in Beedle's Shop Ship. Treasure: Piece of Heart #33 at Southern Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Wind Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Wind_Temple_(The_Wind_Waker)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the basement floor in the third to last room before the boss's room. The Treasure Chart appears after every enemy in the room is defeated. Treasure: Piece of Heart #43 at Thorned Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Tower of the Gods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tower_of_the_Gods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the same room as the Compass. Treasure: 200 Rupees at Six-Eye Reef.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Complete the Sinking Ships mini-game twice. Treasure: 200 Rupees at Star Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Horseshoe Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Horseshoe_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found inside a hole at the end of the golf puzzle. Link must defeat the two winged Mothulas. Treasure: 200 Rupees at Western Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Crescent Moon Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Crescent_Moon_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Obtained after all the enemies inside the Submarine near the island are defeated. Treasure: 200 Rupees at Horseshoe Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Crescent Moon Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Crescent_Moon_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside a Treasure Chest on the island guarded by two Blue ChuChus. Treasure: 200 Rupees at Tingle Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Dragon Roost Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Dragon_Roost_Cavern",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside the room on the first floor, west of the main lava room. To get to the Treasure Chest, Link must use the Grappling Hook. Treasure: Piece of Heart #22 at Crescent Moon Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Earth Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Earth_Temple_(The_Wind_Waker)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After Link destroys part of the western wall in the mirror's chamber on the basement floor, a room will appear. Inside the room there are three Stalfos, and once they are defeated a Treasure Chest appears. Treasure: 200 Rupees at Five-Eye Reef.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Two-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Two-Eye_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The first step is to defeat all the battleships and cannons guarding the island. Afterwards, Link must fly to where the Treasure Chest appears in the middle of the island using the Deku Leaf. Treasure: Secret Cave Chart at Overlook Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Headstone Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Headstone_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Obtained after all the enemies inside the Submarine around the island are defeated. Treasure: 200 Rupees at Tower of the Gods.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Forbidden Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forbidden_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside a jail in the room north of the basement floor. After climbing platforms, Link must throw a Bomb from a lift blown by wind. Treasure: Piece of Heart #9 at Angular Isles.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Seven-Star Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Seven-Star_Isles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Defeat all the Wizzrobes inside the towers. Treasure: 200 Rupees at Shark Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Spectacle Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Spectacle_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Complete the Barrel Shoot mini-game twice. Treasure: 200 Rupees at Ice Ring Isle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Won in the Auction. Bidding starts at 5 Rupees. Treasure: 1 (GameCube Version) 50 (Wii U Version) Rupees at Windfall Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Four-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Four-Eye_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "To begin, Link must defeat all the battleships and cannons guarding the island. Afterwards, Link must fly to where the Treasure Chest appears in the middle of the island using the Deku Leaf. Treasure: Island Hearts Chart at Flight Control Platform.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Earth Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Earth_Temple_(The_Wind_Waker)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the second floor of the basement level after defeating Floormasters. Treasure: Piece of Heart at Bomb Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Cyclops Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Cyclops_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "First, Link must defeat all the battleships and cannons guarding the island. Afterwards, Link must fly to where the Treasure Chest appears in the middle of the island using the Deku Leaf. Treasure: Light Ring Chart at Cyclops Reef.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Northern Fairy Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Northern_Fairy_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Obtained after all the enemies inside the Submarine near the island are defeated. Treasure: 200 Rupees at Spectacle Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Complete the Sinking Ships mini-game with less than twenty cannonballs. Treasure: Piece of Heart #12 at Diamond Steppe Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Link must sneak a picture of Lenzo and Minenco talking inside his shop, and show it to the two women next to Zunari's shop. Treasure: 200 Rupees at Northern Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Cliff Plateau Isles",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Cliff_Plateau_Isles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Near Aldo. Treasure: 200 Rupees at Forsaken Fortress.",
-        "sprite": true,
-        "pixelated": false
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Six-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Six-Eye_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Link must first defeat all the battleships and cannons guarding the island. Then, Link must fly to where the Treasure Chest appears in the middle of the island using the Deku Leaf. Treasure: Octo Chart at Northern Triangle Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Private Oasis",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Private_Oasis",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the upper part of the island, which is reachable by using the Deku Leaf or the Hookshot. Treasure: 200 Rupees at Star Belt Archipelago.",
-        "sprite": true,
-        "pixelated": false
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Horseshoe Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Horseshoe_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After defeating the golf puzzle, Link can reach a high part of the island by using the Deku Leaf. Treasure: 200 Rupees at Needle Rock Isle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside Lenzo's house on the top floor there is a Treasure Chest. This Treasure Chest is only accessible if Link enters the house from the second floor balcony after climbing the windmill. Treasure: 200 Rupees at Mother & Child Isles.",
-        "sprite": true,
-        "pixelated": false
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Tower of the Gods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tower_of_the_Gods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Treasure Chart appears if Link plays the Wind's Requiem on the wind platform in the room west of the scale room Treasure: Piece of Heart #34 at Pawprint Isle..",
-        "sprite": true,
-        "pixelated": false
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Show Kamo a picture of the full moon during the day. Treasure: Piece of Heart #27 at Forest Haven.",
-        "sprite": true,
-        "pixelated": false
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Three-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Three-Eye_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "First, Link must defeat all of the battleships and cannons guarding the island. Afterwards, Link must fly to where the Treasure Chest appears in the middle of the island using the Deku Leaf. Treasure: Sea Hearts Chart at Boating Course.",
-        "sprite": true,
-        "pixelated": false
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Obtained after Link shows a picture of Minenco to herself. Treasure: Piece of Heart #7 at Five-Star Isles.",
-        "sprite": true,
-        "pixelated": false
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Great Sea",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Sea",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Link's present from the Salvage Corp. Treasure: 200 Rupees at Eastern Triangle Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Wind Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Wind_Temple_(The_Wind_Waker)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside a room on the basement floor, across from the Wizzrobe mini-boss after breaking five parts of the floor. Treasure: 200 Rupees at Islet of Steel.",
-        "sprite": true,
-        "pixelated": false
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Ice Ring Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ice_Ring_Isle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside a frozen Treasure Chest. The ice surrounding the Treasure Chest can be melted with a Fire Arrow. Treasure: 200 Rupees at Bird's Peak Rock.",
-        "sprite": true,
-        "pixelated": false
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Rock Spire Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Rock_Spire_Isle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Inside the grotto after Link lights the torches and defeats all of the Keese. Treasure: 200 Rupees at Fire Mountain.",
-        "sprite": true,
-        "pixelated": false
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Won in the Auction. Bidding starts at 60 Rupees. Treasure: Piece of Heart #28 at Three-Eye Reef.",
-        "sprite": true,
-        "pixelated": false
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Dragon Roost Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Dragon_Roost_Cavern",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "On the second floor, in the room south of the main lava room. Treasure: 200 Rupees at Dragon Roost Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Southern Fairy Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Southern_Fairy_Island",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Appears inside a Treasure Chest after the cannons are defeated on the wood towers. Link can reach the tower with the Treasure Chest by gliding with the Deku Leaf. Treasure: 200 Rupees at Headstone Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 40
       },
       {
-        "id": 41,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Five-Eye Reef",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Five-Eye_Reef",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "First, Link needs to defeat all the battleships and cannons guarding the island. Afterwards, Link must fly to where the Treasure Chest appears in the middle of the island using the Deku Leaf. Treasure: Great Fairy Chart at Four-Eye Reef.",
-        "sprite": true,
-        "pixelated": false
+        "id": 41
       },
       {
-        "id": 42,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "HD only",
-        "world": null,
-        "category": null,
-        "description": "Give three Skull Necklaces to the man standing near the Bomb Shop. Then speak with him and he asks Link to round up three pigs within 2:00 minutes. He rewards Link with the Treasure Chart. Treasure: 100 Rupees at Gale Isle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 42
       },
       {
-        "id": 43,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Horseshoe Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Horseshoe_Island",
-        "conditions": [],
-        "conditionText": "HD only",
-        "world": null,
-        "category": null,
-        "description": "Step on the switches of the two platforms to create a pair of Treasure Chests on the opposite platform, one of which contains a Treasure Chart. Treasure: 100 Rupees at Outset Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 43
       },
       {
-        "id": 44,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Star Belt Archipelago",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Star_Belt_Archipelago",
-        "conditions": [],
-        "conditionText": "HD only",
-        "world": null,
-        "category": null,
-        "description": "On top of the Platform guarded by Bokoblins. Treasure: 100 Rupees at Southern Triangle Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 44
       },
       {
-        "id": 45,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Windfall Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Windfall_Island",
-        "conditions": [],
-        "conditionText": "HD only",
-        "world": null,
-        "category": null,
-        "description": "Give 40 Joy Pendants to Mrs. Marie. Treasure: 200 Rupees at Seven-Star Isles.",
-        "sprite": true,
-        "pixelated": false
+        "id": 45
       },
       {
-        "id": 46,
-        "image": "/hearts/tww-charts/treasure-chart.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Pawprint Isle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Pawprint_Isle",
-        "conditions": [],
-        "conditionText": "HD only",
-        "world": null,
-        "category": null,
-        "description": "Hookshot over to the palm trees on one of the islands near Pawprint Isle. The Treasure Chest is located inside the underground grotto. Treasure: Piece of Heart #44 at Two-Eye Reef.",
-        "sprite": true,
-        "pixelated": false
+        "id": 46
       }
     ]
   },
   {
     "id": "tww-upgrades",
+    "gameId": "tww",
+    "gameTitle": "The Wind Waker",
     "title": "The Wind Waker — Upgrades",
     "titleLogo": "/titles/tww.webp",
     "navIcon": "/icons/tww.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tww",
-    "gameTitle": "The Wind Waker",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -6750,197 +1764,53 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tww-upgrades/Hero-Bow-TWW.png",
-        "imageWidth": 949,
-        "imageHeight": 842,
-        "location": "Original Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "The smallest quiver, obtained when Link receives the Bow & Arrow from the Tower of the Gods. It holds only 30 arrows.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tww-upgrades/Fire-Ice-Arrows-TWW.png",
-        "imageWidth": 871,
-        "imageHeight": 980,
-        "location": "Thorned Fairy Island Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Thorned_Fairy_Island_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "One of the two quiver upgrades, found on Thorned Fairy Island (G4). Pound the stakes blocking the entrance with the Skull Hammer and speak to the fairy inside: Link carries up to 60 arrows — or 99 if he has already visited the Great Fairy on Western Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tww-upgrades/Fire-Ice-Arrows-TWW.png",
-        "imageWidth": 871,
-        "imageHeight": 980,
-        "location": "Western Fairy Island Upgrade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Western_Fairy_Island_Upgrade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "The other quiver upgrade, found on Western Fairy Island (A3). Pound the stake with the Skull Hammer to quench the flames blocking the entrance, then speak to the fairy inside: Link carries up to 60 arrows — or 99 if he has already visited the Great Fairy on Thorned Fairy Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tww-upgrades/Bomb-TWW.png",
-        "imageWidth": 695,
-        "imageHeight": 950,
-        "location": "Original Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "Link's first bomb bag, holding up to 30 bombs. The bombs are the primary reward of the quest to find Jabun: the pirates steal them from the Bomb Shop and stash them aboard their ship, and Link wins them back after playing Niko's game while they are stalled at Windfall Island.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tww-upgrades/Bomb-TWW.png",
-        "imageWidth": 695,
-        "imageHeight": 950,
-        "location": "Bigger Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Bigger_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "The first bomb bag upgrade, found on Southern Fairy Island. Blow open the panel blocking the door with the bombs Link already carries, drop down the hole and speak to the fairy to raise his capacity to 60 bombs.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tww-upgrades/Bomb-TWW.png",
-        "imageWidth": 695,
-        "imageHeight": 950,
-        "location": "Biggest Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "The second and final bomb bag upgrade, found on Eastern Fairy Island. Use one of Link's bombs to blow open the rock next to the shell, then speak to the fairy inside to raise his capacity to the maximum 99 bombs.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tww-upgrades/Wallet-Upgrade-1-TWW.png",
-        "imageWidth": 130,
-        "imageHeight": 130,
-        "location": "Original Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "The wallet Link carries from the very start of the game on Outset Island. In the original release it holds up to 200 rupees; in The Wind Waker HD it holds 500 rupees instead.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tww-upgrades/Wallet-Upgrade-1-TWW.png",
-        "imageWidth": 130,
-        "imageHeight": 130,
-        "location": "Bigger Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Bigger_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "The first wallet upgrade, hidden high above Outset Island. The bridge to the Forest of Fairies is broken, so Link uses the Deku Leaf to float over, blows up the rock with a bomb and speaks to the fairy inside to raise his capacity to 1,000 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tww-upgrades/Wallet-Upgrade-2-TWW.png",
-        "imageWidth": 130,
-        "imageHeight": 130,
-        "location": "Biggest Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "The second and final wallet upgrade, found on Northern Fairy Island. Sail there, head inside the shell and speak to the fairy to raise Link's capacity to the maximum 5,000 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tww-upgrades/TWW_Magic_Jar_Model.png",
-        "imageWidth": 152,
-        "imageHeight": 319,
-        "location": "Original Magic Meter",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Original_Magic_Meter",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Magic Meter",
-        "description": "The magic meter Link receives after obtaining the Deku Leaf atop the Great Deku Tree in the Forest Haven. When the gauge runs out, magic items such as the Deku Leaf and the Fire & Ice Arrows cannot be used; Link recovers magic by cutting grass and collecting magic jars, or by buying green potions.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tww-upgrades/TWW_Magic_Jar_Model.png",
-        "imageWidth": 152,
-        "imageHeight": 319,
-        "location": "Biggest Magic Meter",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Biggest_Magic_Meter",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Magic Meter",
-        "description": "The second and only magic meter upgrade, found near Two-Eye Reef. Sail there and search the water for a flock of seagulls; entering the area summons a Big Octo, and defeating it draws out a fairy who upgrades the meter.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tww-upgrades/TWW_Magic_Jar_Model.png",
-        "imageWidth": 152,
-        "imageHeight": 319,
-        "location": "Hurricane Spin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Upgrades#Hurricane_Spin",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Link learns this ability from Orca on Outset Island in exchange for 10 Knight's Crests — found in chests and as spoils from Darknuts. It charges a spin attack into a larger one that lasts several seconds.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       }
     ]
   },
   {
     "id": "tww-items",
+    "gameId": "tww",
+    "gameTitle": "The Wind Waker",
     "title": "The Wind Waker — Items",
     "titleLogo": "/titles/tww.webp",
     "navIcon": "/icons/tww.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tww",
-    "gameTitle": "The Wind Waker",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -6948,722 +1818,158 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tww-items/hero-s-sword.png",
-        "imageWidth": 781,
-        "imageHeight": 805,
-        "location": "Hero's Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Hero%27s_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The first sword Link acquires in the game. He receives it from Orca after getting the Telescope. This sword is very useful, acting as Link's sword for the first half of the game. It is not known what is done with it after Link receives the Master Sword.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tww-items/master-sword.png",
-        "imageWidth": 981,
-        "imageHeight": 980,
-        "location": "Master Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Master_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The legendary Master Sword held by the Hero of Time himself. Link acquires this after completing the Tower of the Gods, therefore proving his worth. However, Link must complete additional tasks before it reaches its full power.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tww-items/hero-s-shield.png",
-        "imageWidth": 950,
-        "imageHeight": 950,
-        "location": "Hero's Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Hero%27s_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The first shield Link gets. He receives it from Grandma after Tetra tells him to get one.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tww-items/mirror-shield.png",
-        "imageWidth": 949,
-        "imageHeight": 948,
-        "location": "Mirror Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Mirror_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Mirror Shield is found in the Earth Temple. Its reflective surface allows Link to reflect light towards enemies to stun/defeat them, or into objects to solve puzzles. It is also used to deflect the Light Arrows at Ganon that Zelda shoots at Link to help stun Ganon in the last phase of the final battle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tww-items/telescope.png",
-        "imageWidth": 950,
-        "imageHeight": 945,
-        "location": "Telescope",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Telescope",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "Link's first item in the game. Given to him by his sister Aryll, it is her most prized possession. Use the C-stick to zoom in and out, and the control stick to look around.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tww-items/sail.png",
-        "imageWidth": 862,
-        "imageHeight": 954,
-        "location": "Sail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Sail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The key to traveling in The Wind Waker, the sail can be bought from a merchant on Windfall Island named Zunari. He will never say it by name, but will merely call it \"it\" and \"that\" a lot. He will then offer it to you for 80 Rupees after his speech.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tww-items/swift-sail-hd-only.png",
-        "imageWidth": 130,
-        "imageHeight": 144,
-        "location": "Swift Sail (HD only)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Swift_Sail_%28HD_only%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tww-items/wind-waker.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Wind Waker",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Wind_Waker",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Wind Waker is a conductor's baton that was used long ago to borrow the power of the gods. It is given to Link by the King of Red Lions the first time Link arrives at Dragon Roost Island. The Wind Waker is used to conduct a choir of disembodied voices in 3/4, 4/4, or 6/4 time by use of the C-stick and main analog stick.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tww-items/grappling-hook.png",
-        "imageWidth": 600,
-        "imageHeight": 600,
-        "location": "Grappling Hook",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Grappling_Hook",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Grappling Hook is the dungeon item for Dragon Roost Cavern, the first dungeon in the game. It is given to Link by Medli, which allows Link to progress further into the dungeon and swing across gaps. The hook is used by aiming it at hanging branches or hooks on the walls. The hook can also be used as a salvage arm while at sea to pick up treasure from the ocean floor, or can be used to steal spoils from enemies as opposed to having only a chance for them to appear when they are defeated.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tww-items/tingle-bottle-hd-only.png",
-        "imageWidth": 918,
-        "imageHeight": 972,
-        "location": "Tingle Bottle (HD only)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Tingle_Bottle_%28HD_only%29",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Tingle Bottle replaced the Tingle Tuner in The Wind Waker HD. It is given to Link by Tingle when he is released from jail. The Tingle Bottle is used to send messages and screenshots to other The Wind Waker HD players via Miiverse.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tww-items/picto-box.png",
-        "imageWidth": 904,
-        "imageHeight": 908,
-        "location": "Picto Box",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Picto_Box",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Picto Box allows Link to take black & white pictographs and has the capacity to hold three at a time. In The Wind Waker HD, it has the capacity to hold twelve pictographs. The Picto Box is found at the end of a maze of tunnels located at the back of the jail cell that Tingle is being held in.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tww-items/deluxe-picto-box.png",
-        "imageWidth": 904,
-        "imageHeight": 950,
-        "location": "Deluxe Picto Box",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Deluxe_Picto_Box",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Deluxe Picto Box is an upgrade to the Picto Box that takes color pictographs instead of black & white ones. In The Wind Waker, Link must capture the Forest Firefly in a bottle and give it to Lenzo, who will then upgrade the Picto Box. In The Wind Waker HD, Lenzo gives the Deluxe Picto Box to Link after he has completed three tasks for him. Pictographs can be given to Carlov at the Nintendo Gallery and made into Figurines. Pictographs can also be posted to Miiverse using the Tingle Bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tww-items/power-bracelets.png",
-        "imageWidth": 971,
-        "imageHeight": 548,
-        "location": "Power Bracelets",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Power_Bracelets",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Power Bracelets give Link the ability to lift the large headstone shaped stones and other heavy objects. Once Link acquires the Fire & Ice Arrows, he can go into the Fire Mountain to collect the Power Bracelets.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tww-items/iron-boots.png",
-        "imageWidth": 948,
-        "imageHeight": 705,
-        "location": "Iron Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Iron_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Iron Boots are found in a cave on Ice Ring Isle and are not accessible until Link receives the Fire Arrows and Ice Arrows from the Queen of Fairies on Mother and Child Isles after learning the Ballad of Gales and warping to them. The Iron Boots allow Link to not be affected by wind when equipped, therefore making them essential for the Wind Temple. They also allow Link to activate springboards first by wearing the boots and then taking them off. Larger statues may also be pulled over when the Iron Boots are paired with the Hookshot. One difference of these boots from other Zelda games is that when Link enters the water, the boots are automatically unequipped as opposed to making Link sink to the bottom of the body of water.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tww-items/magic-armor.png",
-        "imageWidth": 758,
-        "imageHeight": 949,
-        "location": "Magic Armor",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Magic_Armor",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Magic Armor is an item given to you by Zunari as a reward after completing the Island Trading Sequence. This item creates a magical barrier around Link that protects him from damage. While active, the armor drains Link's magic meter. Once Link's magic is depleted, the Magic Armor stops working. The Magic Armor can also be used while sailing to protect from attacks during battles at sea. In The Wind Waker HD, the Magic Armor no longer uses magic. However, while it is activated, Link will lose Rupees whenever he would normally take damage.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tww-items/boomerang.png",
-        "imageWidth": 938,
-        "imageHeight": 960,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The boomerang is the dungeon item from the Forbidden Woods. It can be used to hit up to 5 objects at a time in succession or to attack enemies, though it is a relatively weak weapon. It is obtained after defeating a Mothula.",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tww-items/deku-leaf.png",
-        "imageWidth": 830,
-        "imageHeight": 950,
-        "location": "Deku Leaf",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Deku_Leaf",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Deku Leaf is received from the Great Deku Tree after he asks Link to go rescue Makar from the Forbidden Woods. Unfortunately, the leaf is at the top of the tree and Link must make a long and tedious trip up a line of Baba Buds to obtain it. The leaf allows Link to leap from a platform and float through the air to another one. With the leaf comes a magic meter that will deplete as Link flies. When the meter is depleted, Link is simply left with a useless oversized leaf. Another use for the leaf is to send gusts of air in any direction from the ground.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tww-items/hero-s-bow.png",
-        "imageWidth": 949,
-        "imageHeight": 842,
-        "location": "Hero's Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Hero%27s_Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Hero's Bow is the dungeon item found in the Tower of the Gods. Link acquires it after defeating a Darknut. The Hero's Bow has many used in The Wind Waker. It is required to learn the Ballad of Gales, as well as collecting the Power Bracelets and Iron Boots to progress through the rest of the game. Link will also need to use the Hero's Bow with the Light Arrows to defeat Phantom Ganon and Ganondorf at the end of his quest.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tww-items/fire-ice-arrows.png",
-        "imageWidth": 871,
-        "imageHeight": 980,
-        "location": "Fire & Ice Arrows",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Fire_%26amp%3B_Ice_Arrows",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Fire & Ice Arrows are magic arrows that can \"melt the coldest ice\" or \"freeze the hottest flames\". Link acquires them by playing the Ballad of Gales and warping to Mother & Child Isles after rescuing Aryll from Forsaken Fortress. The Fire & Ice Arrows are required to enter Fire Mountain and Ice Ring Isle to retrieve the Power Bracelets and Iron Boots, respectively.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tww-items/light-arrows.png",
-        "imageWidth": 1000,
-        "imageHeight": 1000,
-        "location": "Light Arrows",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Light_Arrows",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "In The Wind Waker, the Light Arrows are awarded to Link after he completes the Maze in Ganon's Tower. After exiting the Maze, Link will battle with Phantom Ganon one last time and must shoot him with a Light Arrow to defeat him for good. The Light Arrows are also the only item that can harm Puppet Ganon, and Zelda will use them to stun Ganondorf in the final battle, allowing Link to get a few hits in and eventually the final blow.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tww-items/bomb.png",
-        "imageWidth": 695,
-        "imageHeight": 950,
-        "location": "Bomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Bomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "Link uses bombs to create explosions, usually to remove objects from his path or to damage enemies. Link acquires the bombs from Niko after visiting Greatfish Isle for the first time. Link starts out being able to carry a maximum of 30 bombs, however this capacity can be upgraded twice, allowing Link to carry a maximum of 60 and eventually 99 bombs.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tww-items/hookshot.png",
-        "imageWidth": 922,
-        "imageHeight": 947,
-        "location": "Hookshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Hookshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Hookshot is the dungeon item for the Wind Temple. Link acquires the Hookshot after defeating the Red Wizzrobe. The Hookshot can be used to latch onto certain objects, including wooden beams, trees and targets. When Link is wearing the Iron Boots, he can use the Hookshot to pull down statues that have a target on them for the Hookshot to latch onto. It is also required to defeat the boss of the Wind Temple, Molgera.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tww-items/skull-hammer.png",
-        "imageWidth": 672,
-        "imageHeight": 607,
-        "location": "Skull Hammer",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Skull_Hammer",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Skull Hammer is found in the Forsaken Fortress the second time that Link goes to rescue Aryll. Almost immediately after arriving, Link is confronted by Phantom Ganon. After a few rounds of Dead Man's Volley, Phantom Ganon retreats and a chest appears containing the Skull Hammer.",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tww-items/spoils-bag.png",
-        "imageWidth": 913,
-        "imageHeight": 948,
-        "location": "Spoils Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Spoils_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Spoils Bag is an item received from Niko after completing his test on the pirate's ship. It is used to store various enemy spoils Link finds on his adventure (see \"spoils\").",
-        "sprite": true,
-        "pixelated": false
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tww-items/bait-bag.png",
-        "imageWidth": 948,
-        "imageHeight": 917,
-        "location": "Bait Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Bait_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Bait Bag is an item available to be bought at Beedle's Shop Ship for 20 Rupees. The Bait Bag is able to hold 8 of any combination of All-Purpose Bait and Hyoi Pears, also available at Beedle's Shop.",
-        "sprite": true,
-        "pixelated": false
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tww-items/delivery-bag.png",
-        "imageWidth": 954,
-        "imageHeight": 786,
-        "location": "Delivery Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Delivery_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Delivery Bag is an item given to Link by Quill, the Rito Postman on Dragon Roost Island. It is used to carry all kinds of usually one-use quest or trading items, like letters, flowers, or statues.",
-        "sprite": true,
-        "pixelated": false
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/tww-items/pirate-s-charm.png",
-        "imageWidth": 607,
-        "imageHeight": 987,
-        "location": "Pirate's Charm",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Pirate%27s_Charm",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "Snuck into Link's pocket by Tetra before he is launched into the Forsaken Fortress, it is used as a form of communication between not just Link and Tetra, but also the King of Red Lions later on in the game. It is also referenced to as a portable Gossip Stone.",
-        "sprite": true,
-        "pixelated": false
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/tww-items/hero-s-charm.png",
-        "imageWidth": 948,
-        "imageHeight": 780,
-        "location": "Hero's Charm",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Hero%27s_Charm",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Hero's Charm is a wearable accessory that allows Link to see the remaining health of his enemies. In The Wind Waker, Link receives the Hero's Charm from Mrs. Marie after giving her a total of 40 Joy Pendants. In The Wind Waker HD, the Hero's Charm is in a treasure chest on the 50th floor of the Savage Labyrinth.",
-        "sprite": true,
-        "pixelated": false
+        "id": 28
       },
       {
-        "id": 31,
-        "image": "/hearts/tww-items/complimentary-id.png",
-        "imageWidth": 920,
-        "imageHeight": 731,
-        "location": "Complimentary ID",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Complimentary_ID",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Complimentary ID is mailed to Link from Beedle after Link has purchased 30 items from him. After his 30th purchase, Link will be able to find the Complimentary ID in any Postbox. The Complimentary ID is a one-time use item. When given to Beedle, he will \"compliment\" Link for his continued patronage, which will fully recover all of his Hearts.",
-        "sprite": true,
-        "pixelated": false
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/tww-items/fill-up-coupon.png",
-        "imageWidth": 921,
-        "imageHeight": 733,
-        "location": "Fill-Up Coupon",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Fill-Up_Coupon",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "The Fill-Up Coupon is mailed to Link from Beedle after Link has purchased 60 items from him. After his 60th purchase, Link will be able to find the Fill-Up Coupon in any Postbox. The Fill-Up Coupon is a one-time use item. When given to Beedle, Link will receive a free replenishment for all consumable items, such as Bombs and Arrows, as well as a full recovery of Hearts.",
-        "sprite": true,
-        "pixelated": false
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/tww-items/cabana-deed.png",
-        "imageWidth": 899,
-        "imageHeight": 938,
-        "location": "Cabana Deed",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Cabana_Deed",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory/Equipment",
-        "description": "Link receives the Cabana Deed from Mrs. Marie after giving an additional 20 Joy Pendants to her. This allows Link to prove that he now owns the Private Oasis and enter the cabin. Inside, Link must crawl through a series of tunnels to reach a Treasure Chest. In The Wind Waker, the chest will contain a Triforce Chart. In The Wind Waker HD, the chest will contain a Triforce Shard.",
-        "sprite": true,
-        "pixelated": false
+        "id": 33
       },
       {
-        "id": 54,
-        "image": "/hearts/tww-items/town-flower.png",
-        "imageWidth": 487,
-        "imageHeight": 947,
-        "location": "Town Flower",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Town_Flower",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Town Flower is the first item you get in the Island Trading Sequence. Zunari sells it to Link for 10 rupees to trade it to any of the Traveling Merchants on Bomb Island, Greatfish Isle, and Mother and Child Isles.",
-        "sprite": true,
-        "pixelated": false
+        "id": 54
       },
       {
-        "id": 55,
-        "image": "/hearts/tww-items/sea-flower.png",
-        "imageWidth": 665,
-        "imageHeight": 948,
-        "location": "Sea Flower",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Sea_Flower",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Sea Flower is the Second item you get in the trading sequence. To receive it, you must trade the Town Flower to one of the Merchants on Bomb Island, Greatfish Isle, or Mother and Child Isles for 20 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 55
       },
       {
-        "id": 56,
-        "image": "/hearts/tww-items/exotic-flower.png",
-        "imageWidth": 589,
-        "imageHeight": 958,
-        "location": "Exotic Flower",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Exotic_Flower",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Exotic Flower is the third item you get in the trading sequence. To receive it, you must trade the Sea Flower to the Merchant on Greatfish Isle for 25 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 56
       },
       {
-        "id": 57,
-        "image": "/hearts/tww-items/pinwheel.png",
-        "imageWidth": 532,
-        "imageHeight": 949,
-        "location": "Pinwheel",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Pinwheel",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Pinwheel is the fourth item you get in the trading sequence. To receive it, you must trade the Exotic Flower to the Merchant on Mother and Child Isles for 55 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 57
       },
       {
-        "id": 58,
-        "image": "/hearts/tww-items/sickle-moon-flag.png",
-        "imageWidth": 566,
-        "imageHeight": 924,
-        "location": "Sickle Moon Flag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Sickle_Moon_Flag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Sickle Moon Flag is the fifth item you get in the trading sequence. To receive it, you must trade the Pinwheel to the Merchant on Bomb Island for 40 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 58
       },
       {
-        "id": 59,
-        "image": "/hearts/tww-items/big-catch-flag.png",
-        "imageWidth": 566,
-        "imageHeight": 950,
-        "location": "Big Catch Flag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Big_Catch_Flag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Big Catch Flag is the sixth item you get in the trading sequence. To receive it, you must trade the Sickle Moon Flag to the Merchant on Mother and Child Isles for 85 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 59
       },
       {
-        "id": 60,
-        "image": "/hearts/tww-items/big-sale-flag.png",
-        "imageWidth": 311,
-        "imageHeight": 870,
-        "location": "Big Sale Flag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Big_Sale_Flag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Big Sale Flag is the ninth item you get in the trading sequence. To receive it, you must trade the Skull Tower Idol to the Merchant on Mother and Child Isles for 35 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 60
       },
       {
-        "id": 61,
-        "image": "/hearts/tww-items/hero-s-flag.png",
-        "imageWidth": 542,
-        "imageHeight": 947,
-        "location": "Hero's Flag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Hero%27s_Flag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Hero's Flag is the tenth item you get in the trading sequence. To receive it, you must trade the Big Sale Flag to the Merchant on Bomb Island for 75 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 61
       },
       {
-        "id": 62,
-        "image": "/hearts/tww-items/fountain-idol.png",
-        "imageWidth": 317,
-        "imageHeight": 951,
-        "location": "Fountain Idol",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Fountain_Idol",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Fountain Idol is the seventh item you get in the trading sequence. To receive it, you must trade the Big Catch Flag to the Merchant on Bomb Island for 60 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 62
       },
       {
-        "id": 63,
-        "image": "/hearts/tww-items/skull-tower-idol.png",
-        "imageWidth": 637,
-        "imageHeight": 949,
-        "location": "Skull Tower Idol",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Skull_Tower_Idol",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Skull Tower Idol is the eighth item you get in the trading sequence. To receive it, you must trade the Fountain Idol to the Merchant on Greatfish Isle for 60 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 63
       },
       {
-        "id": 64,
-        "image": "/hearts/tww-items/postman-statue.png",
-        "imageWidth": 558,
-        "imageHeight": 950,
-        "location": "Postman Statue",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Postman_Statue",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Postman Statue is the eleventh item you get in the trading sequence. To receive it, you must trade the Hero's Flag to the Merchant on Greatfish Isle for 100 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 64
       },
       {
-        "id": 65,
-        "image": "/hearts/tww-items/shop-guru-statue.png",
-        "imageWidth": 278,
-        "imageHeight": 951,
-        "location": "Shop Guru Statue",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Items#Shop_Guru_Statue",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Trading Sequence Items",
-        "description": "The Shop Guru Statue is the last item you get in the trading sequence. To receive it, you must trade the Postman Statue to the Merchant on Mother and Child Isle for 200 rupees. The Merchant on Greatfish Isle really desires this statue and will give Link a Piece of Heart when traded.",
-        "sprite": true,
-        "pixelated": false
+        "id": 65
       },
       {
-        "id": 70,
-        "image": "/hearts/tww-items/bottle.png",
-        "imageWidth": 657,
-        "imageHeight": 950,
-        "location": "Bottle #1",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%231",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Location: Dragon Roost Island. Speak with Medli in the shrine's circular chamber, help her reach the far ledge, and she hands over the first bottle — the only bottle the story must give you.",
-        "sprite": true,
-        "pixelated": false
+        "id": 70
       },
       {
-        "id": 71,
-        "image": "/hearts/tww-items/bottle.png",
-        "imageWidth": 657,
-        "imageHeight": 950,
-        "location": "Bottle #2",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%232",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Location: Bomb Island. Follow Old Man Ho Ho's telescope to the submarine offshore, defeat the enemies inside and claim the second bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 71
       },
       {
-        "id": 72,
-        "image": "/hearts/tww-items/bottle.png",
-        "imageWidth": 657,
-        "imageHeight": 950,
-        "location": "Bottle #3",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%233",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Location: Rock Spire Isle. Beedle's Shop Ship sells the third bottle for 500 rupees once you can sail anywhere on the Great Sea.",
-        "sprite": true,
-        "pixelated": false
+        "id": 72
       },
       {
-        "id": 73,
-        "image": "/hearts/tww-items/bottle.png",
-        "imageWidth": 657,
-        "imageHeight": 950,
-        "location": "Bottle #4",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Wind_Waker_Bottles#Bottle_%234",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Location: Windfall Island. After the Forsaken Fortress, follow Mila to Zunari's safe at night and answer every question with the first option to earn the fourth and final bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 73
       }
     ]
   },
   {
     "id": "tmc-heartpieces",
+    "gameId": "tmc",
+    "gameTitle": "The Minish Cap",
     "title": "The Minish Cap",
     "titleLogo": "/titles/tmc.webp",
     "navIcon": "/icons/tmc.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 4,
     "heartRow": true,
-    "gameId": "tmc",
-    "gameTitle": "The Minish Cap",
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -7671,677 +1977,149 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tmc-heartpieces/heart-01.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Minish Woods",
-        "locationUrl": "/wiki/Minish_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you save Ezlo from the two Octoroks, head down. Ezlo will teach you how to shrink down in size by the tree stump. Before doing so, head left, up, and left again. The Piece of Heart is sitting there for you just south of Deepwood Shrine."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tmc-heartpieces/heart-02.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Minish Village",
-        "locationUrl": "/wiki/Minish_Village",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you enter Minish Village head all the way to the northeast corner of the village, where you'll find a blue-roofed house. Take the wooden path that's on the top-right of this screen and it will lead you to a Piece of Heart."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tmc-heartpieces/heart-03.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Deepwood Shrine",
-        "locationUrl": "/wiki/Deepwood_Shrine",
-        "conditions": [
-          "Gust Jar"
-        ],
-        "conditionText": "Acquire the Gust Jar",
-        "world": null,
-        "category": null,
-        "description": "In the first dungeon, Deepwood Shrine, once you beat the Madderpillar mini-boss, a Treasure Chest will appear, containing the Gust Jar. Use it at the bottom-right doorway to pull off the web and reveal a passage. Head through it and grab the Piece of Heart that's waiting for you."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tmc-heartpieces/heart-04.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Deepwood Shrine",
-        "locationUrl": "/wiki/Deepwood_Shrine",
-        "conditions": [
-          "Gust Jar"
-        ],
-        "conditionText": "Acquire the Gust Jar",
-        "world": null,
-        "category": null,
-        "description": "Also within the first dungeon, in the room just north of the large barrel room, you will find piles of dust on the floor. Use your Gust Jar to reveal two switches near the entrance at the south. Stepping on them will create the blue portal. Later in the dungeon, once you get the Big Key and reveal the red portal, go through it and head through the blue portal next to it. You will be taken to the ledge you saw earlier, where the Piece of Heart can be found."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tmc-heartpieces/heart-05.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "South Hyrule Field",
-        "locationUrl": "/wiki/South_Hyrule_Field",
-        "conditions": [
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "After completing Deepwood Shrine, head back to Hyrule Town. Once you get to the other side of the bridge, you will meet the Hurdy-Gurdy Man, who gives you a Kinstone Bag and your first Kinstone. Fuse with him to remove thorns in front of a tree in South Hyrule Field. Head to the tree and head inside to grab the Piece of Heart."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tmc-heartpieces/heart-06.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Mt. Crenel",
-        "locationUrl": "/wiki/Mt._Crenel",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "After you fly over the gap between the two whirlwinds at the west side of Mt. Crenel's Base, head all the way west and then all the way north to reach a dead end. Place a bomb against the wall straight ahead. Head inside and you will find two chests along with a Piece of Heart. Use bombs on the cracked blocks that are in the way and grab your prize."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tmc-heartpieces/heart-07.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Mt. Crenel",
-        "locationUrl": "/wiki/Mt._Crenel",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "Once you use the Mt. Crenel Mineral Water to grow the vine that allows you access to the main part of Mt. Crenel, head up the steps to the left. Just east of the Crenel Wall and of the sign, place a Bomb between the rocks to reveal a cave. Head inside the cave and collect some fairies here as well as another Piece of Heart."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tmc-heartpieces/heart-08.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Cave of Flames",
-        "locationUrl": "/wiki/Cave_of_Flames",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "You will pass this Piece of Heart, but you cannot get it since you are Minish Link at the time. Later on in the Cave of Flames you will get to a room where there is an upside down cart. You cannot ride in it yet so walk across the tracks. Use a Bomb on the wall at the south, hidden behind three pots, and you will be in the room with the Piece of Heart."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tmc-heartpieces/heart-09.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Veil Falls",
-        "locationUrl": "/wiki/Veil_Falls",
-        "conditions": [
-          "Cane of Pacci"
-        ],
-        "conditionText": "Acquire the Cane of Pacci",
-        "world": null,
-        "category": null,
-        "description": "Head to the far northwest of Lon Lon Ranch and use the Cane of Pacci on the hole in the ground. Jump up from the hole and head up to Veil Falls. Head up, then down the steps, and right to get to the Piece of Heart that's waiting for you."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tmc-heartpieces/heart-10.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Mt. Crenel",
-        "locationUrl": "/wiki/Mt._Crenel",
-        "conditions": [
-          "Grip Ring",
-          "White Sword (Two Elements)"
-        ],
-        "conditionText": "Acquire the Grip Ring, White Sword (Two Elements)",
-        "world": null,
-        "category": null,
-        "description": "Head back to Mt. Crenel and use the Grip Ring to quickly scale the mountain on the east side. Head up the right-hand path four times until you will reach a ledge with a doorway to a cave. Inside, you will see cloning tiles on the ground, so clone yourself and step on the switches to open the door. Grab the Piece of Heart that's waiting for you on the left."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tmc-heartpieces/heart-11.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "North Hyrule Field",
-        "locationUrl": "/wiki/North_Hyrule_Field",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "Head to the northwest part of North Hyrule Field. Use a bomb on the cracked block that's in the way, head down the ladder there and then down the steps in the cave. Three Keese are guarding your prize. Defeat them and grab the Piece of Heart."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tmc-heartpieces/heart-12.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Town",
-        "locationUrl": "/wiki/Hyrule_Town",
-        "conditions": [
-          "Cane of Pacci"
-        ],
-        "conditionText": "Acquire the Cane of Pacci",
-        "world": null,
-        "category": null,
-        "description": "In the southeast part of town, head into the house just right of the shop. There is a dog in here. Use the Cane of Pacci to flip the vase on the right and shrink down, then exit through the bottom left. Make your way upwards and to the northwest of the well there is a small vine. Climb it and make your way around to the back of the Happy Hearth Inn. Head through the opening made by the small flowers. Resize and grab the Piece of Heart."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tmc-heartpieces/heart-13.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Minish Woods",
-        "locationUrl": "/wiki/Minish_Woods",
-        "conditions": [
-          "Cane of Pacci"
-        ],
-        "conditionText": "Acquire the Cane of Pacci",
-        "world": null,
-        "category": null,
-        "description": "Once you have visited Castor Wilds for the first time, you can get to the Witch's Hut. From the Witch's Hut, head all the way to the southwest of the area. The Piece of Heart is waiting for you there. You can also get to it by swimming up from the southern section of Minish Woods. You will need the Flippers for this method, however."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tmc-heartpieces/heart-14.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Mt. Crenel",
-        "locationUrl": "/wiki/Mt._Crenel",
-        "conditions": [
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "Fuse Kinstones with Melari in Melari's Mines. The fusion will create a beanstalk at the very northwest of Mt. Crenel. Head there and climb up the beanstalk for eight red Rupees and a Piece of Heart."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tmc-heartpieces/heart-15.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Castor Wilds",
-        "locationUrl": "/wiki/Castor_Wilds",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Acquire the Pegasus Boots",
-        "world": null,
-        "category": null,
-        "description": "Use your Pegasus Boots to get to the land area at the far west of Castor Wilds. The area is just above the three statues. Push the gravestone there and head inside. This is the final swordsman you train with in the game, so remember this location. The Piece of Heart is at the bottom-left of the room."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tmc-heartpieces/heart-16.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Wind Ruins",
-        "locationUrl": "/wiki/Wind_Ruins",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just west of the entrance to Fortress of Winds, there is a tree stump. Shrink down to Minish size and head west. There is a small vine here, climb down it and then climb down another vine on the far left. There are three spots to climb down there, choose the middle one. There is a cave here, so head inside. Follow the winding path, defeating the flying enemies on your way. At the end of the path, there's a Piece of Heart waiting for you."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tmc-heartpieces/heart-17.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Fortress of Winds",
-        "locationUrl": "/wiki/Fortress_of_Winds",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "When you first enter the dungeon, head through the door at the far right. Climb to the top and shrink down to Minish size. Fall down the two holes to get back to the first floor. Head right through the small hole. Resize and grab the Piece of Heart there."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tmc-heartpieces/heart-18.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Mt. Crenel",
-        "locationUrl": "/wiki/Mt._Crenel",
-        "conditions": [
-          "Mole Mitts"
-        ],
-        "conditionText": "Acquire the Mole Mitts",
-        "world": null,
-        "category": null,
-        "description": "After climbing the Crenel Wall, head west and down the ladder at the top. Dig into the cave on the left. Dig your way along the left side and a Piece of Heart will be waiting for you at the end."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tmc-heartpieces/heart-19.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Town",
-        "locationUrl": "/wiki/Hyrule_Town",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After you complete the Fortress of Winds, head to Hyrule Town. In the center of town, the building with a purple ghost on top is now open. Talk to the man in there and pay 10 Rupees to play the simulation game. He will put you in a dream and you will be forced to defeat a plethora of enemies. After they are all defeated, a chest will appear containing a Piece of Heart."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tmc-heartpieces/heart-20.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Castle Garden",
-        "locationUrl": "/wiki/Hyrule_Castle_Garden",
-        "conditions": [
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "Available after making a Kinstone fusion in Hyrule Town. There is no definite Kinstone fusion for this. You'll just have to fuse with everybody in Hyrule Town until the correct fusion is completed. The pond at the northeast part of the Hyrule Castle Garden will drain. Head down the steps and grab the Piece of Heart that's waiting for you just ahead."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tmc-heartpieces/heart-21.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Castle Garden",
-        "locationUrl": "/wiki/Hyrule_Castle_Garden",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Cut through the bushes at the southeast of Hyrule Castle Garden. There is a hidden ladder here. Climb down it and head up through the doorway. Here lies another Swordsman. Unless you have the Flame Lantern, you cannot train with him yet. However, you can still grab the Piece of Heart that is waiting for you in the southwest of the room."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tmc-heartpieces/heart-22.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Eastern Hills",
-        "locationUrl": "/wiki/Eastern_Hills",
-        "conditions": [
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "After completing the Fortress of Winds and obtaining the Ocarina of Wind, head to the far south-west of Eastern Hills. Shrink down as a Minish and go into the house. You will now be able to fuse with the Forest Minish in the house. Do so and it will create a beanstalk just north of your current location. Resize and head to the beanstalk. Climb it for the Piece of Heart, as well as some Mysterious Shells and Rupees."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tmc-heartpieces/heart-23.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Western Wood",
-        "locationUrl": "/wiki/Western_Wood",
-        "conditions": [
-          "Ocarina of Wind",
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Ocarina of Wind, Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "After obtaining the Ocarina of Wind, use it to fly over to the Wind Crest in Lake Hylia. Shrink down to Minish size and enter the house here. Fuse Kinstones with the Forest Minish here and a tree will open up in Western Wood. Head over to the tree in there and look inside to find a Piece of Heart."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tmc-heartpieces/heart-24.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lon Lon Ranch",
-        "locationUrl": "/wiki/Lon_Lon_Ranch",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Acquire the Pegasus Boots",
-        "world": null,
-        "category": null,
-        "description": "At the northwest portion of the farm area in Lon Lon Ranch lies a tree. Use your Pegasus Boots to dash into it, which will remove the leaves of the tree and reveal the stump. Use it to shrink down in size and head straight to the right. Keep heading right until you reach a point where you can head up as Minish Link. In this zoomed in area, head all the way north and grab the Piece of Heart that is waiting for you."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tmc-heartpieces/heart-25.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Town",
-        "locationUrl": "/wiki/Hyrule_Town",
-        "conditions": [
-          "Flippers",
-          "Roc's Cape (PAL version alone)"
-        ],
-        "conditionText": "Acquire the Flippers; acquire the Roc's Cape (PAL version alone)",
-        "world": null,
-        "category": null,
-        "description": "After you get the Flippers, head back to the fountain where you got the Power Bracelet. The fountain is just south of the two cats that are guarding their territory in northwest Hyrule Town. Once you enter the cave along the fountain in Hyrule Town, simply swim across the river and break the pots here to get to the Piece of Heart. In the PAL version, the riverbank is absent from the left side of the river, preventing you from simply swimming over and blocking access from this Heart Piece until you can use the Roc's Cape to jump the river outright."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tmc-heartpieces/heart-26.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Castor Wilds",
-        "locationUrl": "/wiki/Castor_Wilds",
-        "conditions": [
-          "Flippers",
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Flippers, Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "After getting the Flippers and fusing Kinstones with the Minish at the far west house in Minish Village, head to Castor Wilds. Shrink down in size at the northwestern stump. Take the new lilypad that was created with the Kinstone fusion at the bottom-left. Head down and to the right until there is a small passage that only Minish Link can go through. Make your way to the far southeast of Castor Wilds. Get in the water and swim to the far right and you will see a Minish Cave. Head inside and up a room using the passage to the right of the center. Move the blocks and defeat enemies to get to the Piece of Heart that's waiting for you."
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/tmc-heartpieces/heart-27.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Castor Wilds",
-        "locationUrl": "/wiki/Castor_Wilds",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "Head to the far northeast corner of Castor Wilds, past the Eyegore. From there, swim to the small island at the far corner. Head into the cave and you will see the Piece of Heart. They trick you a bit with the blocks here, as all of them move towards the heart. However, not all of them will move sideways, allowing you to pass to the piece. Push the top-right block in, as well as the third block from the top. Then push the block in between the two up to create an opening. Now, finally, grab the Piece of Heart."
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/tmc-heartpieces/heart-28.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "South Hyrule Field",
-        "locationUrl": "/wiki/South_Hyrule_Field",
-        "conditions": [
-          "Flippers",
-          "Pegasus Boots"
-        ],
-        "conditionText": "Acquire the Flippers, Pegasus Boots",
-        "world": null,
-        "category": null,
-        "description": "Head to the far southwest corner of South Hyrule Field. Dash into the tree here to reveal its stump. Shrink down to Minish size and jump in the river to the right. Swim up and right, and enter the Minish-sized hole in the corner. Enter the cave and swim up to get the Piece of Heart."
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/tmc-heartpieces/heart-29.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Town",
-        "locationUrl": "/wiki/Hyrule_Town",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "You have to complete the Cucco game for this Heart Piece. Talk to Anju in the southeastern portion of town to play. The final round is the only one that you need the Flippers for. There is a Cucco across the river where the lumberjacks are. You can swim across here and grab it. You can grab the cucco and throw it over the river. Swim back over and then gather this cucco along with the other two to complete the game. Anju will then reward you with a Piece of Heart."
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/tmc-heartpieces/heart-30.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Minish Woods",
-        "locationUrl": "/wiki/Minish_Woods",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "Shrink down in size using the tree stump just west of Minish Village. Head up, across the water and left, across the bridge. Head up and you will see three Minish-sized tunnels. The middle and right one lead you to some Kinstone pieces. Head into the left one and head across the icy path. Be careful of flying enemies as well as enemies falling from the ceiling. Make your way around and grab the Piece of Heart at the end."
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/tmc-heartpieces/heart-31.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lake Hylia",
-        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "The Piece of Heart is on a small ledge near in the south of Lake Hylia, just west of Hagen's Cabin. You can swim there and grab your prize."
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/tmc-heartpieces/heart-32.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lake Hylia",
-        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "In a tree just south of the Temple of Droplets, there is another swordsman. In his training room, the Piece of Heart is waiting on the left, so grab it."
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/tmc-heartpieces/heart-33.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lake Hylia",
-        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "At the north-west part of Lake Hylia, there is a house. Just left of it is a small area of water. Hop in the water and dive in the center of it to get the Piece of Heart."
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/tmc-heartpieces/heart-34.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Royal Valley",
-        "locationUrl": "/wiki/Royal_Valley",
-        "conditions": [
-          "White Sword (Three Elements)"
-        ],
-        "conditionText": "Acquire the White Sword (Three Elements)",
-        "world": null,
-        "category": null,
-        "description": "In the graveyard area of Royal Valley, the tombstone at the northwest corner can be pushed. Push it up and head into the grave. Split into three using the tiles on the right and push the big block to the left, so you can grab the Piece of Heart."
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/tmc-heartpieces/heart-35.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Veil Falls",
-        "locationUrl": "/wiki/Veil_Falls",
-        "conditions": [
-          "Flippers"
-        ],
-        "conditionText": "Acquire the Flippers",
-        "world": null,
-        "category": null,
-        "description": "Once you enter Veil Falls from North Hyrule Field, simply jump in the water and swim to the right a little bit. The Piece of Heart is waiting for you on the ledge here."
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/tmc-heartpieces/heart-36.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Palace of Winds",
-        "locationUrl": "/wiki/Palace_of_Winds_(The_Minish_Cap)",
-        "conditions": [
-          "Roc's Cape"
-        ],
-        "conditionText": "Acquire Roc's Cape",
-        "world": null,
-        "category": null,
-        "description": "In the main room of the Palace of Winds, go to the northwest corner of the 4th floor. Push the blocks to the right and they will fall to the floor below. Use Roc's Cape and jump over the gap here. Head up a screen and up the long hallway. Head up once again and you will be back outside and right next to the Piece of Heart."
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/tmc-heartpieces/heart-37.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Hyrule Town",
-        "locationUrl": "/wiki/Hyrule_Town",
-        "conditions": [
-          "Roc's Cape"
-        ],
-        "conditionText": "Acquire Roc's Cape",
-        "world": null,
-        "category": null,
-        "description": "Use Roc's Cape to jump into the town bell near the center of town. A Piece of Heart will fall out, so grab it."
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/tmc-heartpieces/heart-38.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lake Hylia",
-        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Roc's Cape"
-        ],
-        "conditionText": "Acquire Roc's Cape",
-        "world": null,
-        "category": null,
-        "description": "The Piece of Heart is on a platform in the water northeast of the Temple of Droplets, or east of David Jr. (one of the Tingle Siblings). Jump from island to island and grab the Piece of Heart."
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/tmc-heartpieces/heart-39.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lake Hylia",
-        "locationUrl": "/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Roc's Cape",
-          "Mole Mitts",
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire Roc's Cape, Mole Mitts, Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "First you must fuse Kinstones the with Minish in the lone hole at the far east of Lake Hylia. This will cause a beanstalk to grow from the ground in an area you can't get to yet. Jump across the islands in Lake Hylia to get to the northernmost island where there is a cave that can be dug into using the Mole Mitts. Dig into the cave and take the right-hand path. Dig your way to the ladder at the top-right. Once outside, head down the other ladder. Continue your way left to find another ladder. Head up the ladder and up the beanstalk. The Piece of Heart is here, along with two chests containing Rupees and Mysterious Shells."
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/tmc-heartpieces/heart-40.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Lon Lon Ranch",
-        "locationUrl": "/wiki/Lon_Lon_Ranch",
-        "conditions": [
-          "Roc's Cape",
-          "Mole Mitts"
-        ],
-        "conditionText": "Acquire Roc's Cape, Mole Mitts",
-        "world": null,
-        "category": null,
-        "description": "Once again, head into the cave at the top of Lake Hylia by jumping from island to island using Roc's Cape. Once you enter, head left. You can go down or left at the next fork, but you need to head left once again. Continue along the path, digging your way through until you can head down again. Go down and exit the cave. You will be back at Lon Lon Ranch. The Piece of Heart is waiting for you just to your left."
+        "id": 40
       },
       {
-        "id": 41,
-        "image": "/hearts/tmc-heartpieces/heart-41.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Veil Falls",
-        "locationUrl": "/wiki/Veil_Falls",
-        "conditions": [
-          "Flippers",
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire the Flippers, Kinstone Bag.",
-        "world": null,
-        "category": null,
-        "description": "Fusing with Gale in the Cloud Tops will create a hole in the waterfall at the top of Veil Falls. Jump into the water and swim into the waterfall. The Piece of Heart is waiting for you just ahead."
+        "id": 41
       },
       {
-        "id": 42,
-        "image": "/hearts/tmc-heartpieces/heart-42.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Veil Falls",
-        "locationUrl": "/wiki/Veil_Falls",
-        "conditions": [
-          "Roc's Cape",
-          "Flippers",
-          "Mole Mitts",
-          "Kinstone Bag"
-        ],
-        "conditionText": "Acquire Roc's Cape, Flippers, Mole Mitts, Kinstone Bag",
-        "world": null,
-        "category": null,
-        "description": "Fuse Kinstones with the Minish at the northeast corner of Minish Village. You will have to fuse with him twice to get the correct fusion effect. You have to swim across the water to get to his house. The fusion will open up a platform in Veil Falls, allowing you to dig into a cave. Head there and use your Mole Mitts to dig upwards. The Piece of Heart is directly ahead, so keep digging forwards until you reach it."
+        "id": 42
       },
       {
-        "id": 43,
-        "image": "/hearts/tmc-heartpieces/heart-43.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Veil Falls",
-        "locationUrl": "/wiki/Veil_Falls",
-        "conditions": [
-          "Four Sword"
-        ],
-        "conditionText": "Acquire the Four Sword",
-        "world": null,
-        "category": null,
-        "description": "At the northeast corner of Hyrule Town, head into the school and shrink down to Minish size. Exit through the hole at the bottom-right. Walk to the area at the top-right corner and it will zoom in to Minish size. Head all the way up, split into four, and push the boulder up. Grab the Piece of Heart here, as well as the four chests containing Kinstone pieces."
+        "id": 43
       },
       {
-        "id": 44,
-        "image": "/hearts/tmc-heartpieces/heart-44.png",
-        "imageWidth": 240,
-        "imageHeight": 160,
-        "location": "Veil Falls",
-        "locationUrl": "/wiki/Veil_Falls",
-        "conditions": [
-          "enough Mysterious Shells to obtain 130 Figurines"
-        ],
-        "conditionText": "Acquire enough Mysterious Shells to obtain 130 Figurines",
-        "world": null,
-        "category": null,
-        "description": "In the bottom-left of Hyrule Town, there is a the tree where you can turn in your Mysterious Shells. You trade them in for Figurines. If you collect the first 130 figurines, a man will show up left of Mama's Cafe, and north of the Swiftblade School. Talk to him and he will get excited about your complete figurine collection. He will then open up his house just above, so go inside. The Piece of Heart is at the bottom of the room, while three chests holding 100 Rupees each are at the top. You also have access to the music box which contains all the music from the game."
+        "id": 44
       }
     ]
   },
   {
     "id": "tmc-scrolls",
+    "gameId": "tmc",
+    "gameTitle": "The Minish Cap",
     "title": "The Minish Cap — Tiger Scrolls",
     "titleLogo": "/titles/tmc.webp",
     "navIcon": "/icons/tmc.png",
     "collectionIcon": "/icons/scroll.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tmc",
-    "gameTitle": "The Minish Cap",
     "labels": {
       "item": "tiger scroll",
       "itemPlural": "tiger scrolls",
@@ -8349,193 +2127,41 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tmc-scrolls/spin-attack.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/spin-attack-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Spin Attack",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Spin_Attack",
-        "conditions": [
-          "Required Items: Smith's Sword",
-          "Get from: Swiftblade",
-          "Location: House at the southwestern portion of Hyrule Town."
-        ],
-        "conditionText": "Required Items: Smith's Sword",
-        "world": null,
-        "category": null,
-        "description": "A classic The Legend of Zelda series move. Swing Link's sword and hold down the button. Once it is fully charged up release and Link will do a Spin Attack.",
-        "sprite": true,
-        "pixelated": true
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tmc-scrolls/sword-beam.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/sword-beam-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Sword Beam",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Sword_Beam",
-        "conditions": [
-          "Required Items: Flame Lantern",
-          "Get from: Grimblade",
-          "Location: South-east corner of the Hyrule Castle Garden."
-        ],
-        "conditionText": "Required Items: Flame Lantern",
-        "world": null,
-        "category": null,
-        "description": "Another traditional Zelda move. Fill up Link's hearts and swing away to create a beam attack.",
-        "sprite": true,
-        "pixelated": true
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tmc-scrolls/dash-attack.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/dash-attack-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Dash Attack",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Dash_Attack",
-        "conditions": [
-          "Required Items: Pegasus Boots",
-          "Get from: Swiftblade",
-          "Location: House at the southwestern portion of Hyrule Town."
-        ],
-        "conditionText": "Required Items: Pegasus Boots",
-        "world": null,
-        "category": null,
-        "description": "Upon obtaining this Tiger Scroll, Link will hold out his sword while using the Pegasus Boots, presuming both items are equipped.",
-        "sprite": true,
-        "pixelated": true
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tmc-scrolls/peril-beam.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/peril-beam-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Peril Beam",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Peril_Beam",
-        "conditions": [
-          "Required Items: None",
-          "Get from: Waveblade",
-          "Location: Lake Hylia."
-        ],
-        "conditionText": "Required Items: None",
-        "world": null,
-        "category": null,
-        "description": "Very similar to the sword beam. When Link has one full heart or less, swing the sword and it will shoot out a beam in what seems like a desperation shot. A unique attack to say the least, but very useful towards the end of the game.",
-        "sprite": true,
-        "pixelated": true
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tmc-scrolls/rock-breaker.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/rock-breaker-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Rock Breaker",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Rock_Breaker",
-        "conditions": [
-          "Required Items: White Sword (Two Elements)",
-          "Get from: Swiftblade",
-          "Location: House at the southwestern portion of Hyrule Town."
-        ],
-        "conditionText": "Required Items: White Sword (Two Elements)",
-        "world": null,
-        "category": null,
-        "description": "Just as the name says, this Tiger Scroll allows Link to break rocks, pots and more. Swing the sword at rocks and pots throughout Hyrule and they will break on contact.",
-        "sprite": true,
-        "pixelated": true
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tmc-scrolls/roll-attack.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/roll-attack-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Roll Attack",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Roll_Attack",
-        "conditions": [
-          "Required Items: None",
-          "Get from: Grayblade",
-          "Location: Mt. Crenel."
-        ],
-        "conditionText": "Required Items: None",
-        "world": null,
-        "category": null,
-        "description": "While recovering from a roll, swing the sword and Link will quickly dash forward with a sword attack.",
-        "sprite": true,
-        "pixelated": true
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tmc-scrolls/down-thrust.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/down-thrust-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Down Thrust",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Down_Thrust",
-        "conditions": [
-          "Required Items: Roc's Cape",
-          "Get from: Swiftblade",
-          "Location: House at the southwestern portion of Hyrule Town."
-        ],
-        "conditionText": "Required Items: Roc's Cape",
-        "world": null,
-        "category": null,
-        "description": "Equip a sword and the Roc's Cape. Use Roc's Cape to jump up and while in the early stages of the jump, press the sword button to strike downward.",
-        "sprite": true,
-        "pixelated": true
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tmc-scrolls/great-spin-attack.png",
-        "imageWidth": 34,
-        "imageHeight": 42,
-        "locationImage": "/hearts/tmc-scrolls/great-spin-attack-banner.png",
-        "locationImageWidth": 229,
-        "locationImageHeight": 100,
-        "location": "Great Spin Attack",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tiger_Scroll#Great_Spin_Attack",
-        "conditions": [
-          "Required Items: Seven Tiger Scrolls",
-          "Get from: Swiftblade the First",
-          "Location: Far western portion of Castor Wilds."
-        ],
-        "conditionText": "Required Items: Seven Tiger Scrolls",
-        "world": null,
-        "category": null,
-        "description": "Very similar to the Great Spin Attack in the Wind Waker. Once charged up for a spin attack, release and hit the button repeatedly to continue the spin attack. Smith's Sword Broken Picori Blade White Sword Four Sword Small Shield Mirror Shield Grip Ring Flippers Power Bracelets Bomb Bag Wallet Quiver Kinstone Bag Bottle Bomb Remote Bomb Boomerang Magical Boomerang Gust Jar Cane of Pacci Pegasus Boots Bow Light Arrow Mole Mitts Ocarina of Wind Flame Lantern Roc's Cape Earth Element Fire Element Water Element Wind Element Map of Hyrule Jabber Nut Lon Lon Ranch Spare Key Wake-Up Mushroom Graveyard Key Water Mt. Crenel Mineral Water Dog Food Swordsman Newsletter Figurines Carlov Medal Tingle Trophy Tiger Scroll Phonograph A Hyrulean Bestiary A History of Masks Legend of the Picori Blue Potion Red Potion Lon Lon Milk Din's Charm Farore's Charm Nayru's Charm Picolyte Fairy Brioche Croissant Slice of Cake Slice of Pie Recovery Heart Piece of Heart Mysterious Shell Rupee Arrow Joy Butterfly Green Kinstone Blue Kinstone Red Kinstone Gold Kinstone Dungeon Map Compass Small Key Big Key Heart Container [[The Minish Cap]] [[The Minish Cap Items]] [[Items]]",
-        "sprite": true,
-        "pixelated": true
+        "id": 8
       }
     ]
   },
   {
     "id": "tmc-upgrades",
+    "gameId": "tmc",
+    "gameTitle": "The Minish Cap",
     "title": "The Minish Cap — Upgrades",
     "titleLogo": "/titles/tmc.webp",
     "navIcon": "/icons/tmc.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tmc",
-    "gameTitle": "The Minish Cap",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -8543,197 +2169,53 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tmc-upgrades/WalletMC.png",
-        "imageWidth": 126,
-        "imageHeight": 144,
-        "location": "Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Link's wallet holds up to 100 rupees at the start of the game. Three upgrades raise its capacity one step at a time — to 300, then 500, and finally the maximum of 999 rupees.",
-        "sprite": true,
-        "pixelated": true
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tmc-upgrades/WalletMC2.png",
-        "imageWidth": 126,
-        "imageHeight": 144,
-        "location": "Wallet (First Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "One of three wallet upgrades, bought from Stockwell's Shop in Hyrule Town for 80 rupees. Each upgrade raises the wallet's capacity one step rather than to a fixed amount, so the rupees Link can carry depend on how many upgrades he has already obtained.",
-        "sprite": true,
-        "pixelated": true
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tmc-upgrades/WalletMC3.png",
-        "imageWidth": 168,
-        "imageHeight": 192,
-        "location": "Wallet (Second Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "One of three wallet upgrades, granted by the Great Butterfly Fairy in her fountain hidden in the Minish Woods. Use the Cane of Pacci on the hole in the far northeast of Eastern Hills to reach her, then promise to give her all of Link's rupees and she will upgrade the wallet without payment.",
-        "sprite": true,
-        "pixelated": true
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tmc-upgrades/WalletMC4.png",
-        "imageWidth": 126,
-        "imageHeight": 144,
-        "location": "Wallet (Third Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "The last of three wallet upgrades, found by fusing kinstones with Mayor Hagen in Hyrule Town. The fusion drains the pond at Lon Lon Ranch, revealing a staircase and a grotto whose chest upgrades the wallet.",
-        "sprite": true,
-        "pixelated": true
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tmc-upgrades/Quivermc.png",
-        "imageWidth": 114,
-        "imageHeight": 108,
-        "location": "Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "Link carries up to 30 arrows from the moment he obtains the Bow — no quiver item comes with it. Three upgrades raise that capacity one step at a time — to 50, then 70, and finally the maximum of 99 arrows.",
-        "sprite": true,
-        "pixelated": true
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tmc-upgrades/Quivermc2.png",
-        "imageWidth": 150,
-        "imageHeight": 142,
-        "location": "Quiver (First Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "One of three quiver upgrades, bought from Stockwell's Shop in Hyrule Town for 600 rupees. Each upgrade raises the quiver's capacity one step rather than to a fixed amount, so the arrows Link can carry depend on how many upgrades he has already obtained.",
-        "sprite": true,
-        "pixelated": true
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tmc-upgrades/Quivermc3.png",
-        "imageWidth": 150,
-        "imageHeight": 142,
-        "location": "Quiver (Second Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "One of three quiver upgrades, found by fusing kinstones with a Forest Minish in a crack in the ground at the Wind Ruins. The fusion causes a beanstalk to grow; Link climbs it to reach a chest that upgrades the quiver.",
-        "sprite": true,
-        "pixelated": true
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tmc-upgrades/Quivermc4.png",
-        "imageWidth": 150,
-        "imageHeight": 142,
-        "location": "Quiver (Third Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "The last of three quiver upgrades, granted by the Great Dragonfly Fairy in Royal Valley. Bomb open the wall between the two short fences near the valley entrance to reach her cave, then answer her five riddles correctly — no, no, yes, no, no.",
-        "sprite": true,
-        "pixelated": true
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tmc-upgrades/Bomb-Bagmc.png",
-        "imageWidth": 168,
-        "imageHeight": 192,
-        "location": "Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "Belari, the Minish who lives west of Minish Village, gives Link the Bomb Bag after he completes the Deepwood Shrine; it holds up to 10 bombs. Three upgrades raise that capacity one step at a time — to 30, then 50, and finally the maximum of 99 bombs.",
-        "sprite": true,
-        "pixelated": true
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tmc-upgrades/Bomb-Bagmc2.png",
-        "imageWidth": 124,
-        "imageHeight": 142,
-        "location": "Bomb Bag (First Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "One of three bomb bag upgrades, bought from Stockwell's Shop in Hyrule Town for 600 rupees — though it is not sold in the European version of the game. Each upgrade raises the bomb bag's capacity one step rather than to a fixed amount, so the bombs Link can carry depend on how many upgrades he has already obtained.",
-        "sprite": true,
-        "pixelated": true
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tmc-upgrades/Bomb_Bagmc3.png",
-        "imageWidth": 124,
-        "imageHeight": 142,
-        "location": "Bomb Bag (Second Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "One of three bomb bag upgrades, granted by the Great Mayfly Fairy at Mt. Crenel. While scaling Crenel Wall, bomb open the hole in the far-right wall by the 'no bomb throwing!' sign, then throw a bomb into her fountain and honestly answer 'neither' when she asks which bomb you dropped.",
-        "sprite": true,
-        "pixelated": true
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tmc-upgrades/Bomb-Bagmc4.png",
-        "imageWidth": 124,
-        "imageHeight": 142,
-        "location": "Bomb Bag (Third Upgrade)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "The last of three bomb bag upgrades, found by fusing kinstones with Belari after completing the Temple of Droplets. The fusion reveals a chest in the Wind Ruins that upgrades the bomb bag.",
-        "sprite": true,
-        "pixelated": true
+        "id": 12
       }
     ]
   },
   {
     "id": "tmc-items",
+    "gameId": "tmc",
+    "gameTitle": "The Minish Cap",
     "title": "The Minish Cap — Items",
     "titleLogo": "/titles/tmc.webp",
     "navIcon": "/icons/tmc.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tmc",
-    "gameTitle": "The Minish Cap",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -8741,419 +2223,95 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tmc-items/smith-s-sword.png",
-        "imageWidth": 112,
-        "imageHeight": 112,
-        "location": "Smith's Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Smith%27s_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Given to Link at the start of the game by Master Smith. He asks Link to deliver it to Hyrule Castle. After the events with Vaati at the castle, the King will give Smith's Sword to Link as he ventures on his journey. It is the weakest sword Link will have, but nonetheless it still gets the job done.",
-        "sprite": true,
-        "pixelated": true
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tmc-items/broken-picori-blade.png",
-        "imageWidth": 112,
-        "imageHeight": 112,
-        "location": "Broken Picori Blade",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Broken_Picori_Blade",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Legends speak of this magical swords power. Used by the Picori; it was broken by Vaati. It is given to Link by King Daltus to try and get it reforged to restore peace to Hyrule.",
-        "sprite": true,
-        "pixelated": true
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tmc-items/white-sword.png",
-        "imageWidth": 112,
-        "imageHeight": 113,
-        "location": "White Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#White_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Melari will forge the Broken Picori Blade while Link is battling in the Cave of Flames. After the dungeon is defeated head back to Melari's Mines and he will give you the White Sword. This sword has nearly double the strength of Smith's Sword. After you get the White Sword you can immediately head to the Elemental Sanctuary. Drop the White Sword in the pedestal there and your sword will be infused with the power of the Earth and Fire elements. This new white sword is slightly stronger and it allows Link to duplicate himself using certain tiles located throughout Hyrule. After defeating the Temple of Droplets head back to the Elemental Sanctuary. You can now forge your sword with the power of the Water Element. This sword is slightly stronger as well and it allows Link to split in three copies of himself.",
-        "sprite": true,
-        "pixelated": true
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tmc-items/four-sword.png",
-        "imageWidth": 112,
-        "imageHeight": 112,
-        "location": "Four Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Four_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Forging your White Sword with the fourth element, the Wind Element, forges your White Sword into the more powerful Four Sword. It has power to shoot beams when charged up to restore the stone statues in Dark Hyrule Castle. It also allows Link to split into four copies.",
-        "sprite": true,
-        "pixelated": true
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tmc-items/small-shield.png",
-        "imageWidth": 100,
-        "imageHeight": 117,
-        "location": "Small Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Small_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "At the Picori Festival, Princess Zelda will win the Small Shield in a raffle contest. She gives it to Link telling him to protect her. The Shield is used just after it is received to protect Princess Zelda from a Business Scrub in North Hyrule Field.",
-        "sprite": true,
-        "pixelated": true
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tmc-items/mirror-shield.png",
-        "imageWidth": 112,
-        "imageHeight": 112,
-        "location": "Mirror Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Mirror_Shield",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "First, you must have completed the Goron Quest. Then, fuse Kinstones with the Goron on the far right in Goron Cave to make the huge Goron appear at the top of Veil Falls. Once you have beaten the game head to Veil Falls and talk to the Big Goron while having your shield out. He will ask you if he could have your shield. Give it to him and he will start to chew on it. Walk around Hyrule for a while and then return after he is finishing chewing on it. He will spit it back out at you but it will now be the Mirror Shield. It is much stronger and can reflect an assortment of attacks.",
-        "sprite": true,
-        "pixelated": true
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tmc-items/grip-ring.png",
-        "imageWidth": 112,
-        "imageHeight": 91,
-        "location": "Grip Ring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Grip_Ring",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "The Grip Ring is located on Mt. Crenel. Knock out a Business Scrub in a cave on Mt. Crenel and he will sell you the Grip Ring for 40 Rupees. The Grip Ring is needed for Link to be able to climb up the Crenel Wall. It can also be used on the far right of Mt. Crenel to climb up and down the shortcut. Link also uses it at Veil Falls.",
-        "sprite": true,
-        "pixelated": true
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tmc-items/flippers.png",
-        "imageWidth": 112,
-        "imageHeight": 129,
-        "location": "Flippers",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Flippers",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "In order to get the flippers, Link needs to complete the Book Quest and return them to the Library. Link can climb the books to get to the Minish here and he will drop you down into a cave like area. Navigate your way to the Flippers. Like in previous games, the Flippers will allow Link to swim in water as well as dive down for some secret rupees or hearts.",
-        "sprite": true,
-        "pixelated": true
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tmc-items/power-bracelets.png",
-        "imageWidth": 112,
-        "imageHeight": 77,
-        "location": "Power Bracelets",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Power_Bracelets",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Link will find the Power Bracelets on his quest to getting the three missing books from the Library. The Power Bracelets will allow Minish Link to lift and move some heavier objects that he couldn't before.",
-        "sprite": true,
-        "pixelated": true
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tmc-items/kinstone-bag.png",
-        "imageWidth": 59,
-        "imageHeight": 100,
-        "location": "Kinstone Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Kinstone_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Equipment",
-        "description": "Given to Link in Hyrule Town after he beats Deepwood Shrine. The Kinstone Bag will hold Kinstones that you can find so you can fuse with others you meet later on.",
-        "sprite": true,
-        "pixelated": true
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tmc-items/bomb.png",
-        "imageWidth": 112,
-        "imageHeight": 145,
-        "location": "Bomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Just after you speak with Gentari after defeating Deepwood Shrine he will open up a passage to his left. Head through it and the first house to the left has a Minish in it. He has heard about you from defeating Deepwood Shrine and will give you the Bomb Bag. Bombs are used to defeat enemies, blow holes in the ground, and to blow up cracked walls.",
-        "sprite": true,
-        "pixelated": true
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tmc-items/remote-bomb.png",
-        "imageWidth": 112,
-        "imageHeight": 137,
-        "location": "Remote Bomb",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Remote_Bomb",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Fuse Kinstones with Gentari in Minish Village. Exit Minish Village to your left and shrink down in size and head into the first house here. The same Minish that you got the regular bombs now has Remote Bombs. If you ever want to switch between Remote Bombs and regular Bombs just head over and talk with this Minish. Once you plant them you can remote detonate them by pressing the same button to plant them. The only negative is that only one can be planted at once.",
-        "sprite": true,
-        "pixelated": true
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tmc-items/boomerang.png",
-        "imageWidth": 72,
-        "imageHeight": 128,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "The boomerang is purchased in Hyrule Town in the shop. While it costs 300 Rupees it is surely worth the price. The boomerang works just as it did in previous Legend of Zelda games. Use it to stun enemies, strike switches, or to recover loose items.",
-        "sprite": true,
-        "pixelated": true
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tmc-items/magical-boomerang.png",
-        "imageWidth": 80,
-        "imageHeight": 128,
-        "location": "Magical Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Magical_Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "You must have completed the Tingle side-quest. Fuse Kinstones with Tingle and his brothers throughout Hyrule and four trees in North Hyrule Field will now open up. Head into each one and step on a switch and it will create a ladder in the middle of the four trees. Head down it and open the chest for the Magical Boomerang. The Magical Boomerang works like the original with some extra power to it. It can now travel full screen. When you throw the Boomerang, if you hold down the button it is assigned to you can use the D-pad to direct it.",
-        "sprite": true,
-        "pixelated": true
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tmc-items/gust-jar.png",
-        "imageWidth": 160,
-        "imageHeight": 152,
-        "location": "Gust Jar",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Gust_Jar",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Found in the first dungeon, Deepwood Shrine. It is in the big treasure after beating Madderpillar, the mini-boss. The Gust Jar has several uses including being able to suck in certain enemies. Some enemies cannot be harmed with your sword because of protective armor, but the Gust Jar can pull that off. It is also used to suck in mushrooms allowing Link to maneuver around rooms. While on a lilypad, the Gust Jar can also be used to sail your way through water.",
-        "sprite": true,
-        "pixelated": true
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tmc-items/cane-of-pacci.png",
-        "imageWidth": 104,
-        "imageHeight": 112,
-        "location": "Cane of Pacci",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Cane_of_Pacci",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Found in the second dungeon, Cave of Flames. It is the main item in the dungeon and is necessary to complete your quest. The Cane can be used to flip different items throughout the land. including mine carts in the Cave of Flames. It can also be used as a weapon to defeat enemies and some bosses. You can use the Cane of Pacci on a hole in the ground; this will store energy into the hole and once you go into the hole you use the energy to shoot yourself higher to reach high platforms.",
-        "sprite": true,
-        "pixelated": true
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tmc-items/pegasus-boots.png",
-        "imageWidth": 112,
-        "imageHeight": 106,
-        "location": "Pegasus Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Pegasus_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Another classic Zelda item here. They are acquired from Rem, the shoe maker in Hyrule Town after waking him with a Wake-Up Mushroom. These Pegasus Boots are needed to dash over the swamps of Castor Wilds. They will make moving from far parts of Hyrule a breeze. Also, you can learn the Dash Attack technique from Swiftblade which allows Link to have his sword out ahead of him while dashing.",
-        "sprite": true,
-        "pixelated": true
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tmc-items/bow.png",
-        "imageWidth": 112,
-        "imageHeight": 112,
-        "location": "Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Found in Castor Wilds. Their immediate use is to shoot out at the Eyegore Statues in Castor Wilds to awaken them. The classic arrows help Link defeat enemies in a distance or to hit certain switches. They are also needed to defeat some bosses in the game.",
-        "sprite": true,
-        "pixelated": true
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tmc-items/mole-mitts.png",
-        "imageWidth": 112,
-        "imageHeight": 139,
-        "location": "Mole Mitts",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Mole_Mitts",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Found in the third dungeon, Fortress of Winds. The Mole Mitts will allow Link to dig through certain surfaces. Link can use them to dig through the ground in the Fortress of Winds to get through to certain rooms and access hidden chests. They are also used in many caves throughout Hyrule, as well as digging through clouds at the Cloud Tops.",
-        "sprite": true,
-        "pixelated": true
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tmc-items/ocarina-of-wind.png",
-        "imageWidth": 112,
-        "imageHeight": 84,
-        "location": "Ocarina of Wind",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Ocarina_of_Wind",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Link gets this Ocarina after defeating the Fortress of Winds. The Ocarina of Wind will allow Link to travel to different parts of Hyrule through the Wind Crests.",
-        "sprite": true,
-        "pixelated": true
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tmc-items/flame-lantern.png",
-        "imageWidth": 112,
-        "imageHeight": 128,
-        "location": "Flame Lantern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Flame_Lantern",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Found in the fourth dungeon, the Temple of Droplets. The Flame Lantern has a few uses. It allows Link to melt blocks of ice in the Temple of Droplets. It also is used to help Link see during his quest. Turn it on in dark rooms and Link will be able to see a larger area. Use it to light torches to light up rooms and to solve puzzles. It is also used against Gibdos to light their wrap on fire, turning them into regular Stalfos.",
-        "sprite": true,
-        "pixelated": true
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tmc-items/roc-s-cape.png",
-        "imageWidth": 112,
-        "imageHeight": 112,
-        "location": "Roc's Cape",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Items#Roc%27s_Cape",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Inventory",
-        "description": "Found in the fifth dungeon, the Palace of Winds. Roc's Cape will allow Link to fly for a short period of time. He can jump to higher grounds using the cape as well. Using it while the wind is blowing in your favor will allow Link to glide across large areas. Link can also learn the downward thrust technique utilizing the power of Roc's Cape as well as Link's sword.",
-        "sprite": true,
-        "pixelated": true
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tmc-items/bottle.png",
-        "imageWidth": 112,
-        "imageHeight": 139,
-        "locationImage": "/hearts/tmc-items/trilby-highlands-bottle.png",
-        "locationImageWidth": 240,
-        "locationImageHeight": 160,
-        "location": "Trilby Highlands Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Required Items: Bombs, Small Shield. The first bottle is very easy to find and is required to ascend Mount Crenel. With at least 20 rupees in Link's wallet, head to the Trilby Highlands by taking the west exit of Hyrule Town, then go slightly to the south and enter the stairs. Once inside, there is a large block to the left, and a cracked wall to the right. Place a bomb in front of the cracked wall to enter the next room, and inside is a Business Scrub. Simply deflect the nuts it fires with an equipped shield. Once it has been stunned with its own nuts, approach it and talk. It will sell Link a bottle for 20 rupees.",
-        "sprite": true,
-        "pixelated": true
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tmc-items/bottle.png",
-        "imageWidth": 112,
-        "imageHeight": 139,
-        "locationImage": "/hearts/tmc-items/lake-hylia-bottle.png",
-        "locationImageWidth": 240,
-        "locationImageHeight": 160,
-        "location": "Lake Hylia Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Required Items: Cane of Pacci. After completing the second temple, the Cave of Flames, return to Hyrule Town. There, in Stockwell's Shop, there is a bottle behind the counter which he will not sell to Link. To obtain it, first go to Mama's Cafe and use the Cane of Pacci to turn the vase into a Minish Portal. After using it to shrink Link to Minish size, go to the back of the café and walk up the small stairs, then over the drawers towards the small hole in the upper left corner. Enter the small hole, then walk across the rafters and past the various Town Minish out of the door to the right. Cross the plank between the two buildings into the rafters of Stockwell's Shop, then either avoid or kill the mulldozers and pesto - Link can simply jump down at the first opportunity. Regardless of how he gets down, Link will find himself behind the counter of the shop, where he can use the Minish Portal vase to return to normal size. Take the bottle and talk to Stockwell, he will give it to Link for free as long as he gives the Dog Food inside to his dog, Fifi. He marks his house on the map, which is by Lake Hylia east of town. Once Link reaches the house, via Lon Lon Ranch, he can pour the dog food into Fifi's bowl. From then on, he can use the bottle freely.",
-        "sprite": true,
-        "pixelated": true
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tmc-items/bottle.png",
-        "imageWidth": 112,
-        "imageHeight": 139,
-        "locationImage": "/hearts/tmc-items/eastern-hills-bottle.png",
-        "locationImageWidth": 240,
-        "locationImageHeight": 160,
-        "location": "Eastern Hills Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Required Items: Kinstone Bag. Fuse Kinstones with Link's grandfather, Master Smith. Once the fusion is complete, a chest will appear in the Eastern Hills. Go find the chest and the bottle is Link's.",
-        "sprite": true,
-        "pixelated": true
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tmc-items/bottle.png",
-        "imageWidth": 112,
-        "imageHeight": 139,
-        "locationImage": "/hearts/tmc-items/lon-lon-ranch-bottle.png",
-        "locationImageWidth": 240,
-        "locationImageHeight": 160,
-        "location": "Lon Lon Ranch Bottle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Minish_Cap_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottles",
-        "description": "Required Items: Kinstone Bag. Link must fuse Kinstones with Eenie and five Mysterious Walls, which will summon six Gorons to break barriers in a cave by Lon Lon Ranch, opening the way to the chest containing a bottle. See The Minish Cap Goron Quest for full details.",
-        "sprite": true,
-        "pixelated": true
+        "id": 26
       }
     ]
   },
   {
     "id": "tp-heartpieces",
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
     "title": "Twilight Princess",
     "titleLogo": "/titles/tp.webp",
     "navIcon": "/icons/tp.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 5,
     "heartRow": true,
-    "gameId": "tp",
-    "gameTitle": "Twilight Princess",
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -9161,703 +2319,152 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tp-heartpieces/heart-01.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Twilight_Princess)",
-        "conditions": [
-          "Lantern"
-        ],
-        "conditionText": "Acquire the Lantern",
-        "world": null,
-        "category": null,
-        "description": "In the deeper part of Faron Woods, you'll find a cave to the northeast where you initially find a Small Key. If you fail to get it your first time through, you'll have to use the Lantern to get through the fog and make your way to the cave. Inside, light the two torches to make a large chest appear on the platform containing your first heart piece."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tp-heartpieces/heart-02.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Forest Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Temple_(Twilight_Princess)",
-        "conditions": [
-          "Bombs (Optional)"
-        ],
-        "conditionText": "Acquire Bombs (Optional)",
-        "world": null,
-        "category": null,
-        "description": "In the room with the Bomblings and Deku Likes, one of the Deku Likes is blocking an alcove with a large chest. To defeat it, you can climb up to the platform above it, hit the nearby Bombling and drop it over the edge so it swallows it. Alternatively, you can return later when you have Bombs. NOTE: If you complete the Forest Temple without getting this piece, you'll need the Clawshot to return to this room."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tp-heartpieces/heart-03.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Forest Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Forest_Temple_(Twilight_Princess)",
-        "conditions": [
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "In the room with the Tile Worms, blow out all the torches using the Gale Boomerang to reveal a hidden alcove with a large chest, open it to obtain the third heart piece. NOTE: If you complete the Forest Temple without getting this piece, you'll need the Clawshot to return to this room."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tp-heartpieces/heart-04.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hyrule Field (North of Faron Woods)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
-        "conditions": [
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field just north of Faron Woods, go straight forward (from Faron Province) and you'll come to a rise with two Bulblin Warriors. After defeating them, look at the tree to the north (before the bridge) and you'll find a Piece of Heart in its branches. Use the Gale Boomerang to bring it over."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tp-heartpieces/heart-05.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
-        "conditions": [
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field just south of Kakariko Village, there are two large rock formations in the distance towards the center of Hyrule. There's a Piece of Heart atop the larger one, so use the Gale Boomerang to bring it over."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tp-heartpieces/heart-06.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Ordon Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ordon_Village",
-        "conditions": [
-          "Regain possession of Epona"
-        ],
-        "conditionText": "Regain possession of Epona",
-        "world": null,
-        "category": null,
-        "description": "After restoring light to the Eldin Province and recovering Epona, you can return to Ordon Village and help Fado herd the goats during the day. If you can manage to herd all 20 goats in under three minutes, he'll gift you with this Piece of Heart."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tp-heartpieces/heart-07.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Goron Mines",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goron_Mines",
-        "conditions": [
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire the Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "In the room where you walk around on the ceiling due to the large magnetic field, you can walk to the far northeast corner and find a hidden platform with a large chest containing the Piece of Heart."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tp-heartpieces/heart-08.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Goron Mines",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goron_Mines",
-        "conditions": [
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire the Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "In the room just north of the large central chamber, the room is divided into two areas. On the north side of the room there are two Beamos in the center, while along the west wall there is a magnetic field. Walk up it using the Iron Boots and turn south to find a platform with a large chest containing the heart piece."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tp-heartpieces/heart-09.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "Hero's Bow"
-        ],
-        "conditionText": "Acquire the Hero's Bow",
-        "world": null,
-        "category": null,
-        "description": "After completing the Goron Mines, Talo can be found atop the highest building in the village. To get up there, speak with the Goron at the building's base and climb up the ladder. Speak with Talo, who will ask you to teach him how to use the bow. You'll appear down near the Sanctuary along with Malo. After shooting two relatively easy targets, Talo will yell at you to shoot a pole at the corner of the high building. Just aim carefully at the corner of the building itself, pull the bowstring all the way back, raise your cross arrow a bit and release. Malo will gift you with a Piece of Heart if you can hit it."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tp-heartpieces/heart-10.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "Hero's Bow",
-          "Bombs",
-          "Gale Boomerang"
-        ],
-        "conditionText": "Acquire the Hero's Bow, Bombs, Gale Boomerang",
-        "world": null,
-        "category": null,
-        "description": "There are some boulders just above the Eldin Spring. Once you buy Bombs from Barnes Bombs, you can combine them with the Hero's Bow to create Bomb Arrows. Blast the boulders to reveal a Piece of Heart. Use the Gale Boomerang to bring it down."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tp-heartpieces/heart-11.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "Bombs",
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire Bombs, Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "Blow up the boulder near the Eldin Spring and follow the path to drop down into the spring itself. Put on the Iron Boots to sink down where you can find a large chest containing the heart piece."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tp-heartpieces/heart-12.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Complete the Goron Mines"
-        ],
-        "conditionText": "Complete the Goron Mines",
-        "world": null,
-        "category": null,
-        "description": "Once you have completed the Goron Mines, there will be Gorons along the trail leading up to Death Mountain. These friendly dudes will allow you to get on their back and shoot you up the ledges. From Kakariko Village, speak with the second Goron you come to, get on his back and face off to the left instead. Hold forward on the analog stick and you'll be able to grab onto the ledge and pull yourself up. Follow this higher path to the north and you'll find an alcove off to the left. Enter and drop down to find a large chest containing a Piece of Heart."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tp-heartpieces/heart-13.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Gorge Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge_Cavern",
-        "conditions": [
-          "Bombs",
-          "Lantern"
-        ],
-        "conditionText": "Acquire Bombs, Lantern",
-        "world": null,
-        "category": null,
-        "description": "In the southern area of Kakariko Gorge is a boulder blocking a cave. Blow it up, enter, and use your Lantern to navigate through this enemy-filled area. At the forks, go: right, right, left, right to find a dead end with a Skulltula. Defeat it, then light the torches to make a large chest appear containing a Piece of Heart."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tp-heartpieces/heart-14.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hyrule Field (North of Kakariko Village)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
-        "conditions": [
-          "Hero's Bow",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Hero's Bow, Bombs",
-        "world": null,
-        "category": null,
-        "description": "When you exit Kakariko Village to the north, you'll arrive in a large portion of Hyrule Field to the east of Castle Town. You'll find some boulders in this rocky area. Blow them up with Bombs and follow the path to some vines and more boulders. Use Bomb Arrows to blow up the boulders on the ledge, then jump across the gap to grab the vines. Pull yourself up and continue on to find a large chest on a ledge containing the heart piece."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tp-heartpieces/heart-15.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Castle Town",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Castle_Town",
-        "conditions": [
-          "Enough Rupees to donate to Charlo (1,000)"
-        ],
-        "conditionText": "Enough Rupees to donate to Charlo (1,000)",
-        "world": null,
-        "category": null,
-        "description": "In Castle Town, there's an old man by the name of Charlo hanging out near the west exit just north of Purlo's tent. When you speak with him, he'll ask you to donate. By giving him 1,000 Rupees, you'll be rewarded with a Piece of Heart. If you are short of Rupees, you can exchange any Golden Bugs you may have with Agitha in Castle Town."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tp-heartpieces/heart-16.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hena's Fishing Hole",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hena%27s_Fishing_Hole",
-        "conditions": [
-          "Enough Rupees to go fishing (20)"
-        ],
-        "conditionText": "Enough Rupees to go fishing (20)",
-        "world": null,
-        "category": null,
-        "description": "When in Hena's Fishing Hole, look towards the central pillars to see a Piece of Heart atop the rock formation. When in the boat, you can use the Fishing Rod to bring it over to you. Alternatively, you could use the Gale Boomerang and lock on from the shore."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tp-heartpieces/heart-17.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Isle of Riches",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Isle_of_Riches",
-        "conditions": [
-          "Enough Rupees to play Falbi's Flight-by-Fowl (20)"
-        ],
-        "conditionText": "Enough Rupees to play Falbi's Flight-by-Fowl (20)",
-        "world": null,
-        "category": null,
-        "description": "In Lake Hylia, speak with Fyer to get shot up to the top of Lake Hylia (Hyrule Field). From here, you can play Falbi's Flight-by-Fowl to glide with a Cucco to the Isle of Riches. Use the analog stick to move around and slow down. The second to top tier (the highest and smallest one that isn't spinning) has a large chest that contains a Piece of Heart."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tp-heartpieces/heart-18.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lake Hylia Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
-        "conditions": [
-          "Bombs",
-          "Lantern"
-        ],
-        "conditionText": "Acquire Bombs, Lantern",
-        "world": null,
-        "category": null,
-        "description": "In the southern portion of Lake Hylia is a ladder. Climb up it and blow up the boulder to the south to reveal a cavern. Inside, you'll need your Lantern to see through the darkness, as well as bombs to clear boulders in the way. At the end of the lengthy cavern, you'll finally come to a large chest containing a Piece of Heart."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tp-heartpieces/heart-19.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lakebed Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lakebed_Temple",
-        "conditions": [
-          "Clawshot"
-        ],
-        "conditionText": "Acquire the Clawshot",
-        "world": null,
-        "category": null,
-        "description": "Once you have restored the water flow from both the east and west sides, you can turn the stairs so that water flows into the lower east section. Return to the room with the rotating platforms and stalactites you had to shoot down for a small key earlier. By filling this area with water, it raises a bridge that was an obstacle earlier and allows us to access a new area. Once you get there, stand on the switch to open the gate up ahead, then use the Clawshot on target to get on the other side before the gate closes. Open the large chest for a Piece of Heart."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tp-heartpieces/heart-20.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lakebed Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lakebed_Temple",
-        "conditions": [
-          "Clawshot"
-        ],
-        "conditionText": "Acquire the Clawshot",
-        "world": null,
-        "category": null,
-        "description": "In the middle of the ceiling of the large central chamber (with the spinning staircase) is a giant chandelier. You can get up there by using the various targets in all of the compass directions. On top, you will find a large chest with the heart piece."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tp-heartpieces/heart-21.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Sacred Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "Master Sword",
-          "Shadow Crystal",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Master Sword, Shadow Crystal, Bombs",
-        "world": null,
-        "category": null,
-        "description": "Once you have acquired the Master Sword and Shadow Crystal, you can enter the small area to the side where we fought Skull Kid the first time. There is a large boulder here that you can blow up with Bombs to reveal a sparkly spot you can see in wolf form. Dig down into it to find a cavern filled with Baba Serpents. Defeat them all (use the Gale Boomerang on the ones hanging from the ceiling) to make a large chest appear containing the heart piece. NOTE: If you fail to get this the first time through, you can always get it later when you return to the Sacred Grove and unlock the Twilight Portal."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tp-heartpieces/heart-22.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "West Castle Town Bridge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/West_Castle_Town_Bridge",
-        "conditions": [
-          "Progress in the Malo Mart side quest"
-        ],
-        "conditionText": "Progress in the Malo Mart side quest",
-        "world": null,
-        "category": null,
-        "description": "The Goron at the bridge leading from Castle Town to the portion of Hyrule Field just north of Kakariko Village will leave this behind as thanks for energizing him with Hot Spring Water. Check our Malo Mart guide for detailed instructions on how to get this Piece of Heart."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tp-heartpieces/heart-23.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lanayru Spring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Spring",
-        "conditions": [
-          "Clawshot",
-          "Lantern"
-        ],
-        "conditionText": "Acquire the Clawshot, Lantern",
-        "world": null,
-        "category": null,
-        "description": "After you've acquired the Clawshot, you can enter Lanayru Spring in Lake Hylia, and to either the left or right, you'll find some vines. Use the Clawshot to get across and follow it to a hidden room in the back (far south). Inside, light the two torches with your Lantern to make a large chest appear containing the heart piece."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tp-heartpieces/heart-24.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "Master Sword",
-          "Shadow Crystal"
-        ],
-        "conditionText": "Acquire the Master Sword, Shadow Crystal",
-        "world": null,
-        "category": null,
-        "description": "After you have restored light to the Lanayru Province and obtained the Master Sword and Shadow Crystal, you can return to Lake Hylia and meet up with a new character named Plumm. Simply approach any Hawk Grass while in wolf form to make him appear. He has a mini-game available for free in which you ride a Kargarok up Zora's River popping balloons. Get only oranges or only strawberries to get over 10,000 points, and he'll give you a Piece of Heart in reward."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tp-heartpieces/heart-25.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bridge of Eldin Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin_Cavern",
-        "conditions": [
-          "Clawshot",
-          "Iron Boots"
-        ],
-        "conditionText": "Acquire the Clawshot, Iron Boots",
-        "world": null,
-        "category": null,
-        "description": "Just north of the Bridge of Eldin is an upper platform that you can reach with the Clawshot (by latching onto the target against the wall). Follow this path to the east to find a cavern. Inside, follow the very obvious path, jumping down and using the Iron Boots to get sucked into the magnetic fields. At the end of the cavern (at the very bottom), you will find a large chest with your prize."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tp-heartpieces/heart-26.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bulblin Fortress",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bulblin_Fortress",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the Gerudo Desert, just before entering the Arbiter's Grounds is the Bulblin Fortress. In the northeast corner some Bulblins are roasting a Bullbo over a fire. Slash the Bullbo with your sword until it explodes, revealing a Piece of Heart. Brutal!"
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/tp-heartpieces/heart-27.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "Clawshot"
-        ],
-        "conditionText": "Acquire the Clawshot",
-        "world": null,
-        "category": null,
-        "description": "In the large, central room where the blue flames are stolen by the Poes, there's a chest on either side of the stairs. The chest on the right side contains a Piece of Heart. When getting it, it's recommended to Clawshot over and roll back along the platforms (otherwise, you will be unable to get back without drowning in quicksand)."
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/tp-heartpieces/heart-28.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "Spinner"
-        ],
-        "conditionText": "Acquire the Spinner",
-        "world": null,
-        "category": null,
-        "description": "In the room with a lot of Spinner rails, the mid-level you can get to has a rotating spike, but on the far east side there's a chest on the upper platform along with a Stalfos. Defeat it, then open the chest for a Piece of Heart."
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/tp-heartpieces/heart-29.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "North of the Great Bridge of Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Bridge_of_Hylia",
-        "conditions": [
-          "Spinner",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Spinner, Bombs",
-        "world": null,
-        "category": null,
-        "description": "Between the Great Bridge of Hylia and the area north of Castle Town, there's a back route that's blocked off by boulders. After you've blown them up, you can access this shortcut which has rails along the bottom. One set of rails leads upwards, then breaks off into several rails that go back and forth. Repeatedly use the Spinner to jump back and forth and eventually you'll get to a platform with a large chest containing a heart piece."
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/tp-heartpieces/heart-30.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "North of the Bridge of Eldin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin",
-        "conditions": [
-          "Spinner"
-        ],
-        "conditionText": "Acquire the Spinner",
-        "world": null,
-        "category": null,
-        "description": "Just north of the Bridge of Eldin is a small bridge across the black abyss (right next to the entrance to the Hidden Village). Use the rails along the north wall to get to a platform with grass. Transform into a wolf and dig down into the sparkly spot in the center. Inside, kill the three Stalfos to make a large chest appear containing the Piece of Heart."
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/tp-heartpieces/heart-31.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "Bombs (or Ball and Chain)"
-        ],
-        "conditionText": "Acquire Bombs (or Ball and Chain)",
-        "world": null,
-        "category": null,
-        "description": "On the second floor, the room to the far southwest has some Freezards in cages and a cannon. At the top, there's a target against the wall in the corner. The floor here looks uneven, meaning you can use Bombs to blow it up. Alternatively, you can use the Ball and Chain to break it. Fall down into a mysterious room on the first floor where there's a large chest. Open it to get a Piece of Heart, then use the target to get back to the second floor."
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/tp-heartpieces/heart-32.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "Bombs (or Ball and Chain)"
-        ],
-        "conditionText": "Acquire Bombs (or Ball and Chain)",
-        "world": null,
-        "category": null,
-        "description": "Once you reach the entrance room on the second floor, use the Ball and Chain on the target that's next to the west (GCN) door. This will unveil a target so you can get back up quickly in case you fall down during this next puzzle. Jump onto the chandelier, then turn to the south where you'll see two more in a row. On your mini-map, you'll also see there's a chest to the far south. Using the Ball and Chain to strike the chandeliers, you'll be able to steadily work your way south, eventually jumping to the platform and opening the chest."
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/tp-heartpieces/heart-33.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Ice Block Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ice_Block_Cavern",
-        "conditions": [
-          "Ball and Chain",
-          "Bombs"
-        ],
-        "conditionText": "Acquire the Ball and Chain, Bombs",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field just north of Castle Town, head to the lower portion of the rocky area to the far north. Here, you'll find a Tektite and Lizalfos along with a boulder blocking a cave. Blow it up (or use the Ball and Chain) and head inside. Break through the ice with the Ball and Chain, then you'll have three rooms of block puzzles to complete. For details on how to do this, check our Block Puzzle Guide. When you get to the final room, you'll gain access to a large chest containing a Piece of Heart."
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/tp-heartpieces/heart-34.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Snowpeak",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
-        "conditions": [
-          "Complete the Snowpeak Ruins"
-        ],
-        "conditionText": "Complete the Snowpeak Ruins",
-        "world": null,
-        "category": null,
-        "description": "After completing the Snowpeak Ruins, you can warp to the top of Snowpeak and speak with Yeto and Yeta to race them. The first race is against Yeto, who isn't that hard. Simply hold forward the entire time and you'll easily stay ahead of him. Warp back to the top and this time, speak with Yeta. She's much faster and she also jumps up to a shortcut halfway through that you can see on your map. Be sure to take this shortcut too otherwise you'll be unable to beat her. In reward, she'll give you a Piece of Heart."
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/tp-heartpieces/heart-35.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the room with several Lizalfos, Dynalfos and walls that move back and forth, there's a chest in the corner, but you're unable to get to it due to the electric barrier. Use either the giant statue with the Dominion Rod or one of the nearby little statues to step on the switch on the other side of the barrier. This will temporarily deactivate it, allowing you to go back there and open the chest."
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/tp-heartpieces/heart-36.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the room with the spinning mechanism to raise and lower the platform, go to the bottom and collect the small statue, then take it to the mid-level and collect that small statue as well. Take them both to the south and place them on the Floor Switches (or use the giant statue when on your way back to the entrance). This allows you to access the far southern room. Defeat the enemies in here, then use the Dominion Rod to move the little statue on the upper platform to the far south. Walk it down the ledge and onto the floor switch. Pick up one of the other nearby little statues and do the same on the opposite side. When both switches are pressed down, this makes a large chest appear in the east alcove."
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/tp-heartpieces/heart-37.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Temple of Time (Entrance)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the entrance area of the Temple of Time, before entering the dungeon itself, there is an Owl Statue on either side of the exit. Use the Dominion Rod to move the one on the east side to reveal an alcove housing a large chest. Open it to get the Piece of Heart."
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/tp-heartpieces/heart-38.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Hidden Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hidden_Village",
-        "conditions": [
-          "Restore Ilia's memory"
-        ],
-        "conditionText": "Restore Ilia's memory",
-        "world": null,
-        "category": null,
-        "description": "After returning Ilia's Charm to her, you can return to the Hidden Village and you'll find a ton of cats everywhere. If you talk to the cats as a wolf, they'll say you should find the \"cucco leader.\" Break through the glass of the large building on the east side to find the Cucco. He asks you to \"play with them\", meaning you speak to each one. You'll start from one end of the village and have to work your way to the other side. If you are successful, you'll be rewarded with a Piece of Heart that you have to go and pick up. Be sure to grab it before you leave or you'll have to do it all over again!"
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/tp-heartpieces/heart-39.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Bridge of Eldin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bridge_of_Eldin",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "On the north side of the Bridge of Eldin, you'll find an Owl Statue on an upper ledge (follow the mark on your map). Use the Dominion Rod to pull it down and walk it to the south side of the bridge. At the end, you'll see there's a lower area you can drop it down into. Do so, then place it in the middle of this area. Once you have it situated nicely, use it to jump across to a ladder, which takes you up on top of the wall next to the bridge. Defeat the Bulblin Archer up here and open the large chest to get a Piece of Heart."
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/tp-heartpieces/heart-40.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Ordon Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ordon_Woods",
-        "conditions": [
-          "Dominion Rod"
-        ],
-        "conditionText": "Acquire the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "Once you have acquired the Dominion Rod, you have to go to Ordon Woods (the area just north of Ordon Village where Coro the Lantern Salesman can be found) to get a Sky Character (your map is marked with its location). Move the statue into the circular hole in the ground on the other side of the tree. A short cinematic will show a nearby rock and move across the shadow and up to some branches. Transform into a wolf, stand on the rock and face towards the statue to make Midna's icon appear. Use her to jump to an upper area that leads just above the Faron Woods with a hidden chest containing this heart piece."
+        "id": 40
       },
       {
-        "id": 41,
-        "image": "/hearts/tp-heartpieces/heart-41.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "City in the Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "In the large cylinder-shaped room with the Big Baba at the bottom, there's a chest you can see on your map on the 2nd floor. Get to that level in that room, then work your way across the skinny platforms with the Baba Serpent. Once you get to the far west side, you'll see the chest is directly ahead on your map. Shoot the two Keese that are hanging from the ceiling of the alcove, then grab onto the wall on your left. Hold the analog stick to the side to make Link steadily work his way across. At the end, drop to find your prize."
+        "id": 41
       },
       {
-        "id": 42,
-        "image": "/hearts/tp-heartpieces/heart-42.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "City in the Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "In the southern portion of the dungeon on the 3rd floor, there's an outdoors area where a ton of Peahats form a \"V\" shape. Using the Double Clawshots, go along them and follow them to the south. It'll take you to an otherwise unreachable platform with a large chest."
+        "id": 42
       },
       {
-        "id": 43,
-        "image": "/hearts/tp-heartpieces/heart-43.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Kakariko Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "On the far west side of Kakariko Gorge there's a large rock formation that is out in the abyss. Against the side is a target. Once you have the Double Clawshots, you'll be able to grapple back and forth to get to some lower vines. Grab on and climb around the other side to find a platform with a large chest containing a Piece of Heart."
+        "id": 43
       },
       {
-        "id": 44,
-        "image": "/hearts/tp-heartpieces/heart-44.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Palace of Twilight",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Palace_of_Twilight",
-        "conditions": [
-          "a Sol (or Light-Infused Master Sword)"
-        ],
-        "conditionText": "Acquire a Sol (or Light-Infused Master Sword)",
-        "world": null,
-        "category": null,
-        "description": "In the east wing of the dungeon there's four \"waterfalls\" of black fog. In one of them (which you can see on your map) is an alcove with a chest. Place the Sol near the \"fogfall\" to make it temporarily disappear. Clawshot the target against the wall to get to an upper area with the large chest. Alternatively, you can return here when you have infused the Master Sword with Light."
+        "id": 44
       },
       {
-        "id": 45,
-        "image": "/hearts/tp-heartpieces/heart-45.jpg",
-        "imageWidth": 400,
-        "imageHeight": 225,
-        "location": "Palace of Twilight",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Palace_of_Twilight",
-        "conditions": [
-          "a Sol (or Light-Infused Master Sword)"
-        ],
-        "conditionText": "Acquire a Sol (or Light-Infused Master Sword)",
-        "world": null,
-        "category": null,
-        "description": "In the first room of the west wing of the dungeon there's a dark orb to the far north on the lower level. By exposing it to the light of the Sol, it will activate two platforms, each one taking you to the alcove on that side of the room. The eastern platform takes you to the alcove with a large chest containing the final Piece of Heart. Alternatively, you can return to this room when you have infused the Master Sword with Light."
+        "id": 45
       }
     ]
   },
   {
     "id": "tp-poes",
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
     "title": "Twilight Princess — Poe Souls",
     "titleLogo": "/titles/tp.webp",
     "navIcon": "/icons/tp.png",
     "collectionIcon": "/icons/poe.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tp",
-    "gameTitle": "Twilight Princess",
     "labels": {
       "item": "Poe Soul",
       "itemPlural": "Poe Souls",
@@ -9865,915 +2472,197 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tp-poes/poe-01.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Jovani's House",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Jovani%27s_House",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found on the way to the Castle Town Sewers, hovering above a mountain of gold."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tp-poes/poe-02.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Sacred Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the area where Link fought Skull Kid, there's a boulder. Blow it up with a Bomb and kill the Imp Poe."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tp-poes/poe-03.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In one of the rooms with a Lantern in the center, near the beginning."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tp-poes/poe-04.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In one of the rooms with a Lantern in the center, near the end."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tp-poes/poe-05.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_Cavern",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the final room, where there is a Piece of Heart and this Imp Poe."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tp-poes/poe-06.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "At the bottom of the high tower to the east (Wii) or west (GCN/HD), only at night."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tp-poes/poe-07.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the southernmost area there will be a Poe hovering around at night."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tp-poes/poe-08.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "On the small island in the far west (Wii) or east (GCN/HD), and only at night."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tp-poes/poe-09.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Lake Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Hylia_(The_Minish_Cap)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Use Falbi's Flight-by-Fowl and immediately do a complete U-turn. There is a platform located under the game that has a Poe at night."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tp-poes/poe-10.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Isle of Riches",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Isle_of_Riches",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Use Falbi's Flight-by-Fowl and fly to the square island beside Fyer's Cannon, called the Isle of Riches. On the second platform from the bottom there is a Poe at night."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tp-poes/poe-11.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Upper Zora's River",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Upper_Zora%27s_River",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Where the river forks is a chunk of land in between it. Swim over there at night to find an Imp Poe."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tp-poes/poe-12.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Domain_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "From the water, swim over to the chunk of land to the west (Wii) or east (GCN/HD) and follow it to the end to find a Poe at night."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tp-poes/poe-13.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Domain_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "On the east (Wii) or west (GCN/HD) side there is a ledge where Link can use Midna's Jump to reach a higher ledge. Follow the path and there will be a Poe in the path."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tp-poes/poe-14.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Graveyard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Push the first tombstone on the left (Wii) or right (GCN/HD) and the Poe will appear at night."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tp-poes/poe-15.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Graveyard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the middle of the graveyard at night."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tp-poes/poe-16.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Hovering around the destroyed Storehouse above the Bomb Shop."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tp-poes/poe-17.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Follow the ramp up from the Storehouse and beside the Lookout Tower will be a Poe at night."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tp-poes/poe-18.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "On the way up the mountain there will be a Goron who will offer to give Link a ride up the cliff. Accept but instead of aiming up, aim to the right. Climb up and there will be a Poe floating around at night."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tp-poes/poe-19.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Kakariko Gorge Cavern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge_Cavern",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the deepest room of the Cavern there is a Poe, at night or day. In the Wii version go left, left, right, right; in the GCN and HD versions, it is right, right, left, left."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tp-poes/poe-20.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Kakariko Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Gorge",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Beside the tree on the raised platform in the middle of the area. Only around at night."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tp-poes/poe-21.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the portion of Hyrule Field found in the Faron Province, right in the middle area at night."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tp-poes/poe-22.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "South of the Great Bridge of Hylia",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Bridge_of_Hylia",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the area north of the Great Bridge of Hylia, there are some boulders high above that can be destroyed with a Bomb Arrow. Behind them will be a series of Clawshot targets. Follow the path of them which will lead to a Poe at night."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tp-poes/poe-23.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#Outside_of_Castle_Town",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the east (Wii) or west (GCN/HD) area of Hyrule Field, at the southern section with all the ruins, there will be a Poe at night."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tp-poes/poe-24.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#South_of_Castle_Town",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the area south of Castle Town, there will be a Poe on the flight of stairs there at night."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/tp-poes/poe-25.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Sacred Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "Exit Castle Town on the west (Wii) or east (GCN/HD) side and there will be a Poe on the bridge at night."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/tp-poes/poe-26.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Twilight_Princess)",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In the area with the purple fog, follow Midna as a Wolf with the special jump and continue until reaching an area that is circular. At night, there is a Poe hovering around."
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/tp-poes/poe-27.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#North_of_Castle_Town",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "After entering North Hyrule Field from East Hyrule Field (Wii) or West Hyrule Field (GCN/HD), keep going straight and soon enough Link will come across a circle of grass that is bare in the middle. Use Wolf Link's senses to find a spot he can dig through. Inside, there will be Deku Babas and two Imp Poes."
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/tp-poes/poe-28.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#North_of_Castle_Town",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "The second Poe Soul from the grotto described in Poe Soul #27"
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/tp-poes/poe-29.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Hyrule Field",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Field_(Twilight_Princess)#North_of_Castle_Town",
-        "conditions": [
-          "After obtaining the Master Sword"
-        ],
-        "conditionText": "After obtaining the Master Sword",
-        "world": null,
-        "category": null,
-        "description": "In North Hyrule Field on the bridge in the center at night."
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/tp-poes/poe-30.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Gerudo Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
-        "conditions": [
-          "After reaching the Gerudo Desert"
-        ],
-        "conditionText": "After reaching the Gerudo Desert",
-        "world": null,
-        "category": null,
-        "description": "As soon as Link enters the Desert, turn to the south and run over to the small rock platform. Around this area will be a Poe at night."
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/tp-poes/poe-31.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Gerudo Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
-        "conditions": [
-          "After reaching the Gerudo Desert"
-        ],
-        "conditionText": "After reaching the Gerudo Desert",
-        "world": null,
-        "category": null,
-        "description": "In the far northwest (Wii) or northeast (GCN/HD) there will be a Peahat tree-thing that Link can Clawshot up to. Turn right and run all the way to the area that has three skulls in a circle on the floor. At night there will be a Poe floating about."
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/tp-poes/poe-32.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Gerudo Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
-        "conditions": [
-          "After reaching the Gerudo Desert"
-        ],
-        "conditionText": "After reaching the Gerudo Desert",
-        "world": null,
-        "category": null,
-        "description": "In between the three skulls from the location of Poe Soul #31 is an underground cave. Inside there are two Imp Poes."
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/tp-poes/poe-33.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Gerudo Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
-        "conditions": [
-          "After reaching the Gerudo Desert"
-        ],
-        "conditionText": "After reaching the Gerudo Desert",
-        "world": null,
-        "category": null,
-        "description": "In between the three skulls from the location of Poe Soul #31 is an underground cave. Inside there are two Imp Poes."
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/tp-poes/poe-34.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Gerudo Mesa",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Mesa",
-        "conditions": [
-          "After reaching the Gerudo Desert"
-        ],
-        "conditionText": "After reaching the Gerudo Desert",
-        "world": null,
-        "category": null,
-        "description": "After warping to this area, there will be a Poe high above at night."
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/tp-poes/poe-35.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Gerudo Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Desert",
-        "conditions": [
-          "After reaching the Gerudo Desert"
-        ],
-        "conditionText": "After reaching the Gerudo Desert",
-        "world": null,
-        "category": null,
-        "description": "Right before entering the next area of the Desert at the far north spot, turn right (Wii) or left (GCN/HD) and follow the path. At the end will be a Poe lingering at night."
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/tp-poes/poe-36.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Bulblin Fortress",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bulblin_Fortress",
-        "conditions": [
-          "After defeating King Bulblin in the Bulblin Fortress"
-        ],
-        "conditionText": "After defeating King Bulblin in the Bulblin Fortress",
-        "world": null,
-        "category": null,
-        "description": "After defeating King Bulblin and escaping from the flaming area, Link can find a Poe at night where he fought King Bulblin."
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/tp-poes/poe-37.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Outside Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "After defeating King Bulblin in the Bulblin Fortress"
-        ],
-        "conditionText": "After defeating King Bulblin in the Bulblin Fortress",
-        "world": null,
-        "category": null,
-        "description": "In the area just outside of the Arbiter's Grounds, there is a Poe on the side corridor beside the door."
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/tp-poes/poe-38.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "After reaching the Arbiter's Grounds"
-        ],
-        "conditionText": "After reaching the Arbiter's Grounds",
-        "world": null,
-        "category": null,
-        "description": "Poe #38 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/tp-poes/poe-39.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "After reaching the Arbiter's Grounds"
-        ],
-        "conditionText": "After reaching the Arbiter's Grounds",
-        "world": null,
-        "category": null,
-        "description": "Poe #39 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/tp-poes/poe-40.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "After reaching the Arbiter's Grounds"
-        ],
-        "conditionText": "After reaching the Arbiter's Grounds",
-        "world": null,
-        "category": null,
-        "description": "Poe #40 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+        "id": 40
       },
       {
-        "id": 41,
-        "image": "/hearts/tp-poes/poe-41.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Arbiter's Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Arbiter%27s_Grounds",
-        "conditions": [
-          "After reaching the Arbiter's Grounds"
-        ],
-        "conditionText": "After reaching the Arbiter's Grounds",
-        "world": null,
-        "category": null,
-        "description": "Poe #41 is one of four required Poe Souls in the game, and can be found inside of the Arbiter's Grounds. Sniff the Poe Scent in order to track down its location. For more information, check out the Walkthrough."
+        "id": 41
       },
       {
-        "id": 42,
-        "image": "/hearts/tp-poes/poe-42.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
-        "conditions": [
-          "After obtaining the Reekfish Scent"
-        ],
-        "conditionText": "After obtaining the Reekfish Scent",
-        "world": null,
-        "category": null,
-        "description": "On the way up Snowpeak, Link will pass through two large rocks that are close together. Directly on the other side to the right is a Poe, only at night."
+        "id": 42
       },
       {
-        "id": 43,
-        "image": "/hearts/tp-poes/poe-43.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
-        "conditions": [
-          "After obtaining the Reekfish Scent"
-        ],
-        "conditionText": "After obtaining the Reekfish Scent",
-        "world": null,
-        "category": null,
-        "description": "While following the Reekfish Scent, there will come a time when the smell goes up a cliff. Link must turn right (Wii) or left (GCN/HD) and follow the ramp that leads back to the trail. At the top of the ramp, turn right (Wii) or left (GCN/HD) and follow the path to a Poe hovering beside a lone tree, only at night."
+        "id": 43
       },
       {
-        "id": 44,
-        "image": "/hearts/tp-poes/poe-44.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak",
-        "conditions": [
-          "After obtaining the Reekfish Scent"
-        ],
-        "conditionText": "After obtaining the Reekfish Scent",
-        "world": null,
-        "category": null,
-        "description": "Following the Reekfish Scent will eventually lead to a fork in the road. Turn left (Wii) or right (GCN/HD) and there will be a Poe hanging out on the first tree in the area."
+        "id": 44
       },
       {
-        "id": 45,
-        "image": "/hearts/tp-poes/poe-45.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Outside Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "After obtaining the Reekfish Scent"
-        ],
-        "conditionText": "After obtaining the Reekfish Scent",
-        "world": null,
-        "category": null,
-        "description": "In the area just outside of the Snowpeak Ruins, there is a spiraling hill that Link can climb to the top of. At the top is a Poe at night."
+        "id": 45
       },
       {
-        "id": 46,
-        "image": "/hearts/tp-poes/poe-46.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "After reaching the Snowpeak Ruins"
-        ],
-        "conditionText": "After reaching the Snowpeak Ruins",
-        "world": null,
-        "category": null,
-        "description": "Floating in the center of the first room in the dungeon."
+        "id": 46
       },
       {
-        "id": 47,
-        "image": "/hearts/tp-poes/poe-47.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "After obtaining the Ball and Chain"
-        ],
-        "conditionText": "After obtaining the Ball and Chain",
-        "world": null,
-        "category": null,
-        "description": "In the first room, there are armored statues that can be destroyed with the Ball and Chain. After one has been destroyed, an Imp Poe will appear."
+        "id": 47
       },
       {
-        "id": 48,
-        "image": "/hearts/tp-poes/poe-48.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak Ruins",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Ruins",
-        "conditions": [
-          "After obtaining the Ball and Chain"
-        ],
-        "conditionText": "After obtaining the Ball and Chain",
-        "world": null,
-        "category": null,
-        "description": "In the room directly above the kitchen, there is a large wall of ice that when destroyed reveals a Poe hiding behind it."
+        "id": 48
       },
       {
-        "id": 49,
-        "image": "/hearts/tp-poes/poe-49.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Snowpeak Top",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Snowpeak_Top",
-        "conditions": [
-          "After obtaining the Ball and Chain"
-        ],
-        "conditionText": "After obtaining the Ball and Chain",
-        "world": null,
-        "category": null,
-        "description": "After warping to the Snowpeak Top area, enter the cave to the north. Eventually Link will enter an area that has ice chunks on both sides. The one on the right (Wii) or left (GCN/HD) hides an Imp Poe."
+        "id": 49
       },
       {
-        "id": 50,
-        "image": "/hearts/tp-poes/poe-50.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Sacred Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "After completing the Snowpeak Ruins"
-        ],
-        "conditionText": "After completing the Snowpeak Ruins",
-        "world": null,
-        "category": null,
-        "description": "In the area that Link chases Skull Kid around, there is a spot where he can swim through a waterfall and climb a ledge which leads to an Imp Poe."
+        "id": 50
       },
       {
-        "id": 51,
-        "image": "/hearts/tp-poes/poe-51.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Sacred Grove",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "After completing the Snowpeak Ruins"
-        ],
-        "conditionText": "After completing the Snowpeak Ruins",
-        "world": null,
-        "category": null,
-        "description": "In the area with the Pedestal of Time only at night."
+        "id": 51
       },
       {
-        "id": 52,
-        "image": "/hearts/tp-poes/poe-52.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "After obtaining the Dominion Rod"
-        ],
-        "conditionText": "After obtaining the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "On the seventh floor, put a ton of weight on the one side (by using the Dominion Rod to get more nearby metal jar things or putting the giant statue on one side). After doing so, stand on the other side so Link is higher than the pivot. Face the center of the room and Clawshot up to the target in the center of the ceiling. Walk over to the rails and use the Spinner to latch on to be taken over to high, southern platform. Kill the Imp Poe there."
+        "id": 52
       },
       {
-        "id": 53,
-        "image": "/hearts/tp-poes/poe-53.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Dungeon)",
-        "conditions": [
-          "After obtaining the Dominion Rod"
-        ],
-        "conditionText": "After obtaining the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "Go to the large round room on the third floor, where there is a Poe behind a gate to the east (Wii) or west (GCN/HD). Use the Dominion Rod to move the little metal jars onto the switch that is behind the gate. Alternatively, while bringing the statue through the area, Link can use it to smash the gate with its hammer. Transform into a wolf and collect the Poe Soul."
+        "id": 53
       },
       {
-        "id": 54,
-        "image": "/hearts/tp-poes/poe-54.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Sacred Grove (Past)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Grove",
-        "conditions": [
-          "After obtaining the Dominion Rod"
-        ],
-        "conditionText": "After obtaining the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "In the past area of the Sacred Grove, there are two Owl Statues on either side of the staircase. One hides a Piece of Heart, and the other an Imp Poe."
+        "id": 54
       },
       {
-        "id": 55,
-        "image": "/hearts/tp-poes/poe-55.jpg",
-        "imageWidth": 400,
-        "imageHeight": 233,
-        "location": "Hidden Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hidden_Village",
-        "conditions": [
-          "After clearing the Hidden Village"
-        ],
-        "conditionText": "After clearing the Hidden Village",
-        "world": null,
-        "category": null,
-        "description": "In the Hidden Village on top of one of the balconies at night."
+        "id": 55
       },
       {
-        "id": 56,
-        "image": "/hearts/tp-poes/poe-56.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "City in the Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
-        "conditions": [
-          "After obtaining the Double Clawshots"
-        ],
-        "conditionText": "After obtaining the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "In the room with all the moving Peahats, there is a small island to west (Wii) or east (GCN/HD) that houses an Imp Poe."
+        "id": 56
       },
       {
-        "id": 57,
-        "image": "/hearts/tp-poes/poe-57.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "City in the Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/City_in_the_Sky",
-        "conditions": [
-          "After obtaining the Double Clawshots"
-        ],
-        "conditionText": "After obtaining the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "In the outdoor room above the main room of the dungeon, there is a platform on the west (Wii) or east (GCN/HD) side that has a chest and an Imp Poe floating around."
+        "id": 57
       },
       {
-        "id": 58,
-        "image": "/hearts/tp-poes/poe-58.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Cave of Ordeals",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Cave_of_Ordeals",
-        "conditions": [
-          "After obtaining the Spinner"
-        ],
-        "conditionText": "After obtaining the Spinner",
-        "world": null,
-        "category": null,
-        "description": "On the 17th floor."
+        "id": 58
       },
       {
-        "id": 59,
-        "image": "/hearts/tp-poes/poe-59.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Cave of Ordeals",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Cave_of_Ordeals",
-        "conditions": [
-          "After obtaining the Dominion Rod"
-        ],
-        "conditionText": "After obtaining the Dominion Rod",
-        "world": null,
-        "category": null,
-        "description": "On the 33rd floor."
+        "id": 59
       },
       {
-        "id": 60,
-        "image": "/hearts/tp-poes/poe-60.jpg",
-        "imageWidth": 400,
-        "imageHeight": 231,
-        "location": "Cave of Ordeals",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Cave_of_Ordeals",
-        "conditions": [
-          "After obtaining the Double Clawshots"
-        ],
-        "conditionText": "After obtaining the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "On the 44th floor."
+        "id": 60
       }
     ]
   },
   {
     "id": "tp-golden-bugs",
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
     "title": "Twilight Princess — Golden Bugs",
     "titleLogo": "/titles/tp.webp",
     "navIcon": "/icons/tp.png",
     "collectionIcon": "/icons/bugs.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tp",
-    "gameTitle": "Twilight Princess",
     "labels": {
       "item": "Golden Bug",
       "itemPlural": "Golden Bugs",
@@ -10781,449 +2670,89 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tp-golden-bugs/bug-01.png",
-        "imageWidth": 56,
-        "imageHeight": 47,
-        "locationImage": "/hearts/tp-golden-bugs/bug-01.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Beetle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Beetle is located in the part of Hyrule Field north of Faron Woods. Once you enter Hyrule Field from the Faron Woods, follow the path straight northward. As the path beings gaining elevation, look to your right (Wii) or left (HD). The golden bug is on the stump of the nearby tree that is on the lower ground. The Female Beetle is also located nearby.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tp-golden-bugs/bug-02.png",
-        "imageWidth": 50,
-        "imageHeight": 41,
-        "locationImage": "/hearts/tp-golden-bugs/bug-02.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Beetle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Beetle is located in the part of Hyrule Field north of Faron Woods. Follow the path northward that is on the west side of the field (Wii). Stay along the path until it opens up on the west side. Turn around and you'll see several trees on the higher ledge, one of which has the golden bug. Use the Gale Boomerang to bring it over. The Male Beetle is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tp-golden-bugs/bug-03.png",
-        "imageWidth": 29,
-        "imageHeight": 32,
-        "locationImage": "/hearts/tp-golden-bugs/bug-03.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Male Pill Bug",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Pill_Bug",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Pill Bug is located in Kakariko Gorge. After going south from Kakariko Village and crossing the Kakariko Gorge bridge, take the path to the left (Wii) or right (HD). The bug is laying on the ground and can be hard to see when the sun is out.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tp-golden-bugs/bug-04.png",
-        "imageWidth": 29,
-        "imageHeight": 32,
-        "locationImage": "/hearts/tp-golden-bugs/bug-04.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Pill Bug",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Pill_Bug",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Pill Bug is located in the Kakariko Gorge at the south end of the field, just west (Wii) or east (HD) of the gorge. There is a triangle of trees nearby with high grass; slash away at the grass and you'll find the golden bug on the ground.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tp-golden-bugs/bug-05.png",
-        "imageWidth": 47,
-        "imageHeight": 43,
-        "locationImage": "/hearts/tp-golden-bugs/bug-05.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Male Ant",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Ant",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Ant is located in the Graveyard. It can be found in the northwest (Wii) or northeast (HD) corner at the base of a tree.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tp-golden-bugs/bug-06.png",
-        "imageWidth": 48,
-        "imageHeight": 48,
-        "locationImage": "/hearts/tp-golden-bugs/bug-06.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Ant",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Ant",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Ant is located on the west side (Wii) or east side (HD) of Kakariko Village. It can be found in the center of an abandoned house.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tp-golden-bugs/bug-07.png",
-        "imageWidth": 59,
-        "imageHeight": 31,
-        "locationImage": "/hearts/tp-golden-bugs/bug-07.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Male Grasshopper",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Grasshopper",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Grasshopper is located in the part of Hyrule Field above Kakariko Village. Enter Hyrule Field from Kakariko Village and walk along the path. Once it opens up and Leevers begin to appear turn to the west (Wii) or east (HD) and the golden bug will be on the ground. The Female Grasshopper is also located in this area.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tp-golden-bugs/bug-08.png",
-        "imageWidth": 59,
-        "imageHeight": 31,
-        "locationImage": "/hearts/tp-golden-bugs/bug-08.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Grasshopper",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Grasshopper",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Grasshopper is located at the northeast corner (Wii) or northwest corner (HD) of the area of Hyrule Field north of Kakariko Village. It is located on the ground in the middle of the area and is surrounded by several Leevers. The Male Grasshopper is also located in this area.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tp-golden-bugs/bug-09.png",
-        "imageWidth": 40,
-        "imageHeight": 60,
-        "locationImage": "/hearts/tp-golden-bugs/bug-09.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Phasmid",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Phasmid",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Phasmid is located around the southern end of the Bridge of Eldin. As Link enters the bridge from Hyrule Field, he can find this bug situated on the left wall (Wii) or right wall (HD). Link can use his Boomerang to retrieve it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tp-golden-bugs/bug-10.png",
-        "imageWidth": 40,
-        "imageHeight": 60,
-        "locationImage": "/hearts/tp-golden-bugs/bug-10.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Phasmid",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Phasmid",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Phasmid is located around the northern end on the west wall (Wii) or east wall (HD) of the Bridge of Eldin. Link can either use his Boomerang to bring this bug to him or alternatively, he can wait until he has the Clawshots to pull himself to it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tp-golden-bugs/bug-11.png",
-        "imageWidth": 63,
-        "imageHeight": 37,
-        "locationImage": "/hearts/tp-golden-bugs/bug-11.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Mantis",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Mantis",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Mantis is located around the north end of the Great Bridge of Hylia. It circles around the arch itself and is occasionally on the other side as well, so look carefully and use your ears to hear the chiming \"golden sound.\" The Female Mantis is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tp-golden-bugs/bug-12.png",
-        "imageWidth": 63,
-        "imageHeight": 37,
-        "locationImage": "/hearts/tp-golden-bugs/bug-12.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 225,
-        "location": "Female Mantis",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Mantis",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Mantis is located around the Great Bridge of Hylia. The bug is at the south end underneath the giant, ancient tree, along the wall. The Male Mantis is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tp-golden-bugs/bug-13.png",
-        "imageWidth": 54,
-        "imageHeight": 47,
-        "locationImage": "/hearts/tp-golden-bugs/bug-13.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Male Dragonfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Dragonfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Dragonfly can be found in Zora's Domain. Once Link enters the Zora's Domain area, go to the west side (Wii) or east side (HD) and climb the ramp. Floating atop some grass about halfway up the ramp will be the Male Dragonfly.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tp-golden-bugs/bug-14.png",
-        "imageWidth": 54,
-        "imageHeight": 47,
-        "locationImage": "/hearts/tp-golden-bugs/bug-14.jpg",
-        "locationImageWidth": 260,
-        "locationImageHeight": 150,
-        "location": "Female Dragonfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Dragonfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Dragonfly can be found in Zora's River, next to Iza's Rapid Ride Shop. Once Link is standing near the door, he can use the Gale Boomerang to bring this bug to him.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tp-golden-bugs/bug-15.png",
-        "imageWidth": 48,
-        "imageHeight": 45,
-        "locationImage": "/hearts/tp-golden-bugs/bug-15.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Butterfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Butterfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Butterfly is located around the east gate (Wii) or west gate (GameCube) of Castle Town. If Link follows down a southern path, he will eventually reach a small patch of bushes. The bug can be found flying around this location.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tp-golden-bugs/bug-16.png",
-        "imageWidth": 48,
-        "imageHeight": 45,
-        "locationImage": "/hearts/tp-golden-bugs/bug-16.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Butterfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Butterfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Butterfly is located around the east part of Hyrule Field to the east of Castle Town (Wii), or in the west part of Hyrule Field to the west of Castle Town (HD).",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tp-golden-bugs/bug-17.png",
-        "imageWidth": 48,
-        "imageHeight": 45,
-        "locationImage": "/hearts/tp-golden-bugs/bug-17.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Stag Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Stag_Beetle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Stag Beetle is located around the part of Hyrule Field to the north of Castle Town. From the east gate (Wii) or west gate (HD) of Hyrule Field, follow the path until it splits. In between the split paths, the golden bug can be seen on a tree trunk. The Female Stag Beetle is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tp-golden-bugs/bug-18.png",
-        "imageWidth": 48,
-        "imageHeight": 44,
-        "locationImage": "/hearts/tp-golden-bugs/bug-18.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Female Stag Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Stag_Beetle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Stag Beetle is located around the part of Hyrule Field to the north of Castle Town. In the higher grounds of north Hyrule Field there is a rocky path. Take the south path and you'll see Tektites hopping around. Along the north wall is a cave (blocked by a large boulder). Just above it and to the right (Wii) or left (HD) the golden bug can be seen. The Male Stag Beetle is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tp-golden-bugs/bug-19.png",
-        "imageWidth": 46,
-        "imageHeight": 43,
-        "locationImage": "/hearts/tp-golden-bugs/bug-19.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Ladybug",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Ladybug",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Ladybug is located around the part of Hyrule Field to the south of Castle Town. In the west side (Wii) or east side (HD) of the field area is a mesa is sticking up from the ground. The bug sticks to one of the sides of the mesa. The Female Ladybug is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tp-golden-bugs/bug-20.png",
-        "imageWidth": 46,
-        "imageHeight": 43,
-        "locationImage": "/hearts/tp-golden-bugs/bug-20.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Female Ladybug",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Ladybug",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Ladybug is located around the part of Hyrule Field to the south of Castle Town. Cross the bridge at the south gate and turn to the left (Wii) or right (HD). Walk down the steps and near the plants the ladybug will be flying around. The Male Ladybug is also located around here.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tp-golden-bugs/bug-21.png",
-        "imageWidth": 48,
-        "imageHeight": 48,
-        "locationImage": "/hearts/tp-golden-bugs/bug-21.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Male Dayfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Dayfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the far south central portion of the Gerudo Desert, there is a gate that Link cannot pass. Just northeast (Wii) or northwest (HD) of this, the male dayfly can be seen floating around. It is best to find it at nighttime when it stands out.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tp-golden-bugs/bug-22.png",
-        "imageWidth": 48,
-        "imageHeight": 48,
-        "locationImage": "/hearts/tp-golden-bugs/bug-22.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Female Dayfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Dayfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Dayfly is located in the southern portion of the Gerudo Desert, a little to the west (Wii) or east (HD) of the Twilight Portal on Gerudo Mesa. There are two sand trenches here where the Golden Bug can be found flying around. It has been seen in both trenches, so check both of them.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tp-golden-bugs/bug-23.png",
-        "imageWidth": 44,
-        "imageHeight": 35,
-        "locationImage": "/hearts/tp-golden-bugs/bug-23.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Male Snail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Male_Snail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Male Snail can be found in the Sacred Grove. From the Pedestal of Time, travel toward the destroyed staircase. Take a right (Wii) or left (HD) and walk into the cave. Stop a little bit in, and turn around. On the wall Link will see the Male Snail. It can brought down using the Gale Boomerang or the Clawshot.",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/tp-golden-bugs/bug-24.png",
-        "imageWidth": 44,
-        "imageHeight": 35,
-        "locationImage": "/hearts/tp-golden-bugs/bug-24.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Female Snail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Female_Snail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Female Snail can be found in the Sacred Grove. First, Link must go through the door to the south of the Sacred Grove into the past. Afterwards, walk down the steps and take a right (Wii) or left (HD). In the corner there will be the Female Snail up high. Take out the Gale Boomerang to capture it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 24
       }
     ]
   },
   {
     "id": "tp-upgrades",
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
     "title": "Twilight Princess — Upgrades",
     "titleLogo": "/titles/tp.webp",
     "navIcon": "/icons/tp.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tp",
-    "gameTitle": "Twilight Princess",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -11231,199 +2760,43 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tp-upgrades/original-wallet.png",
-        "imageWidth": 142,
-        "imageHeight": 256,
-        "location": "Original Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Original_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "The first Wallet, available to Link immediately upon beginning the game at Ordon Village. In the GameCube and Wii versions it holds 300 rupees; Twilight Princess HD raised the maximum to 500 rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tp-upgrades/big-wallet.png",
-        "imageWidth": 121,
-        "imageHeight": 256,
-        "location": "Big Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Big_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "After clearing the Twilight from Lanayru Province, visit Agitha's Castle in Castle Town. She asks Link to collect Golden Bugs for her — bring her the first one you find across Hyrule and she will give him the first wallet upgrade, the Big Wallet, which holds up to 600 rupees (1,000 in Twilight Princess HD).",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tp-upgrades/giant-wallet.png",
-        "imageWidth": 177,
-        "imageHeight": 256,
-        "location": "Giant Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Giant_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "There are 24 Golden Bugs across Hyrule. Take them to Agitha's Castle as you find them — 50 rupees for the first bug in a pair, 100 rupees for the second. Once she has the complete set, she will give Link the second wallet upgrade, the Giant Wallet, which holds up to 1,000 rupees (2,000 in Twilight Princess HD).",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tp-upgrades/colossal-wallet.png",
-        "imageWidth": 193,
-        "imageHeight": 256,
-        "location": "Colossal Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Colossal_Wallet_(HD_only,_amiibo-exclusive)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Twilight Princess HD exclusive, requiring the Wolf Link amiibo: scanning it sends Link to the Cave of Shadows, a wolf-form version of the Cave of Ordeals. Overcoming all forty floors earns him the Colossal Wallet, which holds up to 9,999 rupees. It is a progressive upgrade — if the cave is completed before Agitha's Golden Bug rewards, clearing it grants the Big or Giant Wallet and Agitha's final reward becomes the Colossal Wallet. Only the third attempt can earn it: the first stops at floor six, the second at floor twenty.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tp-upgrades/original-quiver.png",
-        "imageWidth": 86,
-        "imageHeight": 256,
-        "location": "Original Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Original_Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "In the Goron Mines, after defeating the mini-boss Dangoro, Link enters a room containing the Bow & Arrow. It comes with the first Quiver, which can hold up to 30 arrows.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tp-upgrades/big-quiver.png",
-        "imageWidth": 66,
-        "imageHeight": 256,
-        "location": "Big Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Big_Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "After clearing the Twilight from Lanayru Province, take on the STAR Game in Castle Town: the goal is to collect all of the stars in less than 30 seconds, using the Clawshot to move around the cage and collect the different stars. Once completed, Link receives the Big Quiver, which holds 60 arrows.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tp-upgrades/giant-quiver.png",
-        "imageWidth": 82,
-        "imageHeight": 256,
-        "location": "Giant Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Giant_Quiver",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Quiver",
-        "description": "After clearing the City in the Sky and finding the Double Clawshots, head back to the STAR Game in Castle Town, where there are even more stars to collect. Use the Double Clawshots to progress from the bottom of the cage to the top and complete the game in under 90 seconds to receive the final upgrade, the Giant Quiver, which holds 100 arrows.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tp-upgrades/bomb-bag.png",
-        "imageWidth": 187,
-        "imageHeight": 256,
-        "location": "First Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#First_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "After clearing the Goron Mines, head over to Barnes Bombs in Kakariko Village. For 120 rupees Link can purchase the first Bomb Bag, already filled with regular Bombs.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tp-upgrades/bomb-bag.png",
-        "imageWidth": 187,
-        "imageHeight": 256,
-        "location": "Zora's River Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Zora%27s_River_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "After clearing the Twilight from Lanayru Province, speak with Iza at the Boat Rental Cabin in Upper Zora's River. Bomb the boulders inside with a Bomb Arrow, then help her clear more down the river by boat. Before beginning, she gives Link the second Bomb Bag, which he keeps after the river is unblocked — allowing him to carry either a second type of bomb or double the number of standard bombs.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tp-upgrades/bomb-bag.png",
-        "imageWidth": 187,
-        "imageHeight": 256,
-        "location": "Molten Shard Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Molten_Shard_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "In Zora's Domain's throne room, equip the Zora Armor and Iron Boots and sink to the bottom, where the Molten Shard Midna and Link once used to unfreeze the Domain still sits. Blow it up with a Water Bomb to reveal a rather confused Goron, who gives Link the third Bomb Bag, allowing him to carry up to three different bomb types.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tp-upgrades/giant-bomb-bag.png",
-        "imageWidth": 180,
-        "imageHeight": 256,
-        "location": "Giant Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Giant_Bomb_Bag",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "After clearing Zora's River for Iza, her Rapid Ride minigame opens for business: shoot down the 25 pots strewn across the river — yellow pots are worth +1, red pots +2, and hitting a wall costs -1. Score at least 25 out of 30 points and, at the bottom of the river, Link receives the Giant Bomb Bag, an upgrade that doubles the capacity of all his existing bomb bags.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tp-upgrades/zora-armor.png",
-        "imageWidth": 262,
-        "imageHeight": 256,
-        "location": "Zora Armor",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Zora_Armor",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Outfits",
-        "description": "Queen Rutela's ghost directs Link to the Zora Armor's hiding place in King Zora's Grave, in thanks for escorting Prince Ralis safely to Renado for treatment. It allows Link to survive underwater, but he takes double damage from fire and ice attacks while wearing it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tp-upgrades/magic-armor.png",
-        "imageWidth": 144,
-        "imageHeight": 180,
-        "location": "Magic Armor",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Upgrades#Magic_Armor",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Outfits",
-        "description": "A multi-stage purchase: donate 1,000 rupees to Gor Ebizo at the Kakariko Village Malo Mart to restore the bridge to Castle Town, then donate 200 rupees again (2,000 unless Gor Liggs' son was refreshed with Hot Spring Water), wait for the Postman's letter about the new Castle Town Malo Mart, and buy the armor for 598 rupees. The Magic Armor makes Link invincible while worn, at the cost of rupees — a constant drain plus a larger penalty when hit; if he runs out, the protection ends and it darkens, acting like Iron Boots.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       }
     ],
     "defaultIds": [
@@ -11432,14 +2805,14 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     "id": "tp-items",
+    "gameId": "tp",
+    "gameTitle": "Twilight Princess",
     "title": "Twilight Princess — Items",
     "titleLogo": "/titles/tp.webp",
     "navIcon": "/icons/tp.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "tp",
-    "gameTitle": "Twilight Princess",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -11447,374 +2820,86 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/tp-items/ball-and-chain.png",
-        "imageWidth": 223,
-        "imageHeight": 226,
-        "location": "Ball and Chain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Ball_and_Chain",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The dungeon item of Snowpeak Ruins, obtained after Link defeats the mini-boss Darkhammer. In that battle Darkhammer swings the Ball and Chain at Link; Link must dodge by Clawshot-grappling to the panels on the roof, then run over and strike Darkhammer's exposed tail. The heavy weapon is needed to defeat Freezards, Mini-Freezards, and the boss of the ruins, Blizzeta, and it can also smash objects such as suits of armor.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/tp-items/bomb-bag.png",
-        "imageWidth": 187,
-        "imageHeight": 256,
-        "location": "Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Bomb_Bag_2",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The pouch that decides how many bombs Link can carry. The first Bomb Bag is bought from Barnes Bombs in Kakariko Village for 120 rupees after clearing the Goron Mines, and arrives already filled with regular Bombs. Three further upgrades expand it — one from helping Iza clear Zora's River, one from her Rapid Ride minigame, and one hidden behind a Molten Shard in Zora's Domain's throne room — all tracked on the Upgrades tab.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/tp-items/bombs.png",
-        "imageWidth": 80,
-        "imageHeight": 94,
-        "location": "Bombs",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Bombs",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Link's standard explosive: it blows up rocks and cracked walls and damages enemies. His first stock arrives filled into the first Bomb Bag, purchased from Barnes Bombs in Kakariko Village for 120 rupees after clearing the Goron Mines.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/tp-items/water-bombs.png",
-        "imageWidth": 256,
-        "imageHeight": 256,
-        "location": "Water Bombs",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Water_Bombs",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "A variation of the Bomb based on the Bombfish, and the only bombs that can be used underwater — though they work on land as well. They cost more than regular Bombs, and the Bomb Bag holds fewer of them. The only time they are strictly necessary is after light is returned to Lanayru Province, to gain access to the Lakebed Temple. Barnes sells them in Kakariko Village for 30 rupees a set of 5, and the Malo Mart Castle Branch later offers 15 for 45; Link can also catch Bombfish — the Lakebed Temple is one spot — and store them in his Bomb Bag for free.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/tp-items/bomblings.png",
-        "imageWidth": 165,
-        "imageHeight": 100,
-        "location": "Bomblings",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Bomblings",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Bomb-like enemies found only in the Forest Temple. Before Link has a Bomb Bag he can pick them up and use them as bombs — they act like Bombchus, moving forward after they are placed, though they cannot move on walls or ceilings. After Link completes the Lakebed Temple, Barnes Bomb Shop in Kakariko Village carries them in item form: 10 fit in the normal Bomb Bag, 20 in the Giant Bomb Bag. A held Bombling may explode, and they must be fed to a Deku Like to destroy it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/tp-items/bottle.png",
-        "imageWidth": 150,
-        "imageHeight": 256,
-        "locationImage": "/hearts/tp-items/bottle-01.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 232,
-        "location": "Bottle (Sera's Sundries)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Bottles#Bottle_-_Ordon_Village_(Sera%27s_Sundries)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The first Bottle. When Link enters Ordon Village for the second time, one of his objectives is to find Sera's Cat: take the Fishing Rod from Uli and fish behind the house with the waterwheel, where the cat is trying to catch a fish. Catch two fish and the cat runs off with one back to Sera's Sundries; follow it inside, and a delighted Sera gives Link a bottle filled with a little bit of Milk.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/tp-items/bottle.png",
-        "imageWidth": 150,
-        "imageHeight": 256,
-        "locationImage": "/hearts/tp-items/bottle-02.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 229,
-        "location": "Bottle (Coro's Shop)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Bottles#Bottle_-_Faron_Woods_(Coro%27s_Shop)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After clearing the Twilight from Faron Woods, Coro's Shop sells a bottle filled with Lantern Oil for only 100 rupees — the second Bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/tp-items/bottle.png",
-        "imageWidth": 150,
-        "imageHeight": 256,
-        "locationImage": "/hearts/tp-items/bottle-03.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 231,
-        "location": "Bottle (Hena's Fishing Hole)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Bottles#Bottle_-_Upper_Zora%27s_River_(Hena%27s_Fishing_Hole)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After clearing the Twilight from Lanayru Province, enter Hena's Fishing Hole in the far north of Upper Zora's River. Don't rent a boat: walk around the pond on the side opposite the hut until you reach a sign that says 'DON'T LITTER' beside a small bridge, then cast the Fishing Rod from the bridge into the side with the small pool. Keep fishing until Link pulls up an empty bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/tp-items/bottle.png",
-        "imageWidth": 150,
-        "imageHeight": 256,
-        "locationImage": "/hearts/tp-items/bottle-04.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 272,
-        "location": "Bottle (Jovani's House)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Bottles#Bottle_-_Castle_Town_(Jovani%27s_House)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After receiving the task from Jovani, collect 20 Poe Souls, then use Wolf Link to dig through a hole near the front door of his house in Castle Town. He gives Link the 4th and final bottle, filled with Great Fairy's Tears.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/tp-items/clawshot.png",
-        "imageWidth": 252,
-        "imageHeight": 256,
-        "location": "Clawshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Clawshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Lakebed Temple, the third dungeon of the game: Link must defeat the mini-boss, the Deku Toad, to collect it. The Clawshot lets Link hook onto claw points to swing across chasms, yank objects and switches, and pull enemies toward him — the tool that opens up much of Hyrule.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/tp-items/double-clawshots.png",
-        "imageWidth": 192,
-        "imageHeight": 181,
-        "location": "Double Clawshots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Double_Clawshots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the City in the Sky, the seventh dungeon, Link defeats the mini-boss Aeralfos and opens the chest holding a second Clawshot. Combined with the one from the Lakebed Temple it becomes the Double Clawshots, letting Link grapple two claw points at once and swing across gaps a single chain cannot reach.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/tp-items/coral-earring.png",
-        "imageWidth": 39,
-        "imageHeight": 64,
-        "location": "Coral Earring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Coral_Earring",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Jewelry worn by Prince Ralis, given to him by his mother. When Link talks to Ralis about the beast-man of Snowpeak near King Zora's Grave in the Graveyard, Ralis gives the earrings to Link, saying they are the only way to catch a Reekfish. With them in hand Link can travel to the Mother-and-Child Rocks in Zora's Domain and catch a Reekfish — its very smelly scent is what Wolf Link follows up Snowpeak Mountain.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/tp-items/dominion-rod.png",
-        "imageWidth": 108,
-        "imageHeight": 256,
-        "location": "Dominion Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Dominion_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The dungeon item of the Temple of Time, located on the eighth floor inside a treasure chest guarded by a Darknut. The Rod allows Link to bring certain statues to life, causing them to mimic his movements; pressing the button the Dominion Rod is tied to makes the statue perform an attack or shake. Link can move four types of statues.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/tp-items/fishing-rod.png",
-        "imageWidth": 94,
-        "imageHeight": 112,
-        "location": "Fishing Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Fishing_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Colin makes the fishing rod for Link, who receives it from Colin's mother, Uli, after successfully returning her missing Cradle. It can be used in multiple places throughout the game to catch fish, and is used for main quests in Ordon Village and Zora's Domain.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/tp-items/gale-boomerang.png",
-        "imageWidth": 81,
-        "imageHeight": 256,
-        "location": "Gale Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Gale_Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Acts as a boomerang, but also as wind on relevant targets. Obtained by defeating Ook in the Forest Temple: Ook, the leader of the Monkeys, has gone 'funny in the head' and uses the Gale Boomerang to destroy the bridge linking the main portion of the dungeon to his lair. Link saves Ook's four monkeys, reaches his lair, and defeats him — Ook runs away, leaving the Gale Boomerang behind.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/tp-items/hawkeye.png",
-        "imageWidth": 250,
-        "imageHeight": 233,
-        "location": "Hawkeye",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Hawkeye",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "It allows Link to zoom in on the landscape while using the Hero's Bow, acting as binoculars or a telescope and making distant enemies much easier to see. Sold by Malo at the Kakariko Village Malo Mart for 100 rupees — but only after Malo's challenge: shoot three targets with the Hero's Bow, the last a small pole on Talo's Lookout Tower so far away that Link cannot even see it from where he stands. Nothing requires the Hawkeye, but it is very useful against the Bulblin Archers of the Hidden Village and the Bulblin Fortress.",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/tp-items/heroes-bow.png",
-        "imageWidth": 85,
-        "imageHeight": 256,
-        "location": "Hero's Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Hero%27s_Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The dungeon item of the Goron Mines — the same Hero's Bow used by the Hero of Time, kept as a sacred treasure of the Gorons. It is found after defeating the mini-boss Dangoro, and comes with the first Quiver. Link uses it to snipe enemies and faraway switches; while there are no specialised arrows in this game, he can attach bombs to his arrows to fire Bomb Arrows, or use it in conjunction with the Hawkeye. It can be used while riding Epona — useful while escorting Telma through Hyrule Field — and it is what defeats King Bulblin.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/tp-items/horse-call.png",
-        "imageWidth": 148,
-        "imageHeight": 256,
-        "location": "Horse Call",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Horse_Call",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After a long series of events — including Ilia being discovered amnesiac in Telma's Bar — Link is sent to the Hidden Village to save Impaz, who had helped save Ilia from the bulblins. Once all the bulblins in the Hidden Village are defeated, Impaz emerges and thanks Link, giving him \"Ilia's charm\" to return to \"that sweet girl\". Giving it back triggers a rush of memories that dispels Ilia's amnesia, and she returns it to Link, revealing it as the Horse Call — which lets Link summon Epona wherever he is.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/tp-items/iron-boots.png",
-        "imageWidth": 203,
-        "imageHeight": 256,
-        "location": "Iron Boots",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Iron_Boots",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "They allow Link to sink to the bottom of lakes, attach himself to magnetic walls and ceilings, and challenge Gorons at sumo wrestling. After gathering the Tears of Light in Kakariko Village, Renado tells Link about Mayor Bo defeating Gorons at sumo; Link then defeats Mayor Bo in two sumo matches, and Bo tells him to take the boots from a Treasure Chest in his house. The boots are the only things that enable Link to stand against the great strength of the Gorons — and thus to climb Death Mountain and access the Goron Mines.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/tp-items/lantern.png",
-        "imageWidth": 123,
-        "imageHeight": 256,
-        "location": "Lantern",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Lantern",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Given by Coro for free as Link heads into the deepest part of Faron Woods in search of Talo, the little boy who ran off chasing a Monkey. Coro tells Link the woods are dark and offers the Lantern — a great way to spice up business, since his primary work is selling Lantern Oil. It lights the dark places of Faron Woods and burns the oil sold at Coro's shop.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/tp-items/slingshot.png",
-        "imageWidth": 171,
-        "imageHeight": 256,
-        "location": "Slingshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Slingshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Sold by Sera at her shop in Ordon Village, Sera's Sundries, for 30 rupees — but only once she is happy again. Link must use the Fishing Rod to catch two Greengills; Sera's cat grabs one and carries it back to the shop, and the delighted Sera gives Link the Milk Bottle. With her mood lifted she lets Link shop again, Slingshot included. It fires small stones that can stun enemies from a distance.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/tp-items/spinner.png",
-        "imageWidth": 410,
-        "imageHeight": 256,
-        "location": "Spinner",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Spinner",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "An ancient device guarded by the Death Sword in Arbiter's Grounds. It travels on flat ground, but is primarily for riding on Spinner Tracks — rails found in various places throughout Hyrule, and especially plentiful in the second half of Arbiter's Grounds. The Spinner can also be used to defeat enemies, and it is the only item besides a sword required for defeating the boss of Arbiter's Grounds, Stallord.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/tp-items/ghost-lantern.png",
-        "imageWidth": 106,
-        "imageHeight": 185,
-        "location": "Ghost Lantern (HD only)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Twilight_Princess_Items#Ghost_Lantern_(HD_only)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found exclusively in Twilight Princess HD. Jovani gives it to Link to aid his quest for Poe Souls once Link has collected at least twenty souls. This special lantern does not require oil, and bears a heavy resemblance to the lanterns carried by Imp Poes. When Link activates it near a Poe, it emits a distinctive bright light that can be seen clearly regardless of time of day, and it is extinguished when the last Poe in the area has been defeated — in dungeons, it shines for as long as any Poes remain in the greater dungeon area. Unlike the regular Lantern, it cannot be fastened to Link's belt, so no other item can be used while it is out.",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       }
     ]
   },
   {
     "id": "ss-heartpieces",
+    "gameId": "ss",
+    "gameTitle": "Skyward Sword",
     "title": "Skyward Sword",
     "titleLogo": "/titles/ss.webp",
     "navIcon": "/icons/ss.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 4,
     "heartRow": true,
-    "gameId": "ss",
-    "gameTitle": "Skyward Sword",
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -11822,373 +2907,89 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/ss-heartpieces/heart-01.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "As you pass through Faron Woods, you'll come to a spot where there's a natural land bridge that makes a sort of \"m\" shape, with the middle of the \"m\" being a ramp. Climb up and take it to the far left (towards the tree) and you'll see a platform extending from the Great Tree containing a Piece of Heart. Use the tightrope to get across, balancing with the Wiimote."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/ss-heartpieces/heart-02.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Lumpy Pumpkin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lumpy_Pumpkin",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Pumm, the owner of the Lumpy Pumpkin, is very proud and protective of his fancy chandelier (that has a Piece of Heart on top of it). On the second floor you can see signs warning customers not to bonk anything. Purposefully roll repeatedly into the railing or wall nearby to make it crash down, and then snag the Piece of Heart. Pumm is very upset with you and wants you to work off the debt. (This leads to Heart Piece #10 later)"
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/ss-heartpieces/heart-03.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "The Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Sky",
-        "conditions": [
-          "Strike Goddess Cube #2"
-        ],
-        "conditionText": "Strike Goddess Cube #2",
-        "world": null,
-        "category": null,
-        "description": "To access the Goddess Chest holding this Piece of Heart, you must use a Skyward Strike on the Goddess Cube located just outside of the entrance to Skyview Temple. A chest in the sky will then become available to you, which can be found on an island south of Skyloft."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/ss-heartpieces/heart-04.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyview Temple",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyview_Temple",
-        "conditions": [
-          "Beetle"
-        ],
-        "conditionText": "Acquire the Beetle",
-        "world": null,
-        "category": null,
-        "description": "Within Skyview Temple, in the central room with the giant bird statue (where you got the Beetle), run to the back side of the bird statue itself and face towards it. You will see a Piece of Heart behind bars. Stand a few steps away from it and use your Beetle. Fly it to the top of the bird statue itself and, as you near the top, you'll see an inner alcove in the neck of the statue that is only open on the north side. Hit the crystal switch to open the gate and claim your prize."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/ss-heartpieces/heart-05.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyloft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
-        "conditions": [
-          "10 Gratitude Crystals"
-        ],
-        "conditionText": "Acquire 10 Gratitude Crystals",
-        "world": null,
-        "category": null,
-        "description": "After you have collected 10 Gratitude Crystals, take them to Batreaux and he will reward you with a Piece of Heart."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/ss-heartpieces/heart-06.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "When first traversing through the Eldin region, you'll come to a skeletal bridge in the middle of the lava. Turn right and climb up the nearby platforms, which circle around along upper ledges that eventually lead to a Piece of Heart."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/ss-heartpieces/heart-07.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Lanayru Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Desert",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "Within the Lanayru Desert, there's a thin passageway to the northeast corner of the map. You'll see one of the underground roads leads to one end of it (the right side). You can jump down onto that road and head to the passageway entrance, which is a cracked wall. Blow it up, then follow the path which eventually leads to a chest containing a Piece of Heart."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/ss-heartpieces/heart-08.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "The Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Sky",
-        "conditions": [
-          "Strike Goddess Cube #12"
-        ],
-        "conditionText": "Strike Goddess Cube #12",
-        "world": null,
-        "category": null,
-        "description": "Found inside of Goddess Chest #12 on Beedle's Island. The corresponding Goddess Cube is located at the north end of the Temple of Time. Link will have to ride on a minecart and deliver a Skyward Strike to activate the cube."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/ss-heartpieces/heart-09.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Fun Fun Island",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Fun_Fun_Island",
-        "conditions": [
-          "Return Dodoh's Party Wheel"
-        ],
-        "conditionText": "Return Dodoh's Party Wheel",
-        "world": null,
-        "category": null,
-        "description": "Once you've retrieved Dodoh's Party Wheel, there will be a game available to play. Pay Dodoh the money and he'll shoot you out of a cannon. Tilt the Wiimote to glide and control your fall. You want to avoid the \"Dodoh Balls\" and go through all of the rings. If you land on the multi-colored panel, you'll win 50 Rupees (times your multiplier). The first time you do this successfully, you'll also win a Piece of Heart. A suggestion is to watch the panels when you go through the last ring. Whatever their positions are, they will be 2/3 of a turn to that same position when you land. So, if your target is at \"3:00 o' clock\" when you hit the last ring, it will be at about \"7:30\" when you land on the platform."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/ss-heartpieces/heart-10.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Lumpy Pumpkin",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lumpy_Pumpkin",
-        "conditions": [
-          "Goddess's Harp"
-        ],
-        "conditionText": "Acquire the Goddess's Harp",
-        "world": null,
-        "category": null,
-        "description": "After breaking the chandelier in the Lumpy Pumpkin, you'll have to make it up to Pumm. There are three things you need to do. The first objective requires an Empty Bottle. You will have to take a bottle of Hot Pumpkin Soup over to Eagus, the trainer at the Sparring Hall in Skyloft. Next, you will have to carry a stack of pumpkins to the storage area on the Pumpkin Landing without dropping any of them. Lastly, at night time, you have to play the Goddess's Harp to an audience at the Lumpy Pumpkin, strumming based on the movements of the audience. After all three of these are done you will be rewarded with the Piece of Heart."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/ss-heartpieces/heart-11.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Acquire Bombs",
-        "world": null,
-        "category": null,
-        "description": "Return to the southwest area of Faron Woods where you'll find a cracked wall. Use a Bomb to reveal a small cave hiding this Heart Piece."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/ss-heartpieces/heart-12.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyloft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
-        "conditions": [
-          "Water Dragon's Scale",
-          "Strike Goddess Cube #9"
-        ],
-        "conditionText": "Acquire the Water Dragon's Scale, Strike Goddess Cube #9",
-        "world": null,
-        "category": null,
-        "description": "Activate Goddess Cube #9 at Eldin Volcano and return to Skyloft after obtaining the Water Dragon's Scale. Jump into the main river of Skyloft and you'll find an underwater passageway along the east end of the river. Follow this underwater pathway and you'll reach the storage shed with the Goddess Chest located within."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/ss-heartpieces/heart-13.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "The Sky",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/The_Sky",
-        "conditions": [
-          "Strike Goddess Cube #14"
-        ],
-        "conditionText": "Strike Goddess Cube #14",
-        "world": null,
-        "category": null,
-        "description": "Activate Goddess Cube #14 in Faron Woods and return to The Sky. The Goddess Chest is located on an island east of the Lanayru beacon. The island has an inner and outer portion; the chest is on a high ledge on the inner of the island. You can either skydive onto the ledge or use the Clawshots."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/ss-heartpieces/heart-14.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyloft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "Climb on top of the chimney of the Knight Academy, using the Clawshot on the target. Drop down and crawl through this area to find yourself within Zelda's room. Open the cupboard to find a Piece of Heart."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/ss-heartpieces/heart-15.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Sandship",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sandship",
-        "conditions": [
-          "Double Clawshots"
-        ],
-        "conditionText": "Acquire the Double Clawshots",
-        "world": null,
-        "category": null,
-        "description": "Once you obtain the map, you'll see an area to the far right side of one of the mid floors that you can't reach, but it has a chest on it. From the main deck, climb the mast and use the gear pullies all over the place until you get to the very end. The last one leads to the stern (east). There's nothing here, but what's that in the distance? Clawshot the target on the beam at the back of the boat, drop down to the chest and snag a Piece of Heart."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/ss-heartpieces/heart-16.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyloft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
-        "conditions": [
-          "Strike Goddess Cube #21"
-        ],
-        "conditionText": "Strike Goddess Cube #21",
-        "world": null,
-        "category": null,
-        "description": "Activate Goddess Cube #21 at the Pirate Stronghold and return to Skyloft. The Goddess Chest can be found at the top of the waterfall island on the east side of the map. To get up there, you can use the Clawshots to grab onto some vines on a floating rock outside the Waterfall Cave, then use the Clawshots the reach the waterfall."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/ss-heartpieces/heart-17.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyloft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
-        "conditions": [
-          "Bow",
-          "complete Fledge's Confidence"
-        ],
-        "conditionText": "Acquire the Bow, complete Fledge's Confidence",
-        "world": null,
-        "category": null,
-        "description": "If you visit Fledge in his room at night you will find him doing push-ups. Bring him two Stamina Potions and he will start to build his confidence. After obtaining the Bow, you'll find him outside the Sparring Hall with a new Pumpkin Pull minigame. To earn a Piece of Heart, you'll need to score higher than 600 points. He will toss pumpkins and if you hit one, you will get 10 points. Each consecutive pumpkin you hit, you will gain more points, up to a maximum of 50 points per pumpkin. This minigame may take a few tries - the key is to maintain your accuracy to avoid losing your combo bonus."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/ss-heartpieces/heart-18.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Fire Sanctuary",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Fire_Sanctuary_(Skyward_Sword)",
-        "conditions": [
-          "Mogma Mitts"
-        ],
-        "conditionText": "Acquire the Mogma Mitts",
-        "world": null,
-        "category": null,
-        "description": "While you are within the Fire Sanctuary, you'll find a soft soil spot at the far northwest part of the Temple. Underground you will find a Mogma and once you catch him, he will reward you with a Piece of Heart."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/ss-heartpieces/heart-19.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Volcano Summit",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Volcano_Summit",
-        "conditions": [
-          "Mogma Mitts"
-        ],
-        "conditionText": "Acquire the Mogma Mitts",
-        "world": null,
-        "category": null,
-        "description": "Along the pathway in the Volcano Summit towards the Fire Sanctuary, you'll find a spot on the right side that you can use your Mogma Mitts. This is where the second wall of fire originally blocked your pathway and you needed to use water on the Thirsty Frog statue to pass. Dig underground and this will lead to the Piece of Heart."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/ss-heartpieces/heart-20.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Bug Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Bug_Rock",
-        "conditions": [
-          "Strike Goddess Cube #24"
-        ],
-        "conditionText": "Strike Goddess Cube #24",
-        "world": null,
-        "category": null,
-        "description": "Activate Goddess Cube #24 at the Volcano Summit and return to The Sky. The Goddess Chest containing this Piece of Heart can be found on a ledge on Bug Rock located inside the Thunderhead."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/ss-heartpieces/heart-21.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Shipyard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Shipyard",
-        "conditions": [
-          "Complete the Sandship"
-        ],
-        "conditionText": "Complete the Sandship",
-        "world": null,
-        "category": null,
-        "description": "After completing the Sandship, return to the Shipyard to take part in the Rickety Coaster minigame. There is a beginner (Scary!) and expert (Heart Pounding!) course. If you complete the expert course in under 65 seconds, you will be rewarded with a Piece of Heart."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/ss-heartpieces/heart-22.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Sealed Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sealed_Grounds",
-        "conditions": [
-          "Defeat The Imprisoned"
-        ],
-        "conditionText": "Defeat The Imprisoned",
-        "world": null,
-        "category": null,
-        "description": "Go to the area just outside the Sealed Temple (in the direction of the \"Behind the Temple\" Bird Statue). If you haven't already done so, play the harp near the Blessed Butterflies to cause a Goddess Wall to appear. Gorko the Goron must be present; if he isn't, return later in the quest. Speak to Gorko and he will talk about the \"ancient texts,\" referring to one of several different riddles he found in the texts. The riddles are hints to draw something on the Goddess Wall. Draw the item referred to in the riddle, and if you draw the correct shape on the wall, Gorko will reward you with a Piece of Heart. (Note: You can return to this area repeatedly later in the quest and Gorko will ask you to draw something else. Keep solving his riddles for additional prizes, including rare treasures and high-value Rupees.)"
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/ss-heartpieces/heart-23.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Skyloft",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft",
-        "conditions": [
-          "Enough Rupees (1,600)"
-        ],
-        "conditionText": "Enough Rupees (1,600)",
-        "world": null,
-        "category": null,
-        "description": "This item is for sale for 1600 Rupees at Beedle's Air Shop, but won't be available until several other items have been purchased. If you complete the Beedle's Insect Cage sidequest first, Beedle will be so grateful he will let you purchase one item for half price, making it possible to get this Heart Piece for only 800 Rupees."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/ss-heartpieces/heart-24.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "location": "Lanayru Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Gorge",
-        "conditions": [
-          "Give Life Tree Fruit to Lanayru"
-        ],
-        "conditionText": "Give Life Tree Fruit to Lanayru",
-        "world": null,
-        "category": null,
-        "description": "After completing the Thunder Dragon portion of the Song of the Hero, you can return to the Lanayru Gorge to take part in the Thunder Dragon's Lightning Round. This is a boss challenge mode where you can play previously-defeated bosses again. If you can win four consecutive battles without stopping, you will get the Piece of Heart. (Note: You must stop battling after four wins to receive the Piece of Heart; 'big' prizes are awarded only for the most recent battle, not accumulated.)"
+        "id": 24
       }
     ]
   },
   {
     "id": "ss-goddess-cubes",
+    "gameId": "ss",
+    "gameTitle": "Skyward Sword",
     "title": "Skyward Sword — Goddess Cubes",
     "titleLogo": "/titles/ss.webp",
     "navIcon": "/icons/ss.png",
     "collectionIcon": "/icons/cubes.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "ss",
-    "gameTitle": "Skyward Sword",
     "labels": {
       "item": "Goddess Cube",
       "itemPlural": "Goddess Cubes",
@@ -12196,449 +2997,98 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/ss-goddess-cubes/cube-01.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-01.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Deep Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Deep_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you reach the Deep Woods and after you've crossed the tightropes, you'll come across Gorko the Goron. This is the first Goddess Cube that you find, so Gorko will give you a rundown of how they work. This chest can be found just outside the front door of the Lumpy Pumpkin. It contains an upgrade to your Adventure Pouch, adding one additional slot."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/ss-goddess-cubes/cube-02.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-02.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Deep Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Deep_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "This cube can be found just outside Skyview Temple. Use a Skyward Strike to send it to the Sky. Found on a small island near the Lumpy Pumpkin. It contains a Piece of Heart."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/ss-goddess-cubes/cube-03.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-03.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Skyview Spring",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyview_Spring",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After completing Skyview Temple, jump into the water of the Skyview Spring. Run behind the Goddess Statue platform and you'll find it hiding there. If you missed this cube, don't worry, you can enter the temple again and pass through the boss chamber to get it. On top of the Lumpy Pumpkin. Dive off your Loftwing and aim with the Wiimote to land on top of the canvas above the front entrance. This chest contains a Gold Rupee."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/ss-goddess-cubes/cube-04.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-04.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Located right at the start of the Eldin Volcano region. Just walk forward a bit and take the first left and drop down to the lower ledge to find the Goddess Cube. On the island just west of Fun Fun Island. Open the chest to receive a Small Seed Satchel."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/ss-goddess-cubes/cube-05.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-05.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After passing the Mogma who teaches you how to use Bomb Flowers, run ahead to the new area, past the Bird Statue. The pathway splits three ways. You can drop off the ledge to the left, turn to the right, or run straight ahead. Go straight and you'll find a Goddess Cube waiting for you. Found on the upper portion of the island between Beedle's Island and Bamboo Island. This chest holds a Silver Rupee."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/ss-goddess-cubes/cube-06.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-06.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "During your first journey through the Eldin Volcano, you'll reach a small volcano. Once you jump down it, tilt the Wiimote to guide your fall and as you drop, you will see a Goddess Cube on the right. Hover over it and use the Sailcloth to glide your way down to the pillar with the cube. If you mess up, simply drop down and take the northern exit (wind updraft) to return to the surface, circle around and try again. This chest is located on the right side of the lower perimeter of the Isle of Songs. It contains a Gold Rupee."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/ss-goddess-cubes/cube-07.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-07.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just to the west of the entrance to the Earth Temple you'll find some soft soil locations on the ground. Dig them up using the Digging Mitts and one of them will reveal an wind updraft. Toss a bomb flower up the wind updraft and it will blow up the nearby boulder, revealing the Goddess Cube. Head over to Bamboo Island to the northeast of Skyloft. The chest containing a Gold Rupee can be found behind the building here."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/ss-goddess-cubes/cube-08.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-08.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Just to the east of the entrance to the Earth Temple, there are a series of Bokoblins and small huts. Behind them, there is a ramp leading down to a Goddess Cube. Land on the higher part of this small island and then use the vines to work your way down. The treasure chest is found just beyond the gated region, open it to snag a Treasure Medal."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/ss-goddess-cubes/cube-09.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-09.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Eldin Volcano",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Volcano_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the northeast corner of the map is the giant sand slide. Slide down and into the left wind updraft, which takes you to a higher platform. Just in front of it, there is a lower platform with the Goddess Cube. Jump down to that one and deliver a Skyward Strike. Once you can swim, jump into the main river of Skyloft and you'll find an underwater passageway at the base of the windmill. Follow this passageway and you'll reach the small pond within the storage shed, with the treasure chest located nearby. Open it to receive a Piece of Heart."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/ss-goddess-cubes/cube-10.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-10.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lanayru Mine",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Mine",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the beginning of the Lanayru Mine (where the Bird Statue is), go to the far south to find a Goddess Cube. On an island southeast of Beedle's Island. Drop down to the lower area and use a bomb to blow up the rocky wall and reveal the Goddess Chest containing a Silver Rupee."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/ss-goddess-cubes/cube-11.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-11.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lanayru Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Desert",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Goddess Cube is located at the southwest portion of the Lanayru Desert, near the sandy region. You'll have to use the Hook Beetle to grab a bomb and drop it on the nearby Ampilus. Then, run on over and stand on the shell. Wait until your stamina meter is full and then run on over to the Goddess Cube. Find this Goddess Chest on the outer portion of the \"volcano island\" just east of the Lanayru beam of light. The treasure inside is a Heart Medal."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/ss-goddess-cubes/cube-12.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-12.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Temple of Time",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Temple_of_Time_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "At the northwest part of the Temple of Time, there is a minecart that you can activate using a Timeshift Stone. Activate it and ride it across the gap. Deliver a Skyward Strike to a Goddess Cube while on the minecart. If you miss, don't worry, just hop back in and try again. The chest is located just above Beedle's cave dwelling on Beedle's Island. Fly over to it to obtain the Piece of Heart found inside."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/ss-goddess-cubes/cube-13.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-13.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Use the Water Dragon's Scale to swim inside of the Great Tree. Once you exit the Great Tree, immediately look down below to see the Goddess Cube. Jump down to the west side of the tree to find it. Just south of the Knight Academy, there is a small island that is floating separate from the rest of Skyloft. Just off the nearby diving platform and tilt the Wiimote to glide to the island with the chest containing a Silver Rupee."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/ss-goddess-cubes/cube-14.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-14.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you have the Water Dragon's Scale climb to the top portion of the Great Tree. Once you are back outside, walk counter-clockwise around the tree for just a bit until you are at the southeast part of the tree. Look down below and you'll see the Goddess Cube. Carefully drop down to the area below and use your Sailcloth to reach it. Alternatively, if you want to wait until later on in the quest, you can get to this Goddess Cube easily by using the Double Clawshots. The Goddess Chest is located on an island east of the Lanayru beacon. The island has an inner and outer portion; the chest is on a high ledge on the inner of the island. You can either skydive onto the ledge or use the Clawshots, the latter being easier. This chest contains a Piece of Heart."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/ss-goddess-cubes/cube-15.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-15.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Faron Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Woods_(Skyward_Sword)",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Once you have the Water Dragon's Scale climb to the top portion of the Great Tree. Near the very top area where you meet the Kikwi, you'll find an area of the Great Tree that sticks out towards the viewing platform. Just to the south of this area, hang off the ledge so that you can see down below. The Goddess Cube can be found here and there is a tightrope leading to another platform. Move until you are just above the other platform and then drop down to the area below. Walk across the tightrope to get to Goddess Cube #15. Inside the Thunderhead, just northeast of the Isle of Songs. Use the Digging Mitts on the soft soil here to access a regular treasure chest as long as you're here, then kill the Walltulas on the vines. Once they've been taken care of, climb up and claim the Goddess Chest hiding a Rupee Medal."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/ss-goddess-cubes/cube-16.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-16.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lake Floria",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Floria",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "While making your way through Lake Floria, you will come to a Bird Statue that is on the surface. Turn around and walk to the back end of this cavern to find the Goddess Cube in this area. On the west side of Skyloft is a series of floating islands (one of which has the big waterfall). Using the Clawshots, you can latch onto the vines hanging from the edges to get up to the big island. From there, dive off the far northwest side and glide down safely to the island with the Goddess Chest. It contains a Gold Rupee."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/ss-goddess-cubes/cube-17.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-17.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lanayru Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Desert",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found at the northeast portion of the Lanayru Desert. You'll have to blow up a crack in the wall at the northeast part of this region and then pass through the narrow corridor. Use your Clawshots on the targets and at the end, you'll reach the Goddess Cube. Fly over to the northeast part of The Sky, west of Beedle's Island. Land on the lower area of the island and then dive into the water. Swim and do a water dash maneuver to get out of the water and reach the chest which contains a Heart Medal."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/ss-goddess-cubes/cube-18.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-18.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lanayru Desert",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Desert",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found just to the southwest of Lanayru Mining Facility on one of the higher platforms. Use the Clawshots to get up there. Found in the west part of The Sky, northwest of Fun Fun Island. Land on the small island where you previously found a Goddess Chest. There are some vines you can climb down to reach the chest that is at the bottom of the island. Open it to obtain a Life Medal."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/ss-goddess-cubes/cube-19.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-19.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Ancient Harbor",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Ancient_Harbor",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "This Goddess Cube is found at the north end of the Ancient Harbor (where you first meet Skipper) in the Lanayru Sand Sea. You'll have to use the Clawshots on one of the boxes in order to reach the northern cavern. Watch out, there are tons of Arachas on the ceiling as you enter. This chest can be found in the storage area just behind Gondo's Scrap Shop in the Bazaar. Opening it will reward you with a Gold Rupee."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/ss-goddess-cubes/cube-20.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-20.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Skipper's Retreat",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skipper%27s_Retreat",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found on a pillar within Skipper's Retreat. Just past the bridge with the Moblin, right when you reach a Quadro Baba, look to the left and you'll see a pillar with some vines. Use your Clawshots to reach it, climb around to the left, then clawshot to the pillar with the Goddess Cube. Found just northwest of Fun Fun Island. Land on the smaller platform and you'll see a gate on the other side. Just above it is some vines that you can grapple over to. Do so and then drop down to reach the Goddess Chest, containing a Potion Medal."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/ss-goddess-cubes/cube-21.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-21.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Pirate Stronghold",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Pirate_Stronghold",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "After completing the Pirate Stronghold mini-dungeon and getting back outside, quickly turn around. You will see a Clawshot target above the door. Clawshot on over and then to another target. This leads to an upper platform with a Goddess Cube. This Goddess Chest can be found at the top of the waterfall island on the east side of Skyloft. To get up there, you can use the Clawshots to grab onto some vines on a floating rock outside the Waterfall Cave, then use the Clawshots the reach the waterfall. The chest found here contains a Piece of Heart."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/ss-goddess-cubes/cube-22.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-22.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Deep Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Deep_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found just above the entrance to Skyview Temple. Walk to the right of the structure and use your Clawshot on the vines to get on top of the Temple and find the Goddess Cube. This one is a bit tricky. It's located on Beedle's Island, but you it's unlikely you can access it normally. Enter Beedle's Air Shop in Skyloft, then sleep on his bed to go to his island at night. Climb the ladder and hop into the dwelling where he sleeps (and hangs out with a Goddess Chest apparently - go figure). Open the chest to obtain a Rupee Medal."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/ss-goddess-cubes/cube-23.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-23.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lake Floria",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lake_Floria",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found just outside the entrance to the Ancient Cistern. If you are facing the pathway that leads to where the Water Dragon is, look up and to the left just a bit. There are some hanging vines here. Clawshot over and you'll find the Goddess Cube. This Goddess Chest can be found on a small island beneath Fun Fun Island. Fly over there on your Loftwing and open the chest for a Gold Rupee."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/ss-goddess-cubes/cube-24.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-24.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Volcano Summit",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Volcano_Summit",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In the waterfall area of the Volcano Summit, there is a ledge where Link can dive off. Run the ledge and tilt the Wiimote to glide forward. A lower platform behind a pillar will come into view, containing a Goddess Cube. Glide over to it and use the Sailcloth to land safely. After striking the Cube, use the obvious path of vines to work your way back. Head over to Bug Rock inside the Thunderhead. The chest is found on a small wooden ledge on the southwest part of the island. To reach it, head to the very top and stand on the castle-like overhang above the water. Look over the edge. See the wooden platform below? Hop down and open the chest containing a Piece of Heart. To leave, clawshot the nearby vines."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/ss-goddess-cubes/cube-25.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-25.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Volcano Summit",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Volcano_Summit",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Face the entrance to the Fire Sanctuary. Turn left and climb out the window straight ahead. Use your Clawshots on a number of pillars until you reach the Goddess Cube. Find this chest directly on top of the main tower of the Isle of Songs. Open it to receive a Small Bomb Bag."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/ss-goddess-cubes/cube-26.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-26.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Volcano Summit",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Volcano_Summit",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "During the Song of the Hero quest when you enter the Volcano Summit, the Goddess Cube is in the room just to the right. There are floating platforms that now appear and you can use one to get closer to the Goddess Cube and deliver a Skyward Strike. Alternatively, you can stand on solid ground, get close to the edge, and you should be able to barely reach it (True Master Sword only). NOTE: If you're playing on Hero Mode, you will have the maximum range Skyward Strike for the entire game, meaning you can technically get this Cube even earlier. Just southwest of the Isle of Songs is an island with only one land-able spot. Use the Mogma Mitts to dig into the hole and either defeat or avoid the Moldorm. Climb out the bottom hole, then climb the vines to reach the chest containing a Bottle. NOTE: Even though you can potentially get its corresponding Cube early, you will be unable to get this treasure until after obtaining the Mogma Mitts."
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/ss-goddess-cubes/cube-27.jpg",
-        "imageWidth": 400,
-        "imageHeight": 223,
-        "locationImage": "/hearts/ss-goddess-cubes/chest-27.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 223,
-        "location": "Lanayru Gorge",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Gorge",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "During the Song of the Hero quest when you reach the Lanayru Gorge you'll find the Goddess Cube off in the distance in the northeast corner of the map. It is located right near where you plant the Life Tree Seedling. Like the previous one, it's on the island southwest of the Isle of Songs. Enter the underground cavern and either defeat or avoid the Moldorm. Climb out of the upper hole to reach the final chest, which contains a Small Quiver."
+        "id": 27
       }
     ]
   },
   {
     "id": "ss-bugs",
+    "gameId": "ss",
+    "gameTitle": "Skyward Sword",
     "title": "Skyward Sword — Bugs",
     "titleLogo": "/titles/ss.webp",
     "navIcon": "/icons/ss.png",
     "collectionIcon": "/icons/bugs.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "ss",
-    "gameTitle": "Skyward Sword",
     "labels": {
       "item": "Bug",
       "itemPlural": "Bugs",
@@ -12646,197 +3096,53 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/ss-bugs/blessed-butterfly.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Blessed Butterfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Blessed_Butterfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Various Areas. Sells to Strich for 5 rupees. Infuses into Heart Potion +, Heart Potion ++, and Guardian Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/ss-bugs/deku-hornet.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Deku Hornet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Deku_Hornet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Deep Woods. Sells to Strich for 1 rupee. Infuses into Heart Potion ++ and Revitalizing Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/ss-bugs/eldin-roller.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Eldin Roller",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eldin_Roller",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Eldin Volcano. Sells to Strich for 40 rupees. Infuses into Heart Potion ++ and Guardian Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/ss-bugs/faron-grasshopper.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Faron Grasshopper",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Faron_Grasshopper",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Sealed Grounds, Sealed Temple, Faron Woods, and Deep Woods. Sells to Strich for 40 rupees. Infuses into Stamina Potion + and Guardian Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/ss-bugs/gerudo-dragonfly.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Gerudo Dragonfly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Gerudo_Dragonfly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Lanayru Desert. Sells to Strich for 30 rupees. Infuses into Revitalizing Potion ++ and Stamina Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/ss-bugs/lanayru-ant.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Lanayru Ant",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lanayru_Ant",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Lanayru Mine, Lanayru Desert, and Temple of Time. Sells to Strich for 20 rupees. Infuses into Air Potion + and Revitalizing Potion ++.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/ss-bugs/sand-cicada.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Sand Cicada",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sand_Cicada",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Lanayru Desert. Sells to Strich for 50 rupees. Infuses into Heart Potion ++ and Revitalizing Potion ++.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/ss-bugs/sky-stag-beetle.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Sky Stag Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sky_Stag_Beetle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Skyloft. Sells to Strich for 20 rupees. Infuses into Air Potion + and Stamina Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/ss-bugs/skyloft-mantis.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Skyloft Mantis",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyloft_Mantis",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Skyloft. Sells to Strich for 10 rupees. Infuses into Air Potion + and Revitalizing Potion ++.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/ss-bugs/starry-firefly.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Starry Firefly",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Starry_Firefly",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Skyloft (Night), Waterfall Cave, Pumpkin Landing, and Beedle's Island (Night). Sells to Strich for 30 rupees. Infuses into Guardian Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/ss-bugs/volcanic-ladybug.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Volcanic Ladybug",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Volcanic_Ladybug",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Eldin Volcano. Sells to Strich for 20 rupees. Infuses into Heart Potion + and Stamina Potion +.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/ss-bugs/woodland-rhino-beetle.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Woodland Rhino Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Woodland_Rhino_Beetle",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Found in Deep Woods. Sells to Strich for 20 rupees. Infuses into Heart Potion +, Revitalizing Potion +, and Revitalizing Potion ++.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       }
     ]
   },
   {
     "id": "ss-upgrades",
+    "gameId": "ss",
+    "gameTitle": "Skyward Sword",
     "title": "Skyward Sword — Upgrades",
     "titleLogo": "/titles/ss.webp",
     "navIcon": "/icons/ss.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "ss",
-    "gameTitle": "Skyward Sword",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -12844,779 +3150,137 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/ss-upgrades/goddess-longsword.png",
-        "imageWidth": 52,
-        "imageHeight": 160,
-        "location": "Goddess Longsword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goddess_Longsword",
-        "conditions": [
-          "Goddess Sword",
-          "Farore's Flame"
-        ],
-        "conditionText": "Goddess Sword + Farore's Flame",
-        "world": null,
-        "category": "Sword",
-        "description": "Upgrade the Goddess Sword with Farore's Flame at the Ancient Cistern.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/ss-upgrades/goddess-white-sword.png",
-        "imageWidth": 52,
-        "imageHeight": 160,
-        "location": "Goddess White Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goddess_White_Sword",
-        "conditions": [
-          "Goddess Longsword",
-          "Nayru's Flame"
-        ],
-        "conditionText": "Goddess Longsword + Nayru's Flame",
-        "world": null,
-        "category": "Sword",
-        "description": "Upgrade the Goddess Longsword with Nayru's Flame aboard the Sandship.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/ss-upgrades/master-sword.png",
-        "imageWidth": 52,
-        "imageHeight": 160,
-        "location": "Master Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
-        "conditions": [
-          "Goddess White Sword",
-          "Din's Flame"
-        ],
-        "conditionText": "Goddess White Sword + Din's Flame",
-        "world": null,
-        "category": "Sword",
-        "description": "Upgrade the Goddess White Sword with Din's Flame at the Fire Sanctuary.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/ss-upgrades/true-master-sword.png",
-        "imageWidth": 52,
-        "imageHeight": 160,
-        "location": "True Master Sword",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/True_Master_Sword",
-        "conditions": [
-          "Master Sword",
-          "Hylia's Blessing"
-        ],
-        "conditionText": "Master Sword + Hylia's Blessing",
-        "world": null,
-        "category": "Sword",
-        "description": "Upgrade the Master Sword with Hylia's Blessing at the Temple of Hylia.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/ss-upgrades/banded-shield.png",
-        "imageWidth": 80,
-        "imageHeight": 80,
-        "location": "Banded Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Banded_Shield",
-        "conditions": [
-          "Wooden Shield",
-          "2× Amber Relic",
-          "1× Monster Claw",
-          "1× Jelly Blob"
-        ],
-        "conditionText": "Wooden Shield + 2× Amber Relic + 1× Monster Claw + 1× Jelly Blob",
-        "world": null,
-        "category": "Shield",
-        "description": "Buy at the Scrap Shop for 30 Rupees, upgrading a Wooden Shield with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/ss-upgrades/braced-shield.png",
-        "imageWidth": 80,
-        "imageHeight": 80,
-        "location": "Braced Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Braced_Shield",
-        "conditions": [
-          "Banded Shield",
-          "3× Amber Relic",
-          "2× Monster Claw",
-          "2× Tumbleweed",
-          "1× Ornamental Skull"
-        ],
-        "conditionText": "Banded Shield + 3× Amber Relic + 2× Monster Claw + 2× Tumbleweed + 1× Ornamental Skull",
-        "world": null,
-        "category": "Shield",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Banded Shield with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/ss-upgrades/reinforced-shield.png",
-        "imageWidth": 64,
-        "imageHeight": 80,
-        "location": "Reinforced Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Reinforced_Shield",
-        "conditions": [
-          "Iron Shield",
-          "2× Eldin Ore",
-          "2× Monster Claw",
-          "2× Ornamental Skull"
-        ],
-        "conditionText": "Iron Shield + 2× Eldin Ore + 2× Monster Claw + 2× Ornamental Skull",
-        "world": null,
-        "category": "Shield",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading an Iron Shield with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/ss-upgrades/fortified-shield.png",
-        "imageWidth": 64,
-        "imageHeight": 80,
-        "location": "Fortified Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Fortified_Shield",
-        "conditions": [
-          "Reinforced Shield",
-          "3× Eldin Ore",
-          "3× Monster Claw",
-          "3× Tumbleweed",
-          "1× Blue Bird Feather"
-        ],
-        "conditionText": "Reinforced Shield + 3× Eldin Ore + 3× Monster Claw + 3× Tumbleweed + 1× Blue Bird Feather",
-        "world": null,
-        "category": "Shield",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading a Reinforced Shield with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/ss-upgrades/divine-shield.png",
-        "imageWidth": 72,
-        "imageHeight": 88,
-        "location": "Divine Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Divine_Shield",
-        "conditions": [
-          "Sacred Shield",
-          "3× Ornamental Skull",
-          "2× Bird Feather",
-          "1× Dusk Relic"
-        ],
-        "conditionText": "Sacred Shield + 3× Ornamental Skull + 2× Bird Feather + 1× Dusk Relic",
-        "world": null,
-        "category": "Shield",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading a Sacred Shield with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/ss-upgrades/goddess-shield.png",
-        "imageWidth": 72,
-        "imageHeight": 88,
-        "location": "Goddess Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Goddess_Shield",
-        "conditions": [
-          "Divine Shield",
-          "4× Dusk Relic",
-          "3× Bird Feather",
-          "3× Monster Horn",
-          "1× Blue Bird Feather"
-        ],
-        "conditionText": "Divine Shield + 4× Dusk Relic + 3× Bird Feather + 3× Monster Horn + 1× Blue Bird Feather",
-        "world": null,
-        "category": "Shield",
-        "description": "Buy at the Scrap Shop for 150 Rupees, upgrading a Divine Shield with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/ss-upgrades/hook-beetle.png",
-        "imageWidth": 84,
-        "imageHeight": 88,
-        "location": "Hook Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hook_Beetle",
-        "conditions": [
-          "Beetle"
-        ],
-        "conditionText": "Beetle",
-        "world": null,
-        "category": "Beetle",
-        "description": "Found for free in the Lanayru Desert, upgrading the Beetle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/ss-upgrades/quick-beetle.png",
-        "imageWidth": 80,
-        "imageHeight": 88,
-        "location": "Quick Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Quick_Beetle",
-        "conditions": [
-          "Hook Beetle",
-          "2× Ancient Flower",
-          "2× Hornet Larvae",
-          "1× Golden Skull"
-        ],
-        "conditionText": "Hook Beetle + 2× Ancient Flower + 2× Hornet Larvae + 1× Golden Skull",
-        "world": null,
-        "category": "Beetle",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Hook Beetle with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/ss-upgrades/tough-beetle.png",
-        "imageWidth": 76,
-        "imageHeight": 88,
-        "location": "Tough Beetle",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tough_Beetle",
-        "conditions": [
-          "Quick Beetle",
-          "4× Amber Relic",
-          "3× Ancient Flower",
-          "1× Blue Bird Feather",
-          "1× Goddess Plume"
-        ],
-        "conditionText": "Quick Beetle + 4× Amber Relic + 3× Ancient Flower + 1× Blue Bird Feather + 1× Goddess Plume",
-        "world": null,
-        "category": "Beetle",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Quick Beetle with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/ss-upgrades/big-bug-net.png",
-        "imageWidth": 80,
-        "imageHeight": 88,
-        "location": "Big Bug Net",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Big_Bug_Net",
-        "conditions": [
-          "Bug Net",
-          "3× Tumbleweed",
-          "2× Ancient Flower",
-          "1× Evil Crystal"
-        ],
-        "conditionText": "Bug Net + 3× Tumbleweed + 2× Ancient Flower + 1× Evil Crystal",
-        "world": null,
-        "category": "Bug Net",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading a Bug Net with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/ss-upgrades/iron-bow.png",
-        "imageWidth": 88,
-        "imageHeight": 88,
-        "location": "Iron Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Iron_Bow",
-        "conditions": [
-          "Bow",
-          "3× Monster Claw",
-          "3× Tumbleweed",
-          "2× Eldin Ore",
-          "1× Evil Crystal"
-        ],
-        "conditionText": "Bow + 3× Monster Claw + 3× Tumbleweed + 2× Eldin Ore + 1× Evil Crystal",
-        "world": null,
-        "category": "Bow",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Bow with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/ss-upgrades/sacred-bow.png",
-        "imageWidth": 88,
-        "imageHeight": 88,
-        "location": "Sacred Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Sacred_Bow",
-        "conditions": [
-          "Iron Bow",
-          "5× Tumbleweed",
-          "3× Lizard Tail",
-          "2× Evil Crystal",
-          "1× Goddess Plume"
-        ],
-        "conditionText": "Iron Bow + 5× Tumbleweed + 3× Lizard Tail + 2× Evil Crystal + 1× Goddess Plume",
-        "world": null,
-        "category": "Bow",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading an Iron Bow with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/ss-upgrades/scattershot.png",
-        "imageWidth": 68,
-        "imageHeight": 80,
-        "location": "Scattershot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Scattershot",
-        "conditions": [
-          "Slingshot",
-          "3× Jelly Blob",
-          "2× Dusk Relic",
-          "2× Amber Relic"
-        ],
-        "conditionText": "Slingshot + 3× Jelly Blob + 2× Dusk Relic + 2× Amber Relic",
-        "world": null,
-        "category": "Slingshot",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Slingshot with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/ss-upgrades/medium-seed-satchel.png",
-        "imageWidth": 56,
-        "imageHeight": 80,
-        "location": "Medium Seed Satchel",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Medium_Seed_Satchel",
-        "conditions": [
-          "Small Seed Satchel",
-          "4× Amber Relic",
-          "3× Monster Claw",
-          "3× Ornamental Skull"
-        ],
-        "conditionText": "Small Seed Satchel + 4× Amber Relic + 3× Monster Claw + 3× Ornamental Skull",
-        "world": null,
-        "category": "Seed Satchel",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Small Seed Satchel with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/ss-upgrades/large-seed-satchel.png",
-        "imageWidth": 56,
-        "imageHeight": 80,
-        "location": "Large Seed Satchel",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Large_Seed_Satchel",
-        "conditions": [
-          "Medium Seed Satchel",
-          "5× Amber Relic",
-          "3× Monster Claw",
-          "1× Blue Bird Feather",
-          "1× Golden Skull"
-        ],
-        "conditionText": "Medium Seed Satchel + 5× Amber Relic + 3× Monster Claw + 1× Blue Bird Feather + 1× Golden Skull",
-        "world": null,
-        "category": "Seed Satchel",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading a Medium Seed Satchel with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/ss-upgrades/medium-bomb-bag.png",
-        "imageWidth": 64,
-        "imageHeight": 80,
-        "location": "Medium Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Medium_Bomb_Bag",
-        "conditions": [
-          "Small Bomb Bag",
-          "3× Ornamental Skull",
-          "1× Blue Bird Feather",
-          "1× Lizard Tail"
-        ],
-        "conditionText": "Small Bomb Bag + 3× Ornamental Skull + 1× Blue Bird Feather + 1× Lizard Tail",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Small Bomb Bag with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/ss-upgrades/large-bomb-bag.png",
-        "imageWidth": 72,
-        "imageHeight": 80,
-        "location": "Large Bomb Bag",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Large_Bomb_Bag",
-        "conditions": [
-          "Medium Bomb Bag",
-          "4× Jelly Blob",
-          "3× Lizard Tail",
-          "2× Hornet Larvae",
-          "1× Golden Skull"
-        ],
-        "conditionText": "Medium Bomb Bag + 4× Jelly Blob + 3× Lizard Tail + 2× Hornet Larvae + 1× Golden Skull",
-        "world": null,
-        "category": "Bomb Bag",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading a Medium Bomb Bag with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/ss-upgrades/medium-quiver.png",
-        "imageWidth": 52,
-        "imageHeight": 80,
-        "location": "Medium Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Medium_Quiver",
-        "conditions": [
-          "Small Quiver",
-          "5× Amber Relic",
-          "3× Dusk Relic",
-          "3× Monster Horn"
-        ],
-        "conditionText": "Small Quiver + 5× Amber Relic + 3× Dusk Relic + 3× Monster Horn",
-        "world": null,
-        "category": "Quiver",
-        "description": "Buy at the Scrap Shop for 50 Rupees, upgrading a Small Quiver with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/ss-upgrades/large-quiver.png",
-        "imageWidth": 56,
-        "imageHeight": 80,
-        "location": "Large Quiver",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Large_Quiver",
-        "conditions": [
-          "Medium Quiver",
-          "3× Dusk Relic",
-          "2× Monster Horn",
-          "1× Goddess Plume",
-          "1× Golden Skull"
-        ],
-        "conditionText": "Medium Quiver + 3× Dusk Relic + 2× Monster Horn + 1× Goddess Plume + 1× Golden Skull",
-        "world": null,
-        "category": "Quiver",
-        "description": "Buy at the Scrap Shop for 100 Rupees, upgrading a Medium Quiver with the materials listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/ss-upgrades/heart-potion-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Heart Potion +",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Heart_Potion_%2B",
-        "conditions": [
-          "Heart Potion",
-          "3× Blessed Butterfly",
-          "1× Volcanic Ladybug",
-          "1× Woodland Rhino Beetle"
-        ],
-        "conditionText": "Heart Potion + 3× Blessed Butterfly + 1× Volcanic Ladybug + 1× Woodland Rhino Beetle",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 20 Rupees: a Heart Potion plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/ss-upgrades/heart-potion-plus-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Heart Potion ++",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Heart_Potion_%2B%2B",
-        "conditions": [
-          "Heart Potion +",
-          "3× Blessed Butterfly",
-          "1× Deku Hornet",
-          "1× Eldin Roller",
-          "1× Sand Cicada"
-        ],
-        "conditionText": "Heart Potion + + 3× Blessed Butterfly + 1× Deku Hornet + 1× Eldin Roller + 1× Sand Cicada",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 30 Rupees: a Heart Potion + plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/ss-upgrades/revitalizing-potion-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Revitalizing Potion +",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Revitalizing_Potion_%2B",
-        "conditions": [
-          "Revitalizing Potion",
-          "3× Deku Hornet",
-          "2× Skyloft Mantis",
-          "2× Woodland Rhino Beetle"
-        ],
-        "conditionText": "Revitalizing Potion + 3× Deku Hornet + 2× Skyloft Mantis + 2× Woodland Rhino Beetle",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 20 Rupees: a Revitalizing Potion plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/ss-upgrades/revitalizing-potion-plus-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Revitalizing Potion ++",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Revitalizing_Potion_%2B%2B",
-        "conditions": [
-          "Revitalizing Potion +",
-          "3× Lanayru Ant",
-          "2× Woodland Rhino Beetle",
-          "1× Gerudo Dragonfly",
-          "1× Sand Cicada"
-        ],
-        "conditionText": "Revitalizing Potion + + 3× Lanayru Ant + 2× Woodland Rhino Beetle + 1× Gerudo Dragonfly + 1× Sand Cicada",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 30 Rupees: a Revitalizing Potion + plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/ss-upgrades/stamina-potion-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Stamina Potion +",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Stamina_Potion_%2B",
-        "conditions": [
-          "Stamina Potion",
-          "3× Volcanic Ladybug",
-          "2× Gerudo Dragonfly",
-          "2× Sky Stag Beetle",
-          "1× Faron Grasshopper"
-        ],
-        "conditionText": "Stamina Potion + 3× Volcanic Ladybug + 2× Gerudo Dragonfly + 2× Sky Stag Beetle + 1× Faron Grasshopper",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 20 Rupees: a Stamina Potion plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 28
       },
       {
-        "id": 29,
-        "image": "/hearts/ss-upgrades/air-potion-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Air Potion +",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Air_Potion_%2B",
-        "conditions": [
-          "Air Potion",
-          "2× Lanayru Ant",
-          "2× Skyloft Mantis",
-          "2× Sky Stag Beetle"
-        ],
-        "conditionText": "Air Potion + 2× Lanayru Ant + 2× Skyloft Mantis + 2× Sky Stag Beetle",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 20 Rupees: an Air Potion plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 29
       },
       {
-        "id": 30,
-        "image": "/hearts/ss-upgrades/guardian-potion-plus.png",
-        "imageWidth": 48,
-        "imageHeight": 72,
-        "location": "Guardian Potion +",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Guardian_Potion_%2B",
-        "conditions": [
-          "Guardian Potion",
-          "3× Blessed Butterfly",
-          "3× Starry Firefly",
-          "2× Eldin Roller",
-          "1× Faron Grasshopper"
-        ],
-        "conditionText": "Guardian Potion + 3× Blessed Butterfly + 3× Starry Firefly + 2× Eldin Roller + 1× Faron Grasshopper",
-        "world": null,
-        "category": "Potion",
-        "description": "Infuse at the Infusion Shop for 40 Rupees: a Guardian Potion plus the bugs listed.",
-        "sprite": true,
-        "pixelated": false
+        "id": 30
       },
       {
-        "id": 31,
-        "image": "/hearts/ss-upgrades/extra-wallet.png",
-        "imageWidth": 60,
-        "imageHeight": 81,
-        "location": "Extra Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Extra_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Buy from Beedle's Airshop for 100 Rupees. Link can obtain three in total; each holds 300 Rupees.",
-        "sprite": true,
-        "pixelated": false
+        "id": 31
       },
       {
-        "id": 32,
-        "image": "/hearts/ss-upgrades/medium-wallet.png",
-        "imageWidth": 60,
-        "imageHeight": 60,
-        "location": "Medium Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Medium_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Trade 5 Gratitude Crystals to Batreaux. Adds 200 Rupee capacity.",
-        "sprite": true,
-        "pixelated": false
+        "id": 32
       },
       {
-        "id": 33,
-        "image": "/hearts/ss-upgrades/big-wallet.png",
-        "imageWidth": 60,
-        "imageHeight": 60,
-        "location": "Big Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Big_Wallet#Skyward_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Trade 30 Gratitude Crystals to Batreaux. Adds 500 Rupee capacity.",
-        "sprite": true,
-        "pixelated": false
+        "id": 33
       },
       {
-        "id": 34,
-        "image": "/hearts/ss-upgrades/giant-wallet.png",
-        "imageWidth": 60,
-        "imageHeight": 60,
-        "location": "Giant Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Giant_Wallet#Skyward_Sword",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Trade 50 Gratitude Crystals to Batreaux. Adds 4,000 Rupee capacity.",
-        "sprite": true,
-        "pixelated": false
+        "id": 34
       },
       {
-        "id": 35,
-        "image": "/hearts/ss-upgrades/tycoon-wallet.png",
-        "imageWidth": 60,
-        "imageHeight": 60,
-        "location": "Tycoon Wallet",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Tycoon_Wallet",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Wallet",
-        "description": "Trade 80 Gratitude Crystals to Batreaux. Adds 9,000 Rupee capacity.",
-        "sprite": true,
-        "pixelated": false
+        "id": 35
       },
       {
-        "id": 36,
-        "image": "/hearts/ss-upgrades/adventure-pouch.png",
-        "imageWidth": 50,
-        "imageHeight": 50,
-        "location": "Adventure Pouch Slot 1",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Upgrades",
-        "conditions": [
-          "Activate the Goddess Cube in Deep Woods near Gorko"
-        ],
-        "conditionText": "Activate the Goddess Cube in Deep Woods near Gorko",
-        "world": null,
-        "category": "Adventure Pouch",
-        "description": "A free +1 slot found at Pumpkin Landing: activate the Goddess Cube in Deep Woods near Gorko to unlock it.",
-        "sprite": true,
-        "pixelated": false
+        "id": 36
       },
       {
-        "id": 37,
-        "image": "/hearts/ss-upgrades/adventure-pouch.png",
-        "imageWidth": 50,
-        "imageHeight": 50,
-        "location": "Adventure Pouch Slot 2",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Upgrades",
-        "conditions": [
-          "Slingshot"
-        ],
-        "conditionText": "Slingshot",
-        "world": null,
-        "category": "Adventure Pouch",
-        "description": "Beedle sells a +1 slot for 300 Rupees; it requires the Slingshot.",
-        "sprite": true,
-        "pixelated": false
+        "id": 37
       },
       {
-        "id": 38,
-        "image": "/hearts/ss-upgrades/adventure-pouch.png",
-        "imageWidth": 50,
-        "imageHeight": 50,
-        "location": "Adventure Pouch Slot 3",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Upgrades",
-        "conditions": [
-          "Slingshot",
-          "Buy the 300-Rupee slot from Beedle first"
-        ],
-        "conditionText": "Slingshot + Buy the 300-Rupee slot from Beedle first",
-        "world": null,
-        "category": "Adventure Pouch",
-        "description": "Beedle sells a +1 slot for 600 Rupees; it requires the Slingshot and the previous 300-Rupee slot.",
-        "sprite": true,
-        "pixelated": false
+        "id": 38
       },
       {
-        "id": 39,
-        "image": "/hearts/ss-upgrades/adventure-pouch.png",
-        "imageWidth": 50,
-        "imageHeight": 50,
-        "location": "Adventure Pouch Slot 4",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Upgrades",
-        "conditions": [
-          "Slingshot",
-          "Buy the 600-Rupee slot from Beedle first"
-        ],
-        "conditionText": "Slingshot + Buy the 600-Rupee slot from Beedle first",
-        "world": null,
-        "category": "Adventure Pouch",
-        "description": "Beedle sells a +1 slot for 1,200 Rupees; it requires the Slingshot and the previous 600-Rupee slot.",
-        "sprite": true,
-        "pixelated": false
+        "id": 39
       },
       {
-        "id": 40,
-        "image": "/hearts/ss-upgrades/mogma-mitts.png",
-        "imageWidth": 56,
-        "imageHeight": 56,
-        "location": "Mogma Mitts",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Mogma_Mitts",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Gloves",
-        "description": "Found for free in the Fire Sanctuary.",
-        "sprite": true,
-        "pixelated": false
+        "id": 40
       }
     ]
   },
   {
     "id": "ss-items",
+    "gameId": "ss",
+    "gameTitle": "Skyward Sword",
     "title": "Skyward Sword — Items",
     "titleLogo": "/titles/ss.webp",
     "navIcon": "/icons/ss.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "ss",
-    "gameTitle": "Skyward Sword",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -13624,452 +3288,105 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/ss-items/cursed-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Cursed Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Cursed_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, the Cursed Medal causes more rupees and treasure to appear, but prevents Link from using items in his Adventure Pouch, including his shield. It is found in Batreaux's House: after Link gives Batreaux 30 Gratitude Crystals, a treasure chest appears beside him, and Batreaux begs him never to open it — but opening it awards the medal.",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/ss-items/rupee-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Rupee Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Rupee_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, Rupee Medals cause more rupees to appear as drops. They are found in Goddess Chests #15 & #22.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/ss-items/treasure-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Treasure Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Treasure_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, the Treasure Medal causes more treasure to appear as drops. It is found in Goddess Chest #8.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/ss-items/life-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Life Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Life_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, Life Medals act as extra Heart Containers. One is found in Goddess Chest #18, the other can be purchased from Beedle's Airshop.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/ss-items/heart-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Heart Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Heart_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, Heart Medals cause more hearts to appear as drops. In Hero Mode, this is the only way to make hearts appear at all, including Heart Flowers. They are found in Goddess Chests #11 & #17.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/ss-items/bug-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Bug Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Bug_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, the Bug Medal makes the locations of bugs appear on Link's map. It can be purchased from Beedle's Airshop.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/ss-items/potion-medal.png",
-        "imageWidth": 120,
-        "imageHeight": 120,
-        "location": "Potion Medal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Potion_Medal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Medal",
-        "description": "When equipped, the Potion Medal doubles the effect duration of any potion Link consumes. It is found in Goddess Chest #20.",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/ss-items/bottle.png",
-        "imageWidth": 44,
-        "imageHeight": 72,
-        "locationImage": "/hearts/ss-items/bottle-01.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 198,
-        "location": "Bottle (Potion Shop)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottle",
-        "description": "The first empty bottle, found in the Bazaar after Zelda disappears. Luv, the owner of the Potion Shop, notices Link has no empty bottle for his potions and gives him one for free.",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/ss-items/bottle.png",
-        "imageWidth": 44,
-        "imageHeight": 72,
-        "locationImage": "/hearts/ss-items/bottle-02.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 204,
-        "location": "Bottle (Sealed Temple)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottle",
-        "description": "The second empty bottle, found in the Sealed Temple after Link reaches it. Open the chest to the right of the Old Woman to find a bottle filled with a Revitalizing Potion.",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/ss-items/bottle.png",
-        "imageWidth": 44,
-        "imageHeight": 72,
-        "locationImage": "/hearts/ss-items/bottle-03.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 198,
-        "location": "Bottle (Skyloft)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottle",
-        "description": "The third bottle, a reward for Orielle's sidequest. Parrow patrols the Skyloft Plaza wondering where his little sister Orielle is; she is stranded on a small island east of Fun Fun Island with an injured Loftwing. Link flies out to her, then returns to Parrow, who gives him Mushroom Spores to heal the bird — and allows Link to keep the Empty Bottle too.",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/ss-items/bottle.png",
-        "imageWidth": 44,
-        "imageHeight": 72,
-        "locationImage": "/hearts/ss-items/bottle-04.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 200,
-        "location": "Bottle (Fire Sanctuary)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottle",
-        "description": "The fourth bottle, found in the Fire Sanctuary after obtaining the Mogma Mitts. In the first room with the lone Magmanos, use the Mitts to open the gate leading to the water plants, defeat the Magmanos, and claim the chest in the ground-level passage they unblock.",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/ss-items/bottle.png",
-        "imageWidth": 44,
-        "imageHeight": 72,
-        "locationImage": "/hearts/ss-items/bottle-05.jpg",
-        "locationImageWidth": 400,
-        "locationImageHeight": 198,
-        "location": "Bottle (Thunderhead)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Bottle",
-        "description": "The fifth bottle, from a Goddess Chest in the western half of Thunderhead during the quest to reach the Fire Dragon. Its Goddess Cube sits on a floating platform in the cave leading to the Fire Sanctuary; burrow through a hole on the island to a barred room and climb the vines to reach the chest.",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/ss-items/amber-relic.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Amber Relic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Amber_Relic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found scattered around the world. Rupin buys it for 30 rupees. Used in upgrades: Banded Shield (×2), Scattershot (×2), Braced Shield (×3), Tough Beetle (×4), Medium Seed Satchel (×4), Medium Quiver (×5).",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/ss-items/ancient-flower.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Ancient Flower",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Ancient_Flower",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in the Lanayru Desert and Lanayru Sand Sea. Rupin buys it for 30 rupees. Used in upgrades: Big Bug Net (×2), Quick Beetle (×2), Tough Beetle (×3).",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/ss-items/bird-feather.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Bird Feather",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Bird_Feather",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in Faron Woods. Rupin buys it for 20 rupees. Used in upgrades: Divine Shield (×2), Goddess Shield (×3).",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/ss-items/blue-bird-feather.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Blue Bird Feather",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Blue_Bird_Feather",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in Faron Woods and sold by the Moonlight Merchant. Rupin buys it for 100 rupees. Used in upgrades: Fortified Shield (×1), Goddess Shield (×1), Tough Beetle (×1), Large Seed Satchel (×1), Medium Bomb Bag (×1).",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/ss-items/dusk-relic.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Dusk Relic",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Dusk_Relic",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in the Silent Realms and sold by the Moonlight Merchant. Rupin buys it for 30 rupees. Used in upgrades: Divine Shield (×1), Scattershot (×2), Medium Quiver (×3), Large Quiver (×3), Goddess Shield (×4).",
-        "sprite": true,
-        "pixelated": false
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/ss-items/eldin-ore.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Eldin Ore",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Eldin_Ore",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in the Eldin Volcano. Rupin buys it for 30 rupees. Used in upgrades: Reinforced Shield (×2), Fortified Shield (×2), Iron Bow (×2).",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/ss-items/evil-crystal.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Evil Crystal",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Evil_Crystal",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Cursed Bokoblins and Dark Keese; also found on Bamboo Island, in Treasure Chests, and sold by the Moonlight Merchant. Rupin buys it for 30 rupees. Used in upgrades: Big Bug Net (×1), Iron Bow (×1), Sacred Bow (×2).",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/ss-items/goddess-plume.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Goddess Plume",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Goddess_Plume",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found on Bamboo Island and in Treasure Chests, won at the Thrill Digger, and sold by the Moonlight Merchant. Rupin buys it for 100 rupees. Used in upgrades: Tough Beetle (×1), Sacred Bow (×1), Large Quiver (×1).",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/ss-items/golden-skull.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Golden Skull",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Golden_Skull",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Bokoblins; also found on Bamboo Island, in Treasure Chests, and sold by the Moonlight Merchant. Rupin buys it for 100 rupees. Used in upgrades: Quick Beetle (×1), Large Seed Satchel (×1), Large Bomb Bag (×1), Large Quiver (×1).",
-        "sprite": true,
-        "pixelated": false
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/ss-items/hornet-larvae.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Hornet Larvae",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Hornet_Larvae",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in the Deep Woods. Rupin buys it for 20 rupees. Used in upgrades: Quick Beetle (×2), Large Bomb Bag (×2).",
-        "sprite": true,
-        "pixelated": false
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/ss-items/jelly-blob.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Jelly Blob",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Jelly_Blob",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Chuchus, Deku Babas, and Arachas. Rupin buys it for 30 rupees. Used in upgrades: Banded Shield (×1), Scattershot (×3), Large Bomb Bag (×4).",
-        "sprite": true,
-        "pixelated": false
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/ss-items/lizard-tail.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Lizard Tail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Lizard_Tail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Lizalfos. Rupin buys it for 30 rupees. Used in upgrades: Medium Bomb Bag (×1), Large Bomb Bag (×3), Sacred Bow (×3).",
-        "sprite": true,
-        "pixelated": false
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/ss-items/monster-claw.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Monster Claw",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Monster_Claw",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Keese and found in Treasure Chests. Rupin buys it for 30 rupees. Used in upgrades: Banded Shield (×2), Braced Shield (×2), Reinforced Shield (×2), Fortified Shield (×3), Iron Bow (×3), Medium Seed Satchel (×3), Large Seed Satchel (×3).",
-        "sprite": true,
-        "pixelated": false
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/ss-items/monster-horn.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Monster Horn",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Monster_Horn",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Bokoblins; also found in Treasure Chests and sold by the Moonlight Merchant. Rupin buys it for 30 rupees. Used in upgrades: Goddess Shield (×3), Medium Quiver (×3), Large Quiver (×2).",
-        "sprite": true,
-        "pixelated": false
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/ss-items/ornamental-skull.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Ornamental Skull",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Ornamental_Skull",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Dropped by Bokoblins. Rupin buys it for 30 rupees. Used in upgrades: Braced Shield (×1), Reinforced Shield (×2), Divine Shield (×3), Medium Seed Satchel (×3), Medium Bomb Bag (×3).",
-        "sprite": true,
-        "pixelated": false
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/ss-items/tumbleweed.png",
-        "imageWidth": 64,
-        "imageHeight": 64,
-        "location": "Tumbleweed",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skyward_Sword_Items#Tumbleweed",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": "Treasure",
-        "description": "Found in the Lanayru Desert. Rupin buys it for 20 rupees. Used in upgrades: Braced Shield (×2), Fortified Shield (×3), Big Bug Net (×3), Iron Bow (×3), Sacred Bow (×5).",
-        "sprite": true,
-        "pixelated": false
+        "id": 28
       }
     ]
   },
   {
     "id": "albw-heartpieces",
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
     "title": "A Link Between Worlds",
     "titleLogo": "/titles/albw.webp",
     "navIcon": "/icons/albw.png",
     "collectionIcon": "/icons/heartpiece.png",
     "piecesPerContainer": 4,
     "heartRow": true,
-    "gameId": "albw",
-    "gameTitle": "A Link Between Worlds",
+    "worlds": {
+      "hyrule": "Hyrule",
+      "lorule": "Lorule"
+    },
     "labels": {
       "item": "heart piece",
       "itemPlural": "heart pieces",
@@ -14077,445 +3394,105 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/albw-heartpieces/heart-01.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
-        "conditions": [],
-        "conditionText": "",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the northwest part of Kakariko Village there is a cave with a well located just to the west. There are a pair of rocks just above the well, which prevent you from dropping in. You can use the Power Glove to lift up these rocks and then drop down into the well. Alternatively, you can grab a Cucco nearby and use it to leap off the ledge just to the right and float over to the cave. Inside you can climb the stairs to reach the heart piece."
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/albw-heartpieces/heart-02.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "South of Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "hyrule",
-        "category": null,
-        "description": "Complete the Cucco Rush mini-game on Rooster difficulty."
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/albw-heartpieces/heart-03.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Sewers",
-        "locationUrl": null,
-        "conditions": [
-          "Merge Ability"
-        ],
-        "conditionText": "Merge Ability",
-        "world": "hyrule",
-        "category": null,
-        "description": "Re-enter the sewers from the beginning of the game found within the Graveyard. In the second room, there is a heart piece at the north-east corner. Climb to the higher ledge and merge into the wall to reach the heart piece."
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/albw-heartpieces/heart-04.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Hyrule Field",
-        "locationUrl": null,
-        "conditions": [
-          "Merge Ability"
-        ],
-        "conditionText": "Merge Ability",
-        "world": "hyrule",
-        "category": null,
-        "description": "After completing the Eastern Palace, return to the Blacksmith's House. Merge along the side wall to reach the north end of the house. Walk up a screen to find the heart piece."
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/albw-heartpieces/heart-05.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Lost_Woods",
-        "conditions": [
-          "Merge Ability"
-        ],
-        "conditionText": "Merge Ability",
-        "world": "hyrule",
-        "category": null,
-        "description": "Enter the Lost Woods area from the northeast, just west of Rosso's house. Walk to the southwest and you'll see a broken log. There is a very narrow gap just to the south of this log. Merge into the wall and walk southward to collect the heart piece."
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/albw-heartpieces/heart-06.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Hyrule Castle Grounds",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hyrule_Castle",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just east of the Hyrule Castle, Link can use the Power Glove to pick up a series of rocks that are surrounding the piece of heart."
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/albw-heartpieces/heart-07.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Zora%27s_Domain",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just south of Zora's Domain where you met Queen Oren, hop off of the waterfall and head down a screen. If you carefully look through the waterfall you'll see a cave. The heart piece is located inside."
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/albw-heartpieces/heart-08.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "South of Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "hyrule",
-        "category": null,
-        "description": "This game becomes available after you are able to rent items from Ravio's Shop. Play the Rupee Rush game and collect at least 100 Rupees. If you finish with less than 3 seconds remaining, you get a 2× multiplier to your Rupee count. If you finish with less than 1 second remaining, you get a 3× multiplier."
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/albw-heartpieces/heart-09.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Merge",
-          "Power Glove"
-        ],
-        "conditionText": "Merge, Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "From just outside the Tower of Hera, travel to the southwest. You'll see what appears to be a cave on the lower ledge to the west, but there is no other way to access it. Merge against the wall, stand just above the ledge, then exit the wall. Walk through what looks like a cave entrance to find a piece of heart to the north."
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/albw-heartpieces/heart-10.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Great Swamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Swamp",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Bombs",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just south of Link's House, there is a heart piece that is visible next to a cave, but it appears to be blocked off. Walk to the southeast and you'll see a pair of large stone pillars. Place a bomb between the pillars to reveal a cave. Make your way through this straightforward cave and head outside to find the piece of heart."
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/albw-heartpieces/heart-11.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "South of Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eastern_Palace_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Merge",
-          "Bombs"
-        ],
-        "conditionText": "Merge, Bombs",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just south of the Eastern Palace, there is a cracked wall that can be blown up. The wall can be reached by merging into a wall on the level just below and then walking to the east side of the Eastern Palace. Alternatively, this area is easily accessible after acquiring the Power Glove. Blast open the cracked boulder and merge along the wall to reach the piece of heart."
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/albw-heartpieces/heart-12.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "South of Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Eastern_Palace_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Hammer"
-        ],
-        "conditionText": "Hammer",
-        "world": "hyrule",
-        "category": null,
-        "description": "From the Eastern Palace, walk one screen to the south. At the southeast corner of this region you'll find a piece of heart that is surrounded by a bunch of stakes. Pound the stakes with the hammer and grab the heart piece."
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/albw-heartpieces/heart-13.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Power Glove",
-          "Hookshot",
-          "Hammer"
-        ],
-        "conditionText": "Power Glove, Hookshot, Hammer",
-        "world": "hyrule",
-        "category": null,
-        "description": "From just outside of the Tower of Hera, head eastward until you come to a cave with a sign pointing you in the direction of Rosso's Ore Mine. Enter this cave and fall down a series of moving platforms until you reach a large central platform with a pair of Lynels. Merge along the western wall and land on the moving platform. Use the hammer to smash a series of spring pads, while timing the jumps. After a series of platforms you'll come to a large pillar that has a piece of heart on it."
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/albw-heartpieces/heart-14.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Hyrule Field",
-        "locationUrl": null,
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Make your way to the far southeast corner of Hyrule and head north from there. On a higher ledge you will find a Racing Bro. He challenges you to play Hyrule Hotfoot for 20 Rupees. Link will need to run to the north end of Hyrule, right near Rosso's house. Link is not able to use the Bell during this mini-game. The first time Link plays, he has to reach the goal and the other Racing Bro in 75 seconds. This is possible to do without the Pegasus Boots, but it is rather difficult. The reward is 100 Rupees. The second time, Link must reach the goal in 65 seconds. This time he has to use the Pegasus Boots, and if he makes it successfully, he can earn a Piece of Heart. Both races can be more easily completed by entering Lorule as the race begins, fast-traveling to Skull Woods, and then re-entering Hyrule."
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/albw-heartpieces/heart-15.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Kakariko_Village_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "There is a locked house in Kakariko Village that Link cannot enter from Hyrule. After entering Lorule for the first time, head to Thieves' Town and the corresponding house is not there. However, there is a Fissure that leads back to Hyrule. Go through the crack and you'll appear inside the locked house within Kakariko Village. The Stylish Woman will blow you a kiss, giving you a heart piece."
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/albw-heartpieces/heart-16.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "South of Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Skull_Woods_(Location)",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Directly south of Skull Woods, make your way to the house that corresponds to Sahasrahla's in Hyrule. Merge along the wall and travel to the south end of the house to find the heart piece."
+        "id": 16
       },
       {
-        "id": 17,
-        "image": "/hearts/albw-heartpieces/heart-17.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Lorule Field",
-        "locationUrl": null,
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "In the area just east of Skull Woods and west of Death Mountain, a piece of heart can be found on top of the roof of a crumbling building. This corresponds to Rosso's house in Hyrule. Travel to the southeast and climb the ladder on the next screen. Lift up the cucco and make your way to the far north part of this higher ledge. Leap off the ledge and try to fly so that you land right on top of the piece of heart. Although it seems you can land on the roof, its steep slant will send you dropping to the ground."
+        "id": 17
       },
       {
-        "id": 18,
-        "image": "/hearts/albw-heartpieces/heart-18.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Fortune's Choice Thieves' Town",
-        "locationUrl": null,
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "lorule",
-        "category": null,
-        "description": "At the east part of Thieves' Town, there is a treasure chest game. Pay the Fortune's Choice Guy 200 Rupees to play and you can open up three treasure chests. One of the treasure chests contains a piece of heart. You may need to play multiple times, and it can be quite costly."
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/albw-heartpieces/heart-19.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "South of Thieves' Town",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Thieves%27_Town",
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "lorule",
-        "category": null,
-        "description": "Play the Rupee Rush game in Lorule and collect at least 150 Rupees, while finishing the game with less than 3 seconds remaining."
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/albw-heartpieces/heart-20.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Southeast of Thieves' Town",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Thieves%27_Town",
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "lorule",
-        "category": null,
-        "description": "Play the Octoball Derby game and score at least 100 points."
+        "id": 20
       },
       {
-        "id": 21,
-        "image": "/hearts/albw-heartpieces/heart-21.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Graveyard",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Graveyard_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Bombs",
-          "Merge"
-        ],
-        "conditionText": "Bombs, Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Enter Lorule through the Fissure that is in the Sanctuary. Just north of the Graveyard in Lorule, there is another fissure on the higher ledge. Return to Hyrule and enter the cave to find the heart piece."
+        "id": 21
       },
       {
-        "id": 22,
-        "image": "/hearts/albw-heartpieces/heart-22.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Outside Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Dark_Palace_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "While going through the maze just outside of the Dark Palace, there is a piece of heart that can be reached on a higher ledge where the guards are patrolling. You can sneak by the guards to collect the heart piece. Alternatively, the guards will disappear after completing the Dark Palace, making it significantly easier to acquire the piece of heart."
+        "id": 22
       },
       {
-        "id": 23,
-        "image": "/hearts/albw-heartpieces/heart-23.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "East of Swamp Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Swamp_Palace_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Bomb Flower"
-        ],
-        "conditionText": "Bomb Flower",
-        "world": "lorule",
-        "category": null,
-        "description": "Grab a bomb flower from the bomb flower shop and lead it just east of the Swamp Palace. Blow up the large boulder found here, and enter the cave to get the heart piece, along with 400 Rupees."
+        "id": 23
       },
       {
-        "id": 24,
-        "image": "/hearts/albw-heartpieces/heart-24.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Death_Mountain",
-        "conditions": [
-          "Merge",
-          "Tornado Rod"
-        ],
-        "conditionText": "Merge, Tornado Rod",
-        "world": "lorule",
-        "category": null,
-        "description": "Just east of the Tower of Hera, there is a piece of heart that can be seen on an unreachable spire. Follow the pathway to reach Rosso's Ore Mine, and then access Lorule through the fissure in the wall. Now in Lorule, enter the cave along the right side that leads to the Ice Ruins. Follow the platforms until you reach the large platform with the giant ice gargoyle. You can travel northward to make your way to the Ice Ruins, but instead, travel to the west using the nearby platform. You will need to use the Tornado Rod to reach the higher platform. Continue to the next stationary platform and take the northern route. You'll reach a few platforms that move at the same time. Wait until one has moved northward, and then use the Tornado to launch yourself in the air; you'll land on the next platform as it moves southward. Continue doing this and then exit the cave at the end of the pathway. Merge onto the pillar to renter Hyrule where you will find the piece of heart."
+        "id": 24
       },
       {
-        "id": 25,
-        "image": "/hearts/albw-heartpieces/heart-25.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Treacherous Tower",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Treacherous_Tower",
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "lorule",
-        "category": null,
-        "description": "Located in Lorule, corresponding to the location of the Tower of Hera, is the Treacherous Tower. There are three difficulty levels, each unlocked by completing the preceding one. Completing the game on the intermediate level will earn the piece of heart."
+        "id": 25
       },
       {
-        "id": 26,
-        "image": "/hearts/albw-heartpieces/heart-26.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Turtle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Turtle_Rock_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Ice Rod"
-        ],
-        "conditionText": "Ice Rod",
-        "world": "lorule",
-        "category": null,
-        "description": "While inside of Turtle Rock on the first floor, go through the door at the southwest portion of the large chamber. Use the see-saw to get to the higher platform and step into the warp tile. Step into a second warp tile to reach a lava-filled room. Use the Ice Rod to create platforms, and navigate your way to the exit. Back outside, you'll find yourself right at a piece of heart."
+        "id": 26
       },
       {
-        "id": 27,
-        "image": "/hearts/albw-heartpieces/heart-27.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Desert Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Desert_Palace_(A_Link_Between_Worlds)",
-        "conditions": [
-          "Bombs",
-          "Merge",
-          "Sand Rod"
-        ],
-        "conditionText": "Bombs, Merge, Sand Rod",
-        "world": "lorule",
-        "category": null,
-        "description": "In Hyrule, make your way to the north end of the desert and climb the staircase that is accessible. Use the sand rod to create a pathway heading eastward to the platform. You can either time a bomb throw or make a path against the wall with the sand rod and lay a bomb, blowing up before the sand falls, so that you can crack the boulder that is hiding a Fissure along the northern wall. Merge into the wall and travel into Lorule to find the heart piece."
+        "id": 27
       },
       {
-        "id": 28,
-        "image": "/hearts/albw-heartpieces/heart-28.png",
-        "imageWidth": 400,
-        "imageHeight": 240,
-        "location": "Next to Blacksmith's House",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Blacksmith%27s_House_(Hyrule)",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Lift the large rock in front of the Blacksmith's House in Hyrule to find a cave that holds the heart piece."
+        "id": 28
       }
-    ],
-    "worlds": {
-      "hyrule": "Hyrule",
-      "lorule": "Lorule"
-    }
+    ]
   },
   {
     "id": "albw-maiamai",
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
     "title": "A Link Between Worlds — Maiamai",
     "titleLogo": "/titles/albw.webp",
     "navIcon": "/icons/albw.png",
     "collectionIcon": "/icons/maiamai.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "albw",
-    "gameTitle": "A Link Between Worlds",
+    "worlds": {
+      "hyrule": "Hyrule",
+      "lorule": "Lorule"
+    },
     "labels": {
       "item": "Maiamai",
       "itemPlural": "Maiamai",
@@ -14523,1506 +3500,317 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/albw-maiamai/maimai-001.png",
-        "imageWidth": 706,
-        "imageHeight": 240,
-        "location": "Lake Hylia (Southeast Hyrule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just outside the Mother Maiamai cave. As is the case with several Maiamai, you must merge on the wall and then return to normal once the creature is on top of your painting."
-      },
-      {
-        "id": 2,
-        "image": "/hearts/albw-maiamai/maimai-002.png",
-        "imageWidth": 706,
-        "imageHeight": 240,
-        "location": "Lake Hylia (Southeast Hyrule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just south of the House of Gales. Dive down in the middle of the shallow ring to get it."
-      },
-      {
-        "id": 3,
-        "image": "/hearts/albw-maiamai/maimai-003.png",
-        "imageWidth": 706,
-        "imageHeight": 240,
-        "location": "Lake Hylia (Southeast Hyrule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Southeast of the House of Gales."
-      },
-      {
-        "id": 4,
-        "image": "/hearts/albw-maiamai/maimai-004.png",
-        "imageWidth": 706,
-        "imageHeight": 240,
-        "location": "Lake Hylia (Southeast Hyrule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
-        "conditions": [
-          "Tornado Rod"
-        ],
-        "conditionText": "Tornado Rod",
-        "world": "hyrule",
-        "category": null,
-        "description": "On the island of the House of Gales. Self explanatory; use the Tornado Rod near the tile to reveal a Maiamai."
-      },
-      {
-        "id": 5,
-        "image": "/hearts/albw-maiamai/maimai-005.png",
-        "imageWidth": 706,
-        "imageHeight": 240,
-        "location": "Lake Hylia (Southeast Hyrule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lake_Hylia_%28Southeast_Hyrule%29",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the east end of the map. Stand near the Racing Bro and merge along the eastern wall. Walk southward and lift the large rock with the Titan's Mitt."
-      },
-      {
-        "id": 6,
-        "image": "/hearts/albw-maiamai/maimai-006.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Located on the backside of Link's House."
-      },
-      {
-        "id": 7,
-        "image": "/hearts/albw-maiamai/maimai-007.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just outside the Castle grounds to the west there is a large tree. Dash into it with the Pegasus Boots to knock down the Maiamai."
-      },
-      {
-        "id": 8,
-        "image": "/hearts/albw-maiamai/maimai-008.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "In the area located west of Hyrule Castle and north of the Blacksmith's House, there are a ton of large trees. One of them in center part of the area has a Maiamai on top of it."
-      },
-      {
-        "id": 9,
-        "image": "/hearts/albw-maiamai/maimai-009.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Tornado Rod"
-        ],
-        "conditionText": "Tornado Rod",
-        "world": "hyrule",
-        "category": null,
-        "description": "Located just west of the Blacksmith's House there is a batch of tiles on the ground. Use the Tornado Rod to lift them up to reveal the Maiamai."
-      },
-      {
-        "id": 10,
-        "image": "/hearts/albw-maiamai/maimai-010.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Tornado Rod"
-        ],
-        "conditionText": "Tornado Rod",
-        "world": "hyrule",
-        "category": null,
-        "description": "Northwest of Link's House on the way to the Blacksmith's House you will find more tiles. Use the Tornado Rod to lift them up to find the Maiamai."
-      },
-      {
-        "id": 11,
-        "image": "/hearts/albw-maiamai/maimai-011.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "One screen west of Link's House, a Maiamai can be heard on top of a tree. Dash into it with the Pegasus Boots to knock it down."
-      },
-      {
-        "id": 12,
-        "image": "/hearts/albw-maiamai/maimai-012.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "The Maiamai is found directly south of the Blacksmith's House in Gulley's Woods. At the north part of this area, dash into the large tree to knock down the Maiamai."
-      },
-      {
-        "id": 13,
-        "image": "/hearts/albw-maiamai/maimai-013.png",
-        "imageWidth": 594,
-        "imageHeight": 240,
-        "location": "Central Hyrule",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Central_Hyrule",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just south of Gulley's Woods, use the Fissure to enter Lorule. Drop down to the left and use the Fissure to re-enter Hyrule. The Maiamai can be found underneath the large rock."
-      },
-      {
-        "id": 14,
-        "image": "/hearts/albw-maiamai/maimai-014.png",
-        "imageWidth": 569,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
-        "conditions": [],
-        "conditionText": "",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the northeast part of town, there are a pair of small bushes. Slash at them to reveal the Maiamai."
-      },
-      {
-        "id": 15,
-        "image": "/hearts/albw-maiamai/maimai-015.png",
-        "imageWidth": 569,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the northeast part of town there is a building with a purple roof that has a small rock on top of it. Grab one of the nearby Cuccos and walk over to the higher area near Sahasrahla's house. Float over to the purple building and lift the rock to get the Maiamai."
-      },
-      {
-        "id": 16,
-        "image": "/hearts/albw-maiamai/maimai-016.png",
-        "imageWidth": 569,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just east of the Cucco Rush mini-game there is a tree between the fencing. Dash into it with the Pegasus Boots to get the Maiamai."
-      },
-      {
-        "id": 17,
-        "image": "/hearts/albw-maiamai/maimai-017.png",
-        "imageWidth": 569,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
-        "conditions": [
-          "Rupees"
-        ],
-        "conditionText": "Rupees",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found while playing the Rupee Rush mini-game, the Maiamai is located along the southern wall."
-      },
-      {
-        "id": 18,
-        "image": "/hearts/albw-maiamai/maimai-018.png",
-        "imageWidth": 569,
-        "imageHeight": 240,
-        "location": "Kakariko Village",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Kakariko_Village",
-        "conditions": [
-          "Sand Rod"
-        ],
-        "conditionText": "Sand Rod",
-        "world": "hyrule",
-        "category": null,
-        "description": "Enter the Cucco lady's house at the southwest part of town and then leave through the northern exit. Outside, use the Sand Rod by the patch of dirt to find the Maiamai."
-      },
-      {
-        "id": 19,
-        "image": "/hearts/albw-maiamai/maimai-019.png",
-        "imageWidth": 650,
-        "imageHeight": 240,
-        "location": "Great Swamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Great_Swamp",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Directly south of Link's House or Ravio's Shop there are a series of stone pillars. One of them is surrounded by water and has a Maiamai on top. Dash into it with the Pegasus Boots to knock it down."
-      },
-      {
-        "id": 20,
-        "image": "/hearts/albw-maiamai/maimai-020.png",
-        "imageWidth": 650,
-        "imageHeight": 240,
-        "location": "Great Swamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Great_Swamp",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found in the water, just east of the ruins at the south end of the Great Swamp."
-      },
-      {
-        "id": 21,
-        "image": "/hearts/albw-maiamai/maimai-021.png",
-        "imageWidth": 650,
-        "imageHeight": 240,
-        "location": "Great Swamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Great_Swamp",
-        "conditions": [
-          "Bombs"
-        ],
-        "conditionText": "Bombs",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the southeast corner of the Great Swamp, there are two stone pillars. Place a bomb in between them to blow open a hole. Inside the cave head north to find a fairy fountain where a Maiamai resides."
-      },
-      {
-        "id": 22,
-        "image": "/hearts/albw-maiamai/maimai-022.png",
-        "imageWidth": 607,
-        "imageHeight": 240,
-        "location": "Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just north of the bridge, there is an area with a series of rocks and enemy Octoroks. On the right there is a Maiamai on top of the pillar. Knock it down with the Pegasus Boots."
-      },
-      {
-        "id": 23,
-        "image": "/hearts/albw-maiamai/maimai-023.png",
-        "imageWidth": 607,
-        "imageHeight": 240,
-        "location": "Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Just east of the bridge, there is a Maiamai in the water. The river can only be reached by Lake Hylia, located near the House of Gales."
-      },
-      {
-        "id": 24,
-        "image": "/hearts/albw-maiamai/maimai-024.png",
-        "imageWidth": 607,
-        "imageHeight": 240,
-        "location": "Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "One screen east of the bridge, there is a series of large green trees. The one on the right holds the Maiamai. Dash into it the same as the other tree-loving Maiamai."
-      },
-      {
-        "id": 25,
-        "image": "/hearts/albw-maiamai/maimai-025.png",
-        "imageWidth": 607,
-        "imageHeight": 240,
-        "location": "Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "This Maiamai is in the center of the Eastern Ruins, just east of the pillars with the Bow and Arrow symbols. Merge along the wall to reach the Maiamai."
-      },
-      {
-        "id": 26,
-        "image": "/hearts/albw-maiamai/maimai-026.png",
-        "imageWidth": 607,
-        "imageHeight": 240,
-        "location": "Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Within the Eastern Ruins, there is a large brown tree at the south-central portion of the map. Dash into it with the Pegasus Boots to knock it down."
-      },
-      {
-        "id": 27,
-        "image": "/hearts/albw-maiamai/maimai-027.png",
-        "imageWidth": 607,
-        "imageHeight": 240,
-        "location": "Eastern Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Eastern_Palace",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "hyrule",
-        "category": null,
-        "description": "In the area one screen directly south of the Eastern Palace, there is a large rock on the higher ledge to the south. Stand on the higher platform to the north and merge along the wall. Walk to the left side and then to the south side of the screen. Lift the rock to find the Maiamai."
-      },
-      {
-        "id": 28,
-        "image": "/hearts/albw-maiamai/maimai-028.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found on the Fortune Teller's tent, just north of Kakariko Village."
-      },
-      {
-        "id": 29,
-        "image": "/hearts/albw-maiamai/maimai-029.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "One screen east of the Fortune Teller, there is a small pond with a Maiamai hiding at the bottom."
-      },
-      {
-        "id": 30,
-        "image": "/hearts/albw-maiamai/maimai-030.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found on the same screen as Rosso's House, the Maiamai can be seen along the right wall."
-      },
-      {
-        "id": 31,
-        "image": "/hearts/albw-maiamai/maimai-031.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "Enter the Lost Woods from the northeast entrance. Just to the south there are two small boulders and a Maiamai can be found underneath one of them."
-      },
-      {
-        "id": 32,
-        "image": "/hearts/albw-maiamai/maimai-032.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": "hyrule",
-        "category": null,
-        "description": "There are three small bushes at the northwest corner of the woods, just before you enter the pathway that leads to the Master Sword. The Maiamai can be found underneath."
-      },
-      {
-        "id": 33,
-        "image": "/hearts/albw-maiamai/maimai-033.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "hyrule",
-        "category": null,
-        "description": "Enter the Lost Woods from just near the Fortune Teller's Tent and you'll see a Maiamai on top of a tree. Dash into it with the Pegasus Boots."
-      },
-      {
-        "id": 34,
-        "image": "/hearts/albw-maiamai/maimai-034.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Hammer or Titan's Mitt"
-        ],
-        "conditionText": "Hammer or Titan's Mitt",
-        "world": "hyrule",
-        "category": null,
-        "description": "There are two entrance to the Lost Woods from Kakariko Village. The entrance on the right has a small boulder that can be reached by pounding the stakes to the north with a Hammer, or by lifting the large boulder with the Titan's Mitt."
-      },
-      {
-        "id": 35,
-        "image": "/hearts/albw-maiamai/maimai-035.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Lost Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Lost_Woods",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "hyrule",
-        "category": null,
-        "description": "Enter the cave as if you were first heading to Death Mountain. Inside, lift the large boulder that is straight ahead with the Titan's Mitt and exit the cave. The Maiamai can be found right against the wall."
-      },
-      {
-        "id": 36,
-        "image": "/hearts/albw-maiamai/maimai-036.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Located just southwest of the Sanctuary along the wall."
-      },
-      {
-        "id": 37,
-        "image": "/hearts/albw-maiamai/maimai-037.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "One screen west of the Witch's Hut, a Maiamai can be found along the northern wall. Jump into the water and climb the nearby ladder to reach it."
-      },
-      {
-        "id": 38,
-        "image": "/hearts/albw-maiamai/maimai-038.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found under the water near the bridge just southwest of the Witch's House."
-      },
-      {
-        "id": 39,
-        "image": "/hearts/albw-maiamai/maimai-039.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found inside of the Witch's Hut, located on the western wall."
-      },
-      {
-        "id": 40,
-        "image": "/hearts/albw-maiamai/maimai-040.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "One screen east of the Witch's Hut, the Maiamai can be found higher up along the southern wall."
-      },
-      {
-        "id": 41,
-        "image": "/hearts/albw-maiamai/maimai-041.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "hyrule",
-        "category": null,
-        "description": "Found in the water near Zora's Domain, just south of where Link meets with Queen Oren."
-      },
-      {
-        "id": 42,
-        "image": "/hearts/albw-maiamai/maimai-042.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Sanctuary, Graveyard, Witch's House, Zora's Domain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Sanctuary%2C_Graveyard%2C_Witch%27s_House%2C_Zora%27s_Domain",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "Located just north of the Graveyard on the higher ledge next to the Fissure. First enter Lorule using the Fissure that is inside the Sanctuary. Then use the fissure that is just north of the Graveyard to get back to Hyrule. Merge against the wall to reach the Maiamai."
-      },
-      {
-        "id": 43,
-        "image": "/hearts/albw-maiamai/maimai-043.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "From the Weather Vane found on Death Mountain, walk to the southeast to see a series of large rocks as well as a smaller rock. The Maiamai can be found underneath the smaller rock."
-      },
-      {
-        "id": 44,
-        "image": "/hearts/albw-maiamai/maimai-044.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "In the first cave where the boulders are rolling down towards Link there are two exits. The further exit to the west can be reached by breaking the rolling boulders or merging into the wall to avoid them. Exit the cave and merge along the wall to the right to find the Maiamai."
-      },
-      {
-        "id": 45,
-        "image": "/hearts/albw-maiamai/maimai-045.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the far northeast corner of the mountain there is a Treasure Hunter cave. The Maiamai can be found on the wall to the right."
-      },
-      {
-        "id": 46,
-        "image": "/hearts/albw-maiamai/maimai-046.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "East of the Tower of Hera, enter the cave that leads to Rosso's Ore Mine. Take the moving platforms until you reach the ledge with the two Lynels. Merge along the southern wall and take the platform until you reach two more platforms. Take the path on the right and exit the cave. the Maiamai is underneath the rock."
-      },
-      {
-        "id": 47,
-        "image": "/hearts/albw-maiamai/maimai-047.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain",
-        "conditions": [
-          "Power Glove"
-        ],
-        "conditionText": "Power Glove",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the west side of Rosso's Ore Mine there is a broken bridge. You can Hookshot across it, or take the narrow ledges to the south to reach the other side. Lift one of the small rocks above to find the Maiamai."
-      },
-      {
-        "id": 48,
-        "image": "/hearts/albw-maiamai/maimai-048.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Desert Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Desert_Palace",
-        "conditions": [
-          "Sand Rod"
-        ],
-        "conditionText": "Sand Rod",
-        "world": "hyrule",
-        "category": null,
-        "description": "At the northern part of the desert, just south of the Fissure on the wall. The Maiamai is located underneath the sand and you'll need to use the Sand Rod to bring it to the surface."
-      },
-      {
-        "id": 49,
-        "image": "/hearts/albw-maiamai/maimai-049.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Desert Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Desert_Palace",
-        "conditions": [
-          "Sand Rod"
-        ],
-        "conditionText": "Sand Rod",
-        "world": "hyrule",
-        "category": null,
-        "description": "Directly south of the Weather Vane, there is a Maiamai burrowed underneath the sand. Use the Sand Rod to bring it up to the surface."
-      },
-      {
-        "id": 50,
-        "image": "/hearts/albw-maiamai/maimai-050.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Desert Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Desert_Palace",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "hyrule",
-        "category": null,
-        "description": "The Maiamai is located outside of the actual Desert, just to the east, more towards the Great Swamp. It is accessible only from the Swamp and can be found underneath one of the large rocks."
-      },
-      {
-        "id": 51,
-        "image": "/hearts/albw-maiamai/maimai-051.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Just outside the Blacksmith's House on the left wall. Merge onto the right wall and walk around the building until you get to left wall."
-      },
-      {
-        "id": 52,
-        "image": "/hearts/albw-maiamai/maimai-052.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "From the Blacksmith's House, walk one screen left to enter Thieves' Town. The first tree can be dashed into using the Pegasus Boots, revealing the Maiamai."
-      },
-      {
-        "id": 53,
-        "image": "/hearts/albw-maiamai/maimai-053.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "At the southwest part of Thieves' Town, there is a building in ruins with the Maiamai attached to it."
-      },
-      {
-        "id": 54,
-        "image": "/hearts/albw-maiamai/maimai-054.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "Just south of Thieves' Town, you'll see the Big Bomb Flower. Rent the bomb to be given access and then slash the patch of grass just north of the actual bomb flower."
-      },
-      {
-        "id": 55,
-        "image": "/hearts/albw-maiamai/maimai-055.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge",
-          "Rupees"
-        ],
-        "conditionText": "Merge, Rupees",
-        "world": "lorule",
-        "category": null,
-        "description": "The Rupee Rush game is just west of the Bomb Flower shop. Play the game and you'll find the Maiamai attached to the northernmost wall on the left side."
-      },
-      {
-        "id": 56,
-        "image": "/hearts/albw-maiamai/maimai-056.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "Found at the Octoball Derby mini-game. Just to the west of Links there is a trio of skulls and the Maiamai is underneath."
-      },
-      {
-        "id": 57,
-        "image": "/hearts/albw-maiamai/maimai-057.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "One screen south of the Octoball Derby mini-game, step through the Fissure in the wall to get back to Hyrule. Just east of this fissure you will find another fissure. Step through that one to get back to Lorule, now on a higher platform. Walk along the wall heading westward to find the Maiamai."
-      },
-      {
-        "id": 58,
-        "image": "/hearts/albw-maiamai/maimai-058.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Make your way to the Vacant House, which corresponds to Link's House or Ravio's Shop in Hyrule. Just northwest of house, there is a Maiamai attached to the wall."
-      },
-      {
-        "id": 59,
-        "image": "/hearts/albw-maiamai/maimai-059.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Make your way to Lorule Castle in the center of Lorule. Just outside of the castle wall to the southeast there is a Maiamai attached to the wall."
-      },
-      {
-        "id": 60,
-        "image": "/hearts/albw-maiamai/maimai-060.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "Just southeast of Lorule Castle, there is a large tree that holds a Maiamai. Dash into it with the Pegasus Boots to get the Maiamai to drop down."
-      },
-      {
-        "id": 61,
-        "image": "/hearts/albw-maiamai/maimai-061.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Just south of the Vacant House is the area known as the Swamp of Evil. This area surrounds the Swamp Palace and there is a Maiamai at the northeast corner of the swamp."
-      },
-      {
-        "id": 62,
-        "image": "/hearts/albw-maiamai/maimai-062.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "At the eastern portion of the Swamp of Evil, there is a Maiamai sitting on top of a pillar. Use the Pegasus to dash into it and grab the Maiamai."
-      },
-      {
-        "id": 63,
-        "image": "/hearts/albw-maiamai/maimai-063.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "lorule",
-        "category": null,
-        "description": "At the northwest part of the Swamp of Evil, there are a series of small rocks within a pond. Dive underwater to grab the Maiamai."
-      },
-      {
-        "id": 64,
-        "image": "/hearts/albw-maiamai/maimai-064.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Walk north from the Blacksmith's House and you'll encounter the Lorule Fortune Teller. There's a large boulder just to the left of this building with a Maiamai underneath."
-      },
-      {
-        "id": 65,
-        "image": "/hearts/albw-maiamai/maimai-065.png",
-        "imageWidth": 643,
-        "imageHeight": 240,
-        "location": "Thieves' Town, Lorule Castle, Swamp of Evil",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Thieves%27_Town%2C_Lorule_Castle%2C_Swamp_of_Evil",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Make your way one screen west of the Vacant House. There is a large rock that can be lifted using the Titan's Mitt. This Maiamai is underneath."
-      },
-      {
-        "id": 66,
-        "image": "/hearts/albw-maiamai/maimai-066.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Graveyard (Lorule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Graveyard_%28Lorule%29",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Just north of the Graveyard, the Maiamai can be found against the wall."
-      },
-      {
-        "id": 67,
-        "image": "/hearts/albw-maiamai/maimai-067.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Graveyard (Lorule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Graveyard_%28Lorule%29",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "Southeast of the Graveyard, there is a Maiamai hiding in a tree. Dash into it with the Pegasus Boots to get it down."
-      },
-      {
-        "id": 68,
-        "image": "/hearts/albw-maiamai/maimai-068.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Graveyard (Lorule)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Graveyard_%28Lorule%29",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Just west of the cave that corresponds to the Sanctuary in Hyrule, there is a large rock. Use the Titan's Mitt to lift it up and get the Maiamai."
-      },
-      {
-        "id": 69,
-        "image": "/hearts/albw-maiamai/maimai-069.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Misery Mire",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Misery_Mire",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Just north of the Weather Vane, the Maiamai can be found along the wall."
-      },
-      {
-        "id": 70,
-        "image": "/hearts/albw-maiamai/maimai-070.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Misery Mire",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Misery_Mire",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "lorule",
-        "category": null,
-        "description": "The Maiamai is found in the water at the southwest corner of Misery Mire."
-      },
-      {
-        "id": 71,
-        "image": "/hearts/albw-maiamai/maimai-071.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Misery Mire",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Misery_Mire",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Located east of the swamp, Link will find a pair of large rocks. Lift the lower rock to get the Maiamai."
-      },
-      {
-        "id": 72,
-        "image": "/hearts/albw-maiamai/maimai-072.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Found in the Dark Ruins maze directly west of the Dark Palace entrance."
-      },
-      {
-        "id": 73,
-        "image": "/hearts/albw-maiamai/maimai-073.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Found at the far southwest portion of the maze in the Dark Ruins."
-      },
-      {
-        "id": 74,
-        "image": "/hearts/albw-maiamai/maimai-074.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Located in the large area south of the Dark Palace. Stand on the higher ledge to the north and merge onto the wall. Walk along the northern wall and the western wall to reach the higher ledge to the south. Merge onto the wall to knock down the Maiamai."
-      },
-      {
-        "id": 75,
-        "image": "/hearts/albw-maiamai/maimai-075.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "Exit the Dark Palace grounds to the southwest and you'll find a series of five trees. Dash into the one on the far left to knock down the Maiamai."
-      },
-      {
-        "id": 76,
-        "image": "/hearts/albw-maiamai/maimai-076.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "Just where the bridge was located in Hyrule, you'll find a large tree to the northwest. Dash into it with the Pegasus Boots to get the Maiamai."
-      },
-      {
-        "id": 77,
-        "image": "/hearts/albw-maiamai/maimai-077.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "In the area that is directly east of Lorule Castle, there is a series of large rocks. Towards the right is a rock holding a Maiamai that can be brought down by dashing into it."
-      },
-      {
-        "id": 78,
-        "image": "/hearts/albw-maiamai/maimai-078.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "lorule",
-        "category": null,
-        "description": "Jump into the water one screen west of where the Witch's Hut was in Hyrule. There is a waterfall to the north and the Maiamai is located right next to it."
-      },
-      {
-        "id": 79,
-        "image": "/hearts/albw-maiamai/maimai-079.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Use the Fissure south of Zora's Domain to enter Lorule. There is a Maiamai underneath the grass on the higher ledge, but you'll need to climb the western wall and merge against it in order to reach the patch of grass."
-      },
-      {
-        "id": 80,
-        "image": "/hearts/albw-maiamai/maimai-080.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "lorule",
-        "category": null,
-        "description": "In Ku's Domain, just outside of where the Queen Zora's waterfall was located in Hyrule. The Maiamai is found underwater so dive down to grab it."
-      },
-      {
-        "id": 81,
-        "image": "/hearts/albw-maiamai/maimai-081.png",
-        "imageWidth": 550,
-        "imageHeight": 240,
-        "location": "Dark Palace",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Dark_Palace",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "lorule",
-        "category": null,
-        "description": "Found just northeast of where the Witch's Hut is in Hyrule, jump into the water and dive down to get the Maiamai."
-      },
-      {
-        "id": 82,
-        "image": "/hearts/albw-maiamai/maimai-082.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "The Maiamai is located outside of the Skull Woods area, located at the southeast corner of this region. There is a lower area that is accessible by ladder and the Maiamai is against the eastern wall."
-      },
-      {
-        "id": 83,
-        "image": "/hearts/albw-maiamai/maimai-083.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Located just south of the woods, corresponding to the location of the Fortune Teller in Hyrule. The Maiamai is located on the wall near the three skulls."
-      },
-      {
-        "id": 84,
-        "image": "/hearts/albw-maiamai/maimai-084.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Located at what would be the north end of Kakariko Village in Hyrule, corresponding to Sahasrahla's Cottage in Hyrule. It is along the western wall of the lone building."
-      },
-      {
-        "id": 85,
-        "image": "/hearts/albw-maiamai/maimai-085.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "Enter the Skull Woods from the westernmost entrance. Follow the pathway until you see two squares of tall grass. Slash at the grass to find the Maiamai."
-      },
-      {
-        "id": 86,
-        "image": "/hearts/albw-maiamai/maimai-086.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "Enter the Skull Woods from the northeast entrance and walk directly westward. At the northwest corner of the woods there is a circle of grass with a skull that contains the Maiamai."
-      },
-      {
-        "id": 87,
-        "image": "/hearts/albw-maiamai/maimai-087.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [
-          "Pegasus Boots"
-        ],
-        "conditionText": "Pegasus Boots",
-        "world": "lorule",
-        "category": null,
-        "description": "At the northeast corner of the region, there is a bush just south of where Rosso's House is in Hyrule. Use the Pegasus Boots to dash into the tree and get the Maiamai."
-      },
-      {
-        "id": 88,
-        "image": "/hearts/albw-maiamai/maimai-088.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "The Maiamai is located one screen south of where Rosso's House is in Hyrule. There is a group of six trees with a bunch of bushes right in the middle. Slash at the bushes to get the heart piece."
-      },
-      {
-        "id": 89,
-        "image": "/hearts/albw-maiamai/maimai-089.png",
-        "imageWidth": 605,
-        "imageHeight": 240,
-        "location": "Skull Woods",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Skull_Woods",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "There are two entrances into the Skull Woods from what would be Kakariko Village. The entrance on the right has a large boulder that can be lifted up with the Titan's Mitt to get the Maiamai."
-      },
-      {
-        "id": 90,
-        "image": "/hearts/albw-maiamai/maimai-090.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Turtle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
-        "conditions": [
-          "Zora's Flippers"
-        ],
-        "conditionText": "Zora's Flippers",
-        "world": "lorule",
-        "category": null,
-        "description": "Found under the water just east of Turtle Rock."
-      },
-      {
-        "id": 91,
-        "image": "/hearts/albw-maiamai/maimai-091.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Turtle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Found on the large land area to the west of Turtle Rock. Walk south from the shop and the Maiamai can be seen on the wall."
-      },
-      {
-        "id": 92,
-        "image": "/hearts/albw-maiamai/maimai-092.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Turtle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Found along the wall at the southeast corner of the region."
-      },
-      {
-        "id": 93,
-        "image": "/hearts/albw-maiamai/maimai-093.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Turtle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "At the northeast corner of the region, climb the ladder that leads to some Rupees. Merge along the wall and walk to the west until you reach a higher platform. The Maiamai is underneath the skull here."
-      },
-      {
-        "id": 94,
-        "image": "/hearts/albw-maiamai/maimai-094.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Turtle Rock",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Turtle_Rock",
-        "conditions": [
-          "Titan's Mitt"
-        ],
-        "conditionText": "Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Found underneath a large boulder at the southwest corner of this region."
-      },
-      {
-        "id": 95,
-        "image": "/hearts/albw-maiamai/maimai-095.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "The Maiamai is located in the same area when you first enter Death Mountain in Lorule. Near where Rosso's Ore Mine is located in Hyrule, the Maiamai is at the southeastern corner of the region. Merge along the wall on the higher ledge to reach the Maiamai."
-      },
-      {
-        "id": 96,
-        "image": "/hearts/albw-maiamai/maimai-096.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "When you are scaling the inner-mountain on your way to the Ice Ruins, you'll come across a large platform with a giant Ice Gargoyle. Take the path that heads south and exit the cave. The Maiamai can be found underneath the skull."
-      },
-      {
-        "id": 97,
-        "image": "/hearts/albw-maiamai/maimai-097.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
-        "conditions": [
-          "Merge"
-        ],
-        "conditionText": "Merge",
-        "world": "lorule",
-        "category": null,
-        "description": "Just outside of the Ice Ruins, the Maiamai can be found on the wall to the north."
-      },
-      {
-        "id": 98,
-        "image": "/hearts/albw-maiamai/maimai-098.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
-        "conditions": [],
-        "conditionText": "",
-        "world": "lorule",
-        "category": null,
-        "description": "Southwest of the Treacherous Tower, there is a small ledge with a skull on it next to the very large ladder. Link can leap off the higher ledge to reach this smaller ledge, or he can reach this area from the Fissure. The Maiamai can be found underneath the skull."
-      },
-      {
-        "id": 99,
-        "image": "/hearts/albw-maiamai/maimai-099.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
-        "conditions": [
-          "Hookshot",
-          "Titan's Mitt"
-        ],
-        "conditionText": "Hookshot, Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "In Hyrule, use the Fissure near Rosso's Ore Mine to enter Lorule. There is a broken bridge just to the west. Hookshot across the bridge and lift the large boulder to get the Maiamai."
-      },
-      {
-        "id": 100,
-        "image": "/hearts/albw-maiamai/maimai-100.png",
-        "imageWidth": 708,
-        "imageHeight": 240,
-        "location": "Death Mountain",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Maiamai_Locations#Death_Mountain_2",
-        "conditions": [
-          "Hammer",
-          "Titan's Mitt"
-        ],
-        "conditionText": "Hammer, Titan's Mitt",
-        "world": "lorule",
-        "category": null,
-        "description": "Directly west of the Treacherous Tower there are a few stakes that can be pounded with the hammer. Further west, there is a large boulder hiding the Maiamai underneath."
+        "id": 1
+      },
+      {
+        "id": 2
+      },
+      {
+        "id": 3
+      },
+      {
+        "id": 4
+      },
+      {
+        "id": 5
+      },
+      {
+        "id": 6
+      },
+      {
+        "id": 7
+      },
+      {
+        "id": 8
+      },
+      {
+        "id": 9
+      },
+      {
+        "id": 10
+      },
+      {
+        "id": 11
+      },
+      {
+        "id": 12
+      },
+      {
+        "id": 13
+      },
+      {
+        "id": 14
+      },
+      {
+        "id": 15
+      },
+      {
+        "id": 16
+      },
+      {
+        "id": 17
+      },
+      {
+        "id": 18
+      },
+      {
+        "id": 19
+      },
+      {
+        "id": 20
+      },
+      {
+        "id": 21
+      },
+      {
+        "id": 22
+      },
+      {
+        "id": 23
+      },
+      {
+        "id": 24
+      },
+      {
+        "id": 25
+      },
+      {
+        "id": 26
+      },
+      {
+        "id": 27
+      },
+      {
+        "id": 28
+      },
+      {
+        "id": 29
+      },
+      {
+        "id": 30
+      },
+      {
+        "id": 31
+      },
+      {
+        "id": 32
+      },
+      {
+        "id": 33
+      },
+      {
+        "id": 34
+      },
+      {
+        "id": 35
+      },
+      {
+        "id": 36
+      },
+      {
+        "id": 37
+      },
+      {
+        "id": 38
+      },
+      {
+        "id": 39
+      },
+      {
+        "id": 40
+      },
+      {
+        "id": 41
+      },
+      {
+        "id": 42
+      },
+      {
+        "id": 43
+      },
+      {
+        "id": 44
+      },
+      {
+        "id": 45
+      },
+      {
+        "id": 46
+      },
+      {
+        "id": 47
+      },
+      {
+        "id": 48
+      },
+      {
+        "id": 49
+      },
+      {
+        "id": 50
+      },
+      {
+        "id": 51
+      },
+      {
+        "id": 52
+      },
+      {
+        "id": 53
+      },
+      {
+        "id": 54
+      },
+      {
+        "id": 55
+      },
+      {
+        "id": 56
+      },
+      {
+        "id": 57
+      },
+      {
+        "id": 58
+      },
+      {
+        "id": 59
+      },
+      {
+        "id": 60
+      },
+      {
+        "id": 61
+      },
+      {
+        "id": 62
+      },
+      {
+        "id": 63
+      },
+      {
+        "id": 64
+      },
+      {
+        "id": 65
+      },
+      {
+        "id": 66
+      },
+      {
+        "id": 67
+      },
+      {
+        "id": 68
+      },
+      {
+        "id": 69
+      },
+      {
+        "id": 70
+      },
+      {
+        "id": 71
+      },
+      {
+        "id": 72
+      },
+      {
+        "id": 73
+      },
+      {
+        "id": 74
+      },
+      {
+        "id": 75
+      },
+      {
+        "id": 76
+      },
+      {
+        "id": 77
+      },
+      {
+        "id": 78
+      },
+      {
+        "id": 79
+      },
+      {
+        "id": 80
+      },
+      {
+        "id": 81
+      },
+      {
+        "id": 82
+      },
+      {
+        "id": 83
+      },
+      {
+        "id": 84
+      },
+      {
+        "id": 85
+      },
+      {
+        "id": 86
+      },
+      {
+        "id": 87
+      },
+      {
+        "id": 88
+      },
+      {
+        "id": 89
+      },
+      {
+        "id": 90
+      },
+      {
+        "id": 91
+      },
+      {
+        "id": 92
+      },
+      {
+        "id": 93
+      },
+      {
+        "id": 94
+      },
+      {
+        "id": 95
+      },
+      {
+        "id": 96
+      },
+      {
+        "id": 97
+      },
+      {
+        "id": 98
+      },
+      {
+        "id": 99
+      },
+      {
+        "id": 100
       }
-    ],
-    "worlds": {
-      "hyrule": "Hyrule",
-      "lorule": "Lorule"
-    }
+    ]
   },
   {
     "id": "albw-upgrades",
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
     "title": "A Link Between Worlds — Upgrades",
     "titleLogo": "/titles/albw.webp",
     "navIcon": "/icons/albw.png",
     "collectionIcon": "/icons/upgrades.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "albw",
-    "gameTitle": "A Link Between Worlds",
     "labels": {
       "item": "upgrade",
       "itemPlural": "upgrades",
@@ -16030,357 +3818,81 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/albw-upgrades/master-sword-lvl-1.png",
-        "imageWidth": 900,
-        "imageHeight": 900,
-        "location": "Master Sword Lvl 1",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
-        "conditions": [
-          "Have all 3 Pendants"
-        ],
-        "conditionText": "Have all 3 Pendants",
-        "world": null,
-        "category": null,
-        "description": "Get all three pendants, go into the Lost Woods, and follow the correct Poes. Greater Damage",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/albw-upgrades/master-sword-lvl-2-red.png",
-        "imageWidth": 900,
-        "imageHeight": 900,
-        "location": "Master Sword Lvl 2 (Red)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
-        "conditions": [
-          "2 Master Ore"
-        ],
-        "conditionText": "2 Master Ore",
-        "world": null,
-        "category": null,
-        "description": "Bring two chunks of Master Ore to the Blacksmith in Hyrule. Double Damage",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/albw-upgrades/master-sword-lvl-3-gold.png",
-        "imageWidth": 900,
-        "imageHeight": 900,
-        "location": "Master Sword Lvl 3 (Gold)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Master_Sword",
-        "conditions": [
-          "2 Master Ore"
-        ],
-        "conditionText": "2 Master Ore",
-        "world": null,
-        "category": null,
-        "description": "Bring two chunks of Master Ore to the Blacksmith in Lorule. Doubles Damage further",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/albw-upgrades/hylian-shield.png",
-        "imageWidth": 100,
-        "imageHeight": 100,
-        "location": "Hylian Shield",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Hylian_Shield",
-        "conditions": [
-          "Ice Rod"
-        ],
-        "conditionText": "Ice Rod",
-        "world": null,
-        "category": null,
-        "description": "Open a chest in Turtle Rock. Shield protects against magic attacks",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/albw-upgrades/blue-mail.png",
-        "imageWidth": 100,
-        "imageHeight": 100,
-        "location": "Blue Mail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Blue_Mail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Open a chest in the Swamp Palace. All damage taken is halved",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/albw-upgrades/red-mail.png",
-        "imageWidth": 100,
-        "imageHeight": 100,
-        "location": "Red Mail",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Red_Mail",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Open a chest in Lorule Castle. All damage taken gets halved again, decreasing the damage to 1/4 of original",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/albw-upgrades/titan-s-mitt.png",
-        "imageWidth": 100,
-        "imageHeight": 100,
-        "location": "Titan's Mitt",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Titan%27s_Mitt",
-        "conditions": [
-          "Sand Rod"
-        ],
-        "conditionText": "Sand Rod",
-        "world": null,
-        "category": null,
-        "description": "Open a chest in the Desert Palace. Pick up bigger rocks",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/albw-upgrades/nice-fire-rod.png",
-        "imageWidth": 60,
-        "imageHeight": 59,
-        "location": "Nice Fire Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Fire_Rod",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Fire Rod. Bigger, longer lasting, and more powerful fire",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/albw-upgrades/nice-ice-rod.png",
-        "imageWidth": 60,
-        "imageHeight": 54,
-        "location": "Nice Ice Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Ice_Rod",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Ice Rod. Throw 4 ice shards at once",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/albw-upgrades/nice-sand-rod.png",
-        "imageWidth": 60,
-        "imageHeight": 53,
-        "location": "Nice Sand Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Sand_Rod",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Sand Rod. Sand pillars last longer, range higher",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/albw-upgrades/nice-boomerang.png",
-        "imageWidth": 60,
-        "imageHeight": 60,
-        "location": "Nice Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Boomerang",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Boomerang. Throw up to three boomerangs at once and improved speed and range",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/albw-upgrades/nice-tornado-rod.png",
-        "imageWidth": 60,
-        "imageHeight": 52,
-        "location": "Nice Tornado Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Tornado_Rod",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Tornado Rod. Larger affected area",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/albw-upgrades/nice-hammer.png",
-        "imageWidth": 48,
-        "imageHeight": 60,
-        "location": "Nice Hammer",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Hammer",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Hammer. Doubled Damage and Range",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/albw-upgrades/nice-bow.png",
-        "imageWidth": 59,
-        "imageHeight": 60,
-        "location": "Nice Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Bow",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Bow. 3 arrows at once",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/albw-upgrades/nice-bombs.png",
-        "imageWidth": 49,
-        "imageHeight": 60,
-        "location": "Nice Bombs",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Bombs",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the bombs. Wider Range, more damage, and bigger bomb",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/albw-upgrades/nice-hookshot.png",
-        "imageWidth": 60,
-        "imageHeight": 55,
-        "location": "Nice Hookshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Nice_Hookshot",
-        "conditions": [
-          "10 Maiamais"
-        ],
-        "conditionText": "10 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring 10 Maiamais to Mother Maiamai and choose to upgrade the Hookshot. Faster shot that deals damage",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       },
       {
         "id": 17,
-        "image": "/icons/upgrades.png",
-        "imageWidth": 256,
-        "imageHeight": 256,
-        "location": "Great Spin Attack",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Great_Spin_Attack",
-        "conditions": [
-          "All 100 Maiamais"
-        ],
-        "conditionText": "All 100 Maiamais",
-        "world": null,
-        "category": null,
-        "description": "Bring all 100 Maiamais to Mother Maiamai and she will upgrade Link. Wider range spin",
-        "sprite": true,
-        "pixelated": false,
         "countSync": {
           "collection": "albw-maiamai",
           "count": 100
         }
       },
       {
-        "id": 18,
-        "image": "/hearts/albw-upgrades/stamina-scroll.png",
-        "imageWidth": 40,
-        "imageHeight": 40,
-        "location": "Stamina Scroll",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Stamina_Scroll",
-        "conditions": [
-          "Ravio's Bracelet"
-        ],
-        "conditionText": "Ravio's Bracelet",
-        "world": null,
-        "category": null,
-        "description": "It is found in the Ice Ruins on floor 3B after going through the dungeon and pulling a lever revealing the Treasure Chest. Bigger Stamina Gauge meaning Link can use Wall Merger for longer and use more of Ravio's items at a time",
-        "sprite": true,
-        "pixelated": false
+        "id": 18
       },
       {
-        "id": 19,
-        "image": "/hearts/albw-upgrades/super-lamp.png",
-        "imageWidth": 38,
-        "imageHeight": 59,
-        "location": "Super Lamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Super_Lamp",
-        "conditions": [
-          "Ravio's Bracelet"
-        ],
-        "conditionText": "Ravio's Bracelet",
-        "world": null,
-        "category": null,
-        "description": "Complete Treacherous Tower on Advanced Mode once. Damage multiplied 8 times",
-        "sprite": true,
-        "pixelated": false
+        "id": 19
       },
       {
-        "id": 20,
-        "image": "/hearts/albw-upgrades/super-net.png",
-        "imageWidth": 55,
-        "imageHeight": 60,
-        "location": "Super Net",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/Super_Net",
-        "conditions": [
-          "Ravio's Bracelet"
-        ],
-        "conditionText": "Ravio's Bracelet",
-        "world": null,
-        "category": null,
-        "description": "Complete Treacherous Tower on Advanced Mode twice. Damage multiplied 8 times",
-        "sprite": true,
-        "pixelated": false
+        "id": 20
       }
     ]
   },
   {
     "id": "albw-items",
+    "gameId": "albw",
+    "gameTitle": "A Link Between Worlds",
     "title": "A Link Between Worlds — Items",
     "titleLogo": "/titles/albw.webp",
     "navIcon": "/icons/albw.png",
     "collectionIcon": "/icons/items.png",
     "piecesPerContainer": null,
     "heartRow": false,
-    "gameId": "albw",
-    "gameTitle": "A Link Between Worlds",
     "labels": {
       "item": "item",
       "itemPlural": "items",
@@ -16388,244 +3900,52 @@ export const COLLECTIONS: Collection[] = [
     },
     "heartPieces": [
       {
-        "id": 1,
-        "image": "/hearts/albw-items/boomerang.png",
-        "imageWidth": 763,
-        "imageHeight": 741,
-        "location": "Boomerang",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Boomerang",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 1
       },
       {
-        "id": 2,
-        "image": "/hearts/albw-items/bottles-5.png",
-        "imageWidth": 56,
-        "imageHeight": 62,
-        "location": "Bottle (Street Merchant)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "The Street Merchant in Kakariko Village sells an Empty Bottle for 100 rupees — the earliest and easiest bottle, and the one most players buy first.",
-        "sprite": true,
-        "pixelated": false
+        "id": 2
       },
       {
-        "id": 3,
-        "image": "/hearts/albw-items/bottles-5.png",
-        "imageWidth": 56,
-        "imageHeight": 62,
-        "location": "Bottle (Bird Lover)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "East of Link's House a man waits under the small bridge over the water. Speak with him and tell him you came to chat, and the Bird Lover hands over an Empty Bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 3
       },
       {
-        "id": 4,
-        "image": "/hearts/albw-items/bottles-5.png",
-        "imageWidth": 56,
-        "imageHeight": 62,
-        "location": "Bottle (Vacant House)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "In Lorule, the Vacant House stands where Link's House stands in Hyrule. Bomb the back wall, head inside, and open the chest to collect an Empty Bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 4
       },
       {
-        "id": 5,
-        "image": "/hearts/albw-items/bottles-5.png",
-        "imageWidth": 56,
-        "imageHeight": 62,
-        "location": "Bottle (Great Rupee Fairy)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "Use the Big Bomb Flower to blast the giant boulder northwest of the Bomb Flower Store in Lorule, opening a hidden cave. Toss 3,000 rupees into the Great Rupee Fairy's fountain and she rewards Link with an Empty Bottle.",
-        "sprite": true,
-        "pixelated": false
+        "id": 5
       },
       {
-        "id": 6,
-        "image": "/hearts/albw-items/bottles-5.png",
-        "imageWidth": 56,
-        "imageHeight": 62,
-        "location": "Bottle (Death Mountain)",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Bottles",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "A climber stranded on Death Mountain asks for Premium Milk from the Milk Bar in Kakariko Village. Speak with the Milk Bar owner, carry the milk up the mountain, and the grateful climber gives Link a bottle in return.",
-        "sprite": true,
-        "pixelated": false
+        "id": 6
       },
       {
-        "id": 7,
-        "image": "/hearts/albw-items/bow.png",
-        "imageWidth": 820,
-        "imageHeight": 822,
-        "location": "Bow",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bow",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 7
       },
       {
-        "id": 8,
-        "image": "/hearts/albw-items/bow-of-light.png",
-        "imageWidth": 94,
-        "imageHeight": 95,
-        "location": "Bow of Light",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bow_of_Light",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "\"A bow imbued with the light of the Triforce.\"",
-        "sprite": true,
-        "pixelated": false
+        "id": 8
       },
       {
-        "id": 9,
-        "image": "/hearts/albw-items/bug-net.png",
-        "imageWidth": 100,
-        "imageHeight": 100,
-        "location": "Bug Net",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Bug_Net",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 9
       },
       {
-        "id": 10,
-        "image": "/hearts/albw-items/fire-rod.png",
-        "imageWidth": 799,
-        "imageHeight": 800,
-        "location": "Fire Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Fire_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 10
       },
       {
-        "id": 11,
-        "image": "/hearts/albw-items/hammer.png",
-        "imageWidth": 879,
-        "imageHeight": 849,
-        "location": "Hammer",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Hammer",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 11
       },
       {
-        "id": 12,
-        "image": "/hearts/albw-items/hookshot.png",
-        "imageWidth": 776,
-        "imageHeight": 777,
-        "location": "Hookshot",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Hookshot",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 12
       },
       {
-        "id": 13,
-        "image": "/hearts/albw-items/ice-rod.png",
-        "imageWidth": 812,
-        "imageHeight": 813,
-        "location": "Ice Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Ice_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 13
       },
       {
-        "id": 14,
-        "image": "/hearts/albw-items/lamp.png",
-        "imageWidth": 848,
-        "imageHeight": 848,
-        "location": "Lamp",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Lamp",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "\"A little light makes it a little safer...right? You can also use it to scorch enemies!\"",
-        "sprite": true,
-        "pixelated": false
+        "id": 14
       },
       {
-        "id": 15,
-        "image": "/hearts/albw-items/sand-rod.png",
-        "imageWidth": 838,
-        "imageHeight": 839,
-        "location": "Sand Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Sand_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 15
       },
       {
-        "id": 16,
-        "image": "/hearts/albw-items/tornado-rod.png",
-        "imageWidth": 848,
-        "imageHeight": 886,
-        "location": "Tornado Rod",
-        "locationUrl": "https://www.zeldadungeon.net/wiki/A_Link_Between_Worlds_Items#Tornado_Rod",
-        "conditions": [],
-        "conditionText": "",
-        "world": null,
-        "category": null,
-        "description": "",
-        "sprite": true,
-        "pixelated": false
+        "id": 16
       }
     ]
   }
