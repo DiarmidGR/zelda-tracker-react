@@ -1,0 +1,1242 @@
+/* Zelda Tracker — forest & sand styling, field-journal treatment
+ * Class names match index.html, signin.html, and the card markup generated
+ * by app.js.
+ *
+ * Theme notes (palette sampled from new-colors.jpg, a Zelda screenshot
+ * mosaic built from dark forest-green and warm sand triangles):
+ *  - one quiet sheet of deep pine-green night: flat ground, no background
+ *    washes, no silhouettes, no glows
+ *  - grouping by hairline rules in the panel-edge family instead of rounded
+ *    gradient panels — the page reads as a well-set field journal
+ *  - one gold thread: the count, the progress fill, and the card numbers
+ *  - sand-on-dark for active/selected states (the tan triangles of the mosaic)
+ *  - cream call-to-action buttons with dark green text
+ *  - italic serif display headings
+ */
+
+:root {
+  color-scheme: dark;
+  /* Greens sampled from the mosaic's dark triangles (#0c201b, #102820,
+   * #134536, #2a583d); sands from the light ones (#b1966f, #e0ce8b). */
+  --bg: #0b201a;
+  --panel: #14352a;
+  --panel-edge: #2f5c47;
+  /* Hairline rules in the panel-edge family — the journal's grouping lines. */
+  --hairline: rgba(47, 92, 71, 0.55);
+  --text: #f1ead9;
+  --text-dim: #a4b29a;
+  --moss-bright: #4c9670;
+  --teal: #6cba94;
+  --gold: #d3ba7e;
+  --gold-bright: #e8d795;
+  --red: #e5606b;
+  --light-tag: #e3cd85;
+  --dark-tag: #8fb5a3;
+  /* A Link Between Worlds' two worlds: Hyrule keeps the warm sand family,
+   * Lorule — its darker mirror — takes a cool dusk blue-grey. */
+  --hyrule-tag: #e0ce8b;
+  --lorule-tag: #9aa7c4;
+  --radius: 12px;
+  /* Offset, soft-blur shadow reserved for the few things that truly float —
+   * the lightbox and register dialog over their backdrops. Zero-offset
+   * colored halos are decoration and do not ship. */
+  --shadow: 0 10px 30px rgba(3, 10, 7, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Theme the native scrollbar from the palette instead of shipping the
+   * browser default (with color-scheme: dark on :root above). */
+  scrollbar-color: var(--panel-edge) transparent;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* React mounts everything into #root, so the page's flex column continues
+ * through it: the sign-in column's flex:1 centres itself and the footer's
+ * margin-top:auto pins it to the bottom, exactly as they behaved as body's
+ * direct children in the original static pages. */
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap {
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+::selection {
+  background: rgba(211, 186, 126, 0.85);
+  color: #14291c;
+}
+
+/* Shared panel look — the journal's grouping rule: a hairline box drawn on
+ * the sheet, not a floating card. No gradient, no float, no inset highlight. */
+
+.panel {
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+}
+
+/* Shared text accents used on more than one page: the gold word in the
+ * brand lines (the header and the sign-in page) and the dim subtitle line
+ * set beneath a heading. */
+
+.gold {
+  color: var(--gold-bright);
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--text-dim);
+  font-size: 1.05rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Stats                                                               *
+ * ------------------------------------------------------------------ */
+
+/* First element of <main>: full-width progress strip above the toolbar,
+ * the same panel width the filters below it use. */
+.stats {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  text-align: left;
+}
+
+.stats-hearts {
+  display: grid;
+  /* app.js refines the column count to a divisor of the heart count (pieces
+   * plus any starting hearts), so every row comes out full and the tracker
+   * reads as a deliberate heart grid rather than a ragged wrap. */
+  grid-template-columns: repeat(12, auto);
+  gap: 4px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.mini-heart {
+  color: #3d5c4b;
+  transition: color 0.2s ease, transform 0.2s ease;
+  user-select: none;
+}
+
+.mini-heart.full {
+  color: var(--red);
+  transform: scale(1.12);
+}
+
+/* Triforce of Wisdom meter — the single golden triangle that stands in for
+ * the heart row on the Zelda 1 shard collection. The dim silhouette shows the
+ * empty Triforce; eight clipped bands fade gold in bottom-up, one per shard,
+ * so the triangle fills up as the Triforce of Wisdom is gathered. */
+.stats-triforce {
+  width: 72px;
+  height: 60px;
+  flex: none;
+}
+
+.triforce-base {
+  fill: #3d5c4b; /* the same dim as an unfilled mini-heart */
+}
+
+.triforce-band {
+  fill: var(--gold-bright);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.triforce-band.full {
+  opacity: 1;
+}
+
+.stats-meta {
+  flex: 1 1 260px;
+  min-width: 240px;
+}
+
+.stats-count {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.35rem;
+}
+
+.stats-count #count-collected {
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.stats-total {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.stats-label {
+  margin-left: 0.4rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.progress {
+  width: 100%;
+  height: 14px;
+  background: rgba(5, 14, 10, 0.8);
+  border: 1px solid var(--panel-edge);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  /* The gold thread's longest run: flat gold, no glow. */
+  background: var(--gold);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.stats-note {
+  margin: 0.45rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.complete-banner {
+  margin: 1rem 0 0;
+  padding: 0.7rem 1.2rem;
+  /* Completion earns the page's one warm moment: a gold hairline and a
+   * whisper of gold tint, no gradient wash. */
+  background: rgba(211, 186, 126, 0.08);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  font-weight: 600;
+  text-align: center;
+}
+
+.complete-heart {
+  color: var(--red);
+  margin-right: 0.35rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Toolbar                                                             *
+ * ------------------------------------------------------------------ */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--panel-edge);
+  background: rgba(5, 14, 10, 0.7);
+  color: var(--text);
+  font-size: 1rem;
+  caret-color: var(--gold-bright);
+}
+
+.search::placeholder {
+  color: var(--text-dim);
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(211, 186, 126, 0.25);
+}
+
+/* Segmented filters — the sand-filled chip treatment (the tan triangles of
+ * the mosaic) marks the active option. */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(5, 14, 10, 0.6);
+}
+
+.segmented button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--panel-edge);
+}
+
+.segmented button:hover {
+  color: var(--text);
+  background: rgba(76, 150, 112, 0.16);
+}
+
+.segmented button.active {
+  /* Sand chip with dark-green label, flat: the functional state carries the
+   * selection, and #c9ae79 keeps the label well above 4.5:1 on the dark ink. */
+  background: #c9ae79;
+  color: #14291c;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: rgba(7, 18, 13, 0.7);
+  color: var(--text);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--moss-bright);
+  background: rgba(76, 150, 112, 0.18);
+}
+
+.btn-danger:hover {
+  border-color: var(--red);
+  background: rgba(229, 96, 107, 0.12);
+  color: #ffb3b3;
+}
+
+/* Keyboard focus — every control gets a visible ring from the palette.
+ * Segmented pills clip outer outlines (overflow: hidden), so those get an
+ * inset ring instead. Cards and card hearts carry their own richer focus
+ * treatment and override this. */
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.segmented button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--gold-bright);
+}
+
+/* ------------------------------------------------------------------ *
+ * Grid & cards (card markup generated by app.js)                      *
+ * ------------------------------------------------------------------ */
+
+.result-count {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  margin: 1rem 0 0.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+  padding: 0.5rem 0 2rem;
+}
+
+.card {
+  /* An index card on the journal sheet: hairline box, flat until touched. */
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  outline: none;
+}
+
+.card-thumb {
+  position: relative;
+  /* Full-bleed thumbnail: the screenshot spans the whole card width and
+   * sets its own height, so no dead space around it. The flat forest tone
+   * shows only while the image is still loading. */
+  background: #0f2b20;
+}
+
+.card-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  transition: filter 0.2s ease;
+}
+
+.card:not(.collected) .card-thumb img {
+  filter: grayscale(0.85) brightness(0.6) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Collected thumbnails need no treatment of their own: the base rule above
+ * keeps the neutral shadow and full colour, which — against the grayscale,
+ * dimmed uncollected state and the red heart button — is the signal. */
+
+/* Small transparent item sprites (upgrade lists): centre the native 64px
+ * artwork instead of stretching it full-bleed like a heart-piece screenshot. */
+.card-thumb.sprite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4rem 0;
+  /* Keep the sprite thumb at the footprint of a 64px square sprite (the
+   * height cap below plus this padding on both sides): wide-and-short art
+   * like the magic meter gauge centres in the standard box instead of
+   * shrinking the top box and stretching the card body with dead space. */
+  min-height: calc(64px + 2.8rem);
+}
+
+.card-thumb.sprite img {
+  /* Cap rather than fix the height: square sprites land at 64px like before,
+   * but wide-and-short art (the magic meter gauge) keeps its proportions at
+   * native size instead of being scaled up to 64px tall and overflowing. */
+  width: auto;
+  height: auto;
+  max-height: 64px;
+  max-width: 100%;
+}
+
+/* Pixel-art sprites (the NES-era lists) keep crisp edges when scaled; smooth
+ * renders skip this so nearest-neighbouring never aliases them. */
+.card-thumb.sprite img.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Quick-toggle heart button in the top-left corner of the thumbnail.
+   Outline heart = not collected, filled red heart = collected. */
+.card-heart {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(5, 14, 10, 0.75);
+  color: var(--text-dim);
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  z-index: 1;
+}
+
+.card-heart:hover,
+.card-heart:focus-visible {
+  color: #ef7f8a;
+  background: rgba(5, 14, 10, 0.95);
+  transform: scale(1.12);
+  outline: none;
+}
+
+.card-heart:focus-visible {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.card.collected .card-heart {
+  color: var(--red);
+}
+
+.card-body {
+  padding: 0.8rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Tags beside the card number stay on one line: a long category name
+   (e.g. "Deku Seeds Bullet Bag / Deku-Seed Bag") ellipsizes inside the
+   available width instead of ballooning into a two-line pill. The full
+   text rides in the title attribute and the lightbox shows it whole. */
+.card-head .tag {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-num {
+  font-weight: 700;
+  color: var(--gold-bright);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-loc {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.card-cond {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.no-results {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 2rem 0 3rem;
+  font-size: 1.05rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Footer                                                              *
+ * ------------------------------------------------------------------ */
+
+.site-footer {
+  margin-top: auto;
+  /* The journal's closing rule: one hairline across the sheet, no band. */
+  border-top: 1px solid var(--hairline);
+  padding: 1rem 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.site-footer a {
+  color: var(--gold);
+  text-underline-offset: 0.15em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Sign in (signin.html) — one hairline panel set on the night sheet  *
+ * ------------------------------------------------------------------ */
+
+/* The column centres itself in whatever room is left above the footer:
+ * short viewports simply grow the page and scroll. */
+.signin {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem 2.5rem;
+  text-align: center;
+}
+
+.signin-brand {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5.5vw, 3.25rem);
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.signin .subtitle {
+  margin-top: 0.5rem;
+}
+
+/* The heart is the pivot between the identity and the door — its red
+ * carries the moment; no halo. */
+.signin-heart {
+  margin-top: 1.5rem;
+}
+
+.signin-panel {
+  width: min(460px, 100%);
+  margin-top: 1.6rem;
+  padding: 1.9rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  text-align: left;
+}
+
+.signin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.signin-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-dim);
+}
+
+/* Dark inset fields, the same treatment the toolbar search carries. */
+.signin-input {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--panel-edge);
+  background: rgba(5, 14, 10, 0.7);
+  color: var(--text);
+  font-size: 1rem;
+  caret-color: var(--gold-bright);
+}
+
+.signin-input::placeholder {
+  color: var(--text-dim);
+}
+
+.signin-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(211, 186, 126, 0.25);
+}
+
+/* Auth failures, in the palette's heart-red — signin.js reveals these under
+ * the fields when the backend rejects a sign-in or register attempt. */
+.form-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--red);
+}
+
+/* The cream call to action, one step larger than the card toggle. Cream on
+ * dark-green ink stays; the uppercase letter-spaced shout is retired — the
+ * journal sets its CTAs in ordinary case, weight and colour carrying them. */
+.btn-signin {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: #f1ead9;
+  color: #14352a;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 1.3rem;
+  margin-top: 0.3rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(2, 8, 6, 0.45);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-signin:hover {
+  background: #f8f3e6;
+  transform: translateY(-1px);
+}
+
+.signin-guest {
+  margin-top: 1.3rem;
+  color: var(--gold);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.signin-guest:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* The register trigger: the guest link's quiet gold voice, but it opens the
+ * register dialog instead of navigating. A button, so Enter/Space work and
+ * the fairy still perches gold over it; pulled tight under the CTA so the
+ * button and its secondary read as one group. */
+.signin-register {
+  align-self: center;
+  margin-top: -0.45rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  color: var(--gold);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.signin-register:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (pointer: coarse) {
+  /* Keep the quiet trigger a comfortable touch target. */
+  .signin-register {
+    padding: 0.6rem 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .signin-panel {
+    padding: 1.4rem 1.2rem 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Register modal (signin.html) — the sign-in panel's language in a  *
+ * native <dialog>: flat forest surface, dark inset fields, cream     *
+ * CTA, and the lightbox's backdrop and close-button treatment.      *
+ * ------------------------------------------------------------------ */
+
+.register-modal {
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  /* The one place a surface genuinely floats — over the backdrop — so it
+   * gets the sheet's flat panel tone and the offset shadow, no gradient. */
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+  width: min(460px, calc(100% - 2rem));
+  /* Short-viewport safety: the dialog itself scrolls if the form still
+   * outgrows the viewport. */
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.register-modal::backdrop {
+  background: rgba(4, 12, 9, 0.78);
+}
+
+.register-inner {
+  position: relative;
+  padding: 1.9rem 2rem 2rem;
+}
+
+/* The brand's italic serif voice, scaled down to a dialog heading. */
+.register-title {
+  margin: 0 0 1.3rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--text);
+}
+
+/* Same quiet corner close as the lightbox. */
+.register-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.register-close:hover {
+  color: var(--gold-bright);
+}
+
+/* The sign-in panel's field stack and cream CTA carry over unchanged —
+ * .signin-field, .signin-input, and .btn-signin are reused as-is. */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  text-align: left;
+}
+
+@media (pointer: coarse) {
+  .register-close {
+    padding: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-inner {
+    padding: 1.4rem 1.2rem 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Lightbox                                                            *
+ * ------------------------------------------------------------------ */
+
+.lightbox {
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  /* Same floating-surface treatment as the register dialog: flat forest
+   * tone, offset shadow — the backdrop already darkens the sheet. */
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+  width: min(520px, calc(100% - 2rem));
+  /* Short-viewport safety: the dialog itself scrolls if the content still
+   * outgrows the viewport after the image cap below. */
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.lightbox::backdrop {
+  background: rgba(4, 12, 9, 0.78);
+}
+
+.lightbox-inner {
+  position: relative;
+  /* Extra top padding reserves a clear band for the close button so it never
+   * sits on top of the full-bleed screenshot. */
+  padding: 3rem 1.5rem 1.5rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.lightbox-close:hover {
+  color: var(--gold-bright);
+}
+
+.lightbox-inner > img {
+  /* Same full-bleed treatment as the card thumbnails: the screenshot spans
+   * the modal width and sets its own height, so no dead space around it.
+   * The viewport cap keeps the whole modal reachable on short screens;
+   * object-fit prevents any distortion when it clamps. */
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 45vh;
+  max-height: 45dvh;
+  object-fit: contain;
+  margin: 0.25rem 0 1rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* Item sprite instead of a screenshot: show it at a readable size, centred.
+   Same cap-not-fix sizing as the card thumbnails, so wide-and-short art
+   never overflows the modal. */
+.lightbox-inner > img.sprite {
+  width: auto;
+  height: auto;
+  max-height: 128px;
+  max-width: 100%;
+  margin: 0.75rem auto 1rem;
+}
+
+/* Pixel-art sprites only — see the card-thumb rule above. */
+.lightbox-inner > img.pixelated {
+  image-rendering: pixelated;
+}
+
+.lightbox-num {
+  color: var(--gold-bright);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.95rem;
+}
+
+.lightbox-inner h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.tags {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.tag.light {
+  background: rgba(227, 205, 133, 0.14);
+  color: var(--light-tag);
+  border: 1px solid var(--light-tag);
+}
+
+.tag.dark {
+  background: rgba(143, 181, 163, 0.16);
+  color: var(--dark-tag);
+  border: 1px solid var(--dark-tag);
+}
+
+/* A Link Between Worlds worlds — same pill, the two worlds' own hues. */
+.tag.hyrule {
+  background: rgba(224, 206, 139, 0.14);
+  color: var(--hyrule-tag);
+  border: 1px solid var(--hyrule-tag);
+}
+
+.tag.lorule {
+  background: rgba(154, 167, 196, 0.16);
+  color: var(--lorule-tag);
+  border: 1px solid var(--lorule-tag);
+}
+
+/* Equipment-category tag (Arrows, Swords, Mails…); upgrade-style pieces only. */
+.tag.category {
+  background: rgba(211, 186, 126, 0.12);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold);
+}
+
+/* Given-by-default tag: the dim-sage family — a statement of fact rather
+ * than a state the player earned, so it stays out of the gold and red
+ * voices. */
+.tag.given {
+  background: rgba(164, 178, 154, 0.12);
+  color: var(--text-dim);
+  border: 1px solid var(--text-dim);
+}
+
+a.tag.link {
+  background: rgba(95, 174, 135, 0.12);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  text-decoration: none;
+}
+
+a.tag.link:hover {
+  background: rgba(95, 174, 135, 0.28);
+}
+
+.conds {
+  list-style: none;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.conds li {
+  padding: 0.15rem 0;
+}
+
+.desc {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* The primary call to action — cream button with dark text, set in ordinary
+ * case like the rest of the journal; it flips to a flat gold fill once the
+ * piece is collected. */
+.btn-toggle {
+  border: none;
+  border-radius: 8px;
+  background: #f1ead9;
+  color: #14352a;
+  font-weight: 700;
+  padding: 0.65rem 1.3rem;
+  font-size: 0.9rem;
+  box-shadow: 0 3px 10px rgba(2, 8, 6, 0.45);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-toggle:hover {
+  background: #f8f3e6;
+  transform: translateY(-1px);
+}
+
+.btn-toggle[aria-pressed="true"] {
+  background: var(--gold);
+  color: #241c08;
+}
+
+/* Given-by-default pieces: the toggle states the fact instead of offering
+ * an action — it keeps its gold pressed fill, drops the hover lift, and
+ * stops offering a pointer. */
+.btn-toggle[aria-disabled="true"] {
+  cursor: default;
+}
+
+.btn-toggle[aria-disabled="true"]:hover {
+  background: var(--gold);
+  transform: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Misc                                                                *
+ * ------------------------------------------------------------------ */
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .toolbar-actions {
+    margin-left: 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .stats {
+    text-align: center;
+  }
+}
+
+/* Comfortable touch targets on coarse pointers. */
+@media (pointer: coarse) {
+  .toolbar .segmented button {
+    padding: 0.65rem 0.95rem;
+  }
+
+  .btn {
+    padding: 0.65rem 1rem;
+  }
+
+  .card-heart {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-close {
+    padding: 0.6rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Cursor fairy — a small winged light that keeps the pointer company  *
+ * (built by assets/js/fairy.js; mouse only, never under reduced       *
+ * motion). Blue on its own, gold over what can be pressed: the two    *
+ * bodies lie on each other and cross-fade. Everything is drawn in     *
+ * code — SVG wings over gradients, a radial glow, CSS spark          *
+ * particles — there are no image files.                               *
+ * ------------------------------------------------------------------ */
+
+.fay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+  will-change: transform;
+}
+
+.fay.on {
+  opacity: 1;
+}
+
+/* The two bodies (blue, then gold) stacked on each other; the .hot class
+ * on .fay cross-fades them when the fairy perches over a pressable. */
+.fay .b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 0.28s;
+}
+
+.fay .b2,
+.fay.hot .b1 {
+  opacity: 0;
+}
+
+.fay.hot .b2 {
+  opacity: 1;
+}
+
+/* Soft breathing halo behind the wings. */
+.fay .glow {
+  position: absolute;
+  left: -52px;
+  top: -52px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(var(--c), 0.44), rgba(var(--c), 0.13) 42%, transparent 70%);
+  animation: fay-breathe 2.2s ease-in-out infinite;
+}
+
+/* Wings, centred on the fairy's origin (viewBox -42 -34 84 64 puts the
+ * body at user-space 0,0); they flap by squashing towards that point. */
+.fay svg {
+  position: absolute;
+  left: -42px;
+  top: -34px;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(var(--c), 0.85));
+}
+
+.fay .flap {
+  transform-origin: 0 0;
+  animation: fay-flap 0.14s ease-in-out infinite alternate;
+}
+
+.fay .flap.lo {
+  animation-delay: -0.07s;
+}
+
+/* The body itself: a small bright core with a wide halo. */
+.fay .core {
+  position: absolute;
+  left: -6.5px;
+  top: -6.5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 42%, rgb(var(--c)) 78%);
+  box-shadow: 0 0 9px 3px rgba(var(--c), 0.95), 0 0 24px 9px rgba(var(--c), 0.5);
+}
+
+/* A bright streak glinting across the body. */
+.fay .glint {
+  position: absolute;
+  left: -25px;
+  top: -0.75px;
+  width: 50px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  animation: fay-glint 2.2s ease-in-out infinite;
+}
+
+/* The trail: sparks the fairy sheds, in a fixed full-viewport layer. */
+.fay-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fay-trail i {
+  position: absolute;
+  border-radius: 50%;
+  margin: -2px 0 0 -2px;
+  background: rgb(var(--c));
+  box-shadow: 0 0 7px 2px rgba(var(--c), 0.75);
+  animation: fay-spark var(--t) ease-out forwards;
+}
+
+@keyframes fay-breathe {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.76;
+  }
+}
+
+@keyframes fay-flap {
+  from {
+    transform: scaleX(1) rotate(0deg);
+  }
+  to {
+    transform: scaleX(0.36) rotate(-7deg);
+  }
+}
+
+@keyframes fay-glint {
+  0%,
+  100% {
+    transform: scaleX(0.5);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes fay-spark {
+  from {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.15);
+  }
+}
+
+/* Respect reduced-motion preferences: no smooth scrolling, no lingering
+ * transitions. State changes still happen, just instantly. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

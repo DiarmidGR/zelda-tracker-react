@@ -1,0 +1,365 @@
+/* Zelda Tracker — the site header.
+ * Class names match the markup rendered by Header.tsx, which mirrors the
+ * original index.html header. Everything in this sheet is specific to the
+ * header — the identity bar, the game tab row, and the artwork band with
+ * its collection chips — and is used nowhere else, so it lives beside the
+ * component that renders it. The shared primitives the header builds on
+ * (palette tokens, .wrap, .btn, .segmented, the global focus ring) stay in
+ * index.css.
+ *
+ * Theme notes (palette sampled from new-colors.jpg, a Zelda screenshot
+ * mosaic built from dark forest-green and warm sand triangles):
+ *  - grouping by hairline rules in the panel-edge family instead of rounded
+ *    gradient panels — the page reads as a well-set field journal
+ *  - sand-on-dark for active/selected states (the tan triangles of the mosaic)
+ *  - italic serif display headings
+ */
+
+/* The header is a tab-bar nav in three stacked rows: the identity bar
+ * (brand left, account utility right), the game tab row (every game a tab,
+ * evenly spread), and the band pairing the selected game's fixed-size
+ * artwork slot with the collection chips. Every variable box is fixed, so
+ * switching games or collections never reflows the header. */
+
+.site-header {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0 0.7rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  min-width: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  /* The journal keeps its brand voice but drops the halo: the italic serif
+   * carries the identity in the bar, un-glowed and compact. */
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sign in / sign out — the bar's right-hand utility, one step quieter than
+ * the .btn chip in the toolbar: smaller type and tighter padding so it hugs
+ * the bar's end without competing with the brand. Hover and focus come from
+ * .btn and the global focus ring. (.btn.signout outranks .btn, which is
+ * defined in index.css, so the quiet sizing actually wins.) */
+.btn.signout {
+  flex: none;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* Game tab bar: one tab per game, spread evenly across the row so all of
+ * them are visible at every width — the selection is never hidden in
+ * overflow. The sand chip marks the active game, as everywhere else in the
+ * journal. */
+.nav-row {
+  padding: 0.15rem 0 0;
+}
+
+/* Two classes deep so the row wins over the .segmented base in index.css
+ * (equal specificity, later source order would otherwise turn the
+ * full-width tab row back into a content-hugging inline-flex). */
+.site-header .game-switch {
+  display: flex;
+  width: 100%;
+}
+
+.game-switch button {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+/* The tab label ellipsizes rather than wrapping when a mid-width row
+ * squeezes the cells; the aria-label and title attribute carry the full
+ * game name either way. Below 1000px the label hides altogether and the
+ * tab becomes the game's emblem alone, with the active game named on the
+ * line beneath the row. */
+.game-switch .game-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Zelda Dungeon game-nav emblem beside the game name. Fixed square box so
+ * every tab keeps the same shape whether or not a game has artwork. */
+.game-switch .game-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* In the header band the subtitle sits above the chips, so its spacing
+ * flips; the sign-in page keeps the global margin above (index.css). */
+.site-header .subtitle {
+  margin: 0 0 0.55rem;
+}
+
+/* The active game's name, shown beneath the emblem-only tab row on narrow
+ * screens (where the tabs themselves carry no labels) and hidden on wide
+ * ones, where every tab names its game. One fixed line — naming a different
+ * game never reflows the header. Decorative: the tabs' aria-labels already
+ * announce the selection, so the line is aria-hidden. */
+.active-game {
+  display: none;
+  margin: 0.5rem 0 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The band: fixed artwork slot left, collection chips right. */
+.header-band {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.05rem 0 1.3rem;
+}
+
+/* Title artwork for the selected game, letterboxed inside a fixed box, so
+ * swapping artwork never reflows the band — the chips beside it stay put
+ * between game changes. Games without artwork hide the slot entirely. */
+.game-logo {
+  flex: none;
+  width: 220px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
+}
+
+.game-logo[hidden] {
+  display: none;
+}
+
+/* Entrance fade, replayed on each game switch by remounting the image
+ * (Header.tsx keys it by the artwork's src). `both` fill keeps it invisible
+ * until the animation starts and visible afterwards; the fixed box means
+ * the fade never moves the band. Reduced-motion users get an instant swap. */
+.game-logo.in {
+  animation: logo-in 650ms ease-out both;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.band-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Collection chips sit in a sideways strip that only scrolls as long as it
+ * must: one line on wide screens, a scroll strip on mid widths. Below 640px
+ * the strip becomes a vertical column beside the artwork instead (see the
+ * narrow-screen block), where every chip is on screen and nothing scrolls.
+ * Header.tsx keeps the active chip in view when the row is rebuilt, so the
+ * selection is never off-screen while the strip does scroll. */
+.switch-line {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* When the chip strip overflows, its cut edge fades to say "more this way"
+ * instead of reading as a clipped layout. Header.tsx keeps the classes in
+ * step with the strip's scroll position, so whichever end holds content is
+ * the one that fades — the true end of the strip is never faded. */
+.switch-line.has-overflow:not(.scrolled-start):not(.scrolled-end) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+.switch-line.has-overflow.scrolled-start:not(.scrolled-end) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+}
+
+.switch-line.has-overflow.scrolled-end:not(.scrolled-start) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px);
+}
+
+.collection-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  /* Chips keep their natural width and never wrap mid-label: when the row
+   * is wider than the strip, the strip scrolls (and Header.tsx keeps the
+   * active chip in view) rather than squeezing the chips into two lines. */
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Collection emblem beside the collection name on the second switcher row
+ * (heart container for Heart Pieces, pouch for Upgrades, slingshot for
+ * Items) — the same fixed-square treatment as the game-nav emblem above,
+ * one step smaller to match the quieter second switcher row. */
+.collection-switch .collection-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* Completion count beside the collection name (icon, label, count/total):
+ * tabular figures so digits do not jitter as progress ticks, quiet ink
+ * until the collection is complete, then the journal's gold accent. The
+ * active tab sits on the sand chip, so its count keeps the chip's dark
+ * ink and signals completion through full strength instead of hue. */
+.collection-switch .tab-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.62;
+}
+
+.collection-switch .tab-count.complete {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+
+.collection-switch button.active .tab-count {
+  color: #14291c;
+}
+
+/* ------------------------------------------------------------------ *
+ * Responsive                                                          *
+ * ------------------------------------------------------------------ */
+
+/* Below 1000px the labels no longer fit beside their emblems without
+ * truncating to fragments, so the tabs become emblems alone and the
+ * active-game line beneath names the selection. From 1000px up every tab
+ * carries its full name. */
+@media (max-width: 1000px) {
+  .game-switch .game-name {
+    display: none;
+  }
+
+  .active-game {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Narrow screens turn the chip row into a vertical column in the space
+   * beside the artwork: one collection per row, each as wide as the column,
+   * so every tab is on screen at once — nothing to scroll, no edge to fade.
+   * The artwork shrinks to a fixed box so the column keeps its room. */
+  .game-logo {
+    width: 132px;
+    height: 96px;
+  }
+
+  .header-band {
+    gap: 0.9rem;
+    padding: 0.9rem 0 1.1rem;
+  }
+
+  .switch-line {
+    overflow: visible;
+  }
+
+  .collection-switch {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .collection-switch button {
+    gap: 0.35rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  /* Joined rows: the hairline runs between chips, not into them. */
+  .collection-switch button + button {
+    border-left: none;
+    border-top: 1px solid var(--panel-edge);
+  }
+
+  /* The label yields first when the column is tighter than the longest
+   * name; the emblem and the count always stay whole. */
+  .collection-switch .tab-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The count right-aligns to the column edge — a quiet ledger column. */
+  .collection-switch .tab-count {
+    margin-left: auto;
+    font-size: 0.72rem;
+  }
+}
+
+/* Comfortable touch targets on coarse pointers: the chips get taller rows,
+ * and the bar's sign-out chip stays a comfortable tap. (The game-switch
+ * buttons already measure ~44px tall, emblems or emblems-plus-label, and
+ * are left alone.) */
+@media (pointer: coarse) {
+  .btn.signout {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .collection-switch button {
+    padding: 0.65rem 0.95rem;
+  }
+}
+
+/* The tightest phones: the column gives the artwork a smaller fixed box and
+ * the chips a lighter hand — smaller emblem, label, and count — so even the
+ * longest collection name stays whole instead of truncating to a fragment.
+ * Declared after the coarse-pointer block so it wins there too; the rows
+ * stay full column width, so the tap targets remain generous. */
+@media (max-width: 400px) {
+  .game-logo {
+    width: 104px;
+    height: 76px;
+  }
+
+  .collection-switch button {
+    gap: 0.3rem;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .collection-switch .collection-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .collection-switch .tab-count {
+    font-size: 0.66rem;
+  }
+}
