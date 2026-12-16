@@ -83,28 +83,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.55rem 0.7rem;
+  padding: 0.45rem 0.4rem;
   font-size: 0.95rem;
 }
 
-/* The tab label ellipsizes rather than wrapping when a mid-width row
- * squeezes the cells; the aria-label and title attribute carry the full
- * game name either way. Below 1000px the label hides altogether and the
- * tab becomes the game's emblem alone, with the active game named on the
- * line beneath the row. */
-.game-switch .game-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Zelda Dungeon game-nav emblem beside the game name. Fixed square box so
- * every tab keeps the same shape whether or not a game has artwork. */
+/* The whole tab is the artwork: Zelda Dungeon's game-nav icon carries the
+ * game's title in the image, so the icon runs large enough for its built-in
+ * lettering to stay readable at every width — the row spreads the tabs
+ * evenly, and the fixed square keeps the header from reflowing. */
 .game-switch .game-icon {
-  width: 26px;
-  height: 26px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
   flex: none;
 }
@@ -126,23 +115,6 @@
  * flips; the sign-in page keeps the global margin above (index.css). */
 .site-header .subtitle {
   margin: 0 0 0.55rem;
-}
-
-/* The active game's name, shown beneath the emblem-only tab row on narrow
- * screens (where the tabs themselves carry no labels) and hidden on wide
- * ones, where every tab names its game. One fixed line — naming a different
- * game never reflows the header. Decorative: the tabs' aria-labels already
- * announce the selection, so the line is aria-hidden. */
-.active-game {
-  display: none;
-  margin: 0.5rem 0 0;
-  text-align: center;
-  color: var(--text-dim);
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* The band: fixed artwork slot left, collection chips right. */
@@ -271,26 +243,6 @@
  * Responsive                                                          *
  * ------------------------------------------------------------------ */
 
-/* Below 1000px the labels no longer fit beside their emblems without
- * truncating to fragments, so the tabs become emblems alone and the
- * active-game line beneath names the selection. From 1000px up every tab
- * carries its full name. */
-@media (max-width: 1000px) {
-  .game-switch .game-name {
-    display: none;
-  }
-
-  /* Placeholder tabs carry no emblem, so their name stays (ellipsized like
-   * the wide-screen tabs) instead of the cell going blank. */
-  .game-switch button:disabled .game-name {
-    display: inline;
-  }
-
-  .active-game {
-    display: block;
-  }
-}
-
 @media (max-width: 640px) {
   /* Narrow screens turn the chip row into a vertical column in the space
    * beside the artwork: one collection per row, each as wide as the column,
@@ -344,8 +296,8 @@
 
 /* Comfortable touch targets on coarse pointers: the chips get taller rows,
  * and the bar's sign-out chip stays a comfortable tap. (The game-switch
- * buttons already measure ~44px tall, emblems or emblems-plus-label, and
- * are left alone.) */
+ * buttons already measure ~52px tall around their artwork and are left
+ * alone.) */
 @media (pointer: coarse) {
   .btn.signout {
     padding: 0.5rem 0.9rem;

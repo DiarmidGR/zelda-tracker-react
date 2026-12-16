@@ -160,27 +160,22 @@ export default function Header({
                 onFocus={() => ready && onPreload(game.id)}
                 onClick={() => ready && onSelect(game.collections[0].id)}
               >
-                {/* Game emblem to the left of the name. Decorative: the
-                    button text already names the game, so the icon carries
-                    no alt text; the CSS fixed box keeps the layout from
-                    shifting while it loads. */}
-                {game.navIcon && <img className="game-icon" src={game.navIcon} alt="" />}
-                {/* The name rides in its own span so a squeezed tab can
-                    ellipsize it instead of wrapping; the aria-label and
-                    title carry the full name for the emblem-only tabs
-                    (CSS hides the span below 1000px). */}
-                <span className="game-name">{game.title}</span>
+                {/* The tab is its artwork: Zelda Dungeon's game-nav icons
+                    carry the game's title in the image, so no text sits
+                    beside them at any width — the aria-label and title
+                    still carry the name for assistive tech and hover.
+                    Decorative here by design; the CSS fixed box keeps the
+                    layout from shifting while it loads. A game without
+                    artwork (none today) falls back to its name. */}
+                {game.navIcon ? (
+                  <img className="game-icon" src={game.navIcon} alt="" />
+                ) : (
+                  game.title
+                )}
               </button>
             );
           })}
         </div>
-        {/* Below 1000px the tabs become emblems alone and this line names
-            the active game beneath them; hidden on wide screens, where
-            every tab already carries its name. Decorative: the tabs'
-            aria-labels already announce the selection. */}
-        <p className="active-game" aria-hidden="true">
-          {activeGame.title}
-        </p>
       </div>
 
       {/* The band: the selected game's title artwork in a fixed-size slot
