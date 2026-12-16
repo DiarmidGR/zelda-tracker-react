@@ -26,6 +26,8 @@ export class MapLayer extends LayerGroup {
   public layerName: string;
   private tileSize: number;
   private maxZoom: number;
+  private pendingVisibilityMarkers = new Set<ZDMarker>();
+  private visibilityFlushHandle?: number;
 
   public constructor(
     map: ZDMap,
@@ -58,6 +60,10 @@ export class MapLayer extends LayerGroup {
         maxZoom: map.getMaxZoom(),
         bounds: bounds,
         noWrap: true,
+        // One tile of slack around the viewport instead of Leaflet's default
+        // two: halves the tile DOM churn per zoom step (fewer tiles to
+        // decode, rasterize and prune).
+        keepBuffer: 1,
       }
     );
 
@@ -78,14 +84,14 @@ export class MapLayer extends LayerGroup {
       const container =
         this.tileMarkerContainers[te.coords.z][te.coords.x][te.coords.y];
       container.show();
-      container.getMarkers().forEach(this.updateMarkerVisibility.bind(this));
+      this.queueVisibilityRefresh(container);
     });
     this.tileLayer.on("tileunload", (e: L.LeafletEvent) => {
       const te = e as L.TileEvent;
       const container =
         this.tileMarkerContainers[te.coords.z][te.coords.x][te.coords.y];
       container.hide();
-      container.getMarkers().forEach(this.updateMarkerVisibility.bind(this));
+      this.queueVisibilityRefresh(container);
     });
 
     this.taggedMarkerContainers["Completed"] = new MarkerContainer();
@@ -174,12 +180,23 @@ export class MapLayer extends LayerGroup {
   }
 
   public hide(): void {
+    this.cancelVisibilityRefresh();
     if (this.hasLayer(this.tileLayer)) {
       this.removeLayer(this.tileLayer);
     }
     if (this.hasLayer(this.markerLayer)) {
       this.removeLayer(this.markerLayer);
     }
+  }
+
+  /** Drop any queued visibility flush — used when the layer leaves the map,
+   * so a deferred pass can never run against a detached layer tree. */
+  private cancelVisibilityRefresh(): void {
+    if (this.visibilityFlushHandle != undefined) {
+      cancelAnimationFrame(this.visibilityFlushHandle);
+      this.visibilityFlushHandle = undefined;
+    }
+    this.pendingVisibilityMarkers.clear();
   }
 
   public showTaggedMarkers(tag: string): void {
@@ -234,6 +251,30 @@ export class MapLayer extends LayerGroup {
         layer.updateZoom(zoom);
         this.updateLayerVisibility(layer);
       }
+    }
+  }
+
+  /** Marker visibility derives from tile-container visibility, and one zoom
+   * step fires a tileload/tileunload event per tile — each of which used to
+   * re-evaluate every marker in its container, so a single zoom animated
+   * hundreds of redundant visibility checks plus DOM insert/removal for the
+   * markers that crossed a boundary. Batch the evaluations into one pass per
+   * animation frame instead: a marker touched by several tile events in the
+   * same frame is evaluated once, and one that is hidden and re-shown within
+   * the window never leaves the map at all. */
+  private queueVisibilityRefresh(container: MarkerContainer): void {
+    for (const marker of container.getMarkers()) {
+      this.pendingVisibilityMarkers.add(marker);
+    }
+    if (this.visibilityFlushHandle == undefined) {
+      this.visibilityFlushHandle = requestAnimationFrame(() => {
+        this.visibilityFlushHandle = undefined;
+        const markers = this.pendingVisibilityMarkers;
+        this.pendingVisibilityMarkers = new Set();
+        for (const marker of markers) {
+          this.updateMarkerVisibility(marker);
+        }
+      });
     }
   }
 

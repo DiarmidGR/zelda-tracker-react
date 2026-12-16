@@ -16,6 +16,12 @@ export class ZDMarker extends Marker {
   private showLabelForZoomLevel?: number;
   private labelOffset?: number;
   private originalLatLng: LatLngTuple;
+  /** Which label tooltip is currently bound. handleZoom only binds or
+   * unbinds when this actually changes: Leaflet's bindTooltip tears the
+   * tooltip down and rebuilds its DOM on every call, so without the guard a
+   * zoom step re-creates the tooltip DOM for every labelled marker even when
+   * its label state did not change. */
+  private labelVariant: "none" | "plain" | "withIcon" = "none";
   private path?: L.Polyline;
   private popup?: ZDPopup;
 
@@ -86,6 +92,7 @@ export class ZDMarker extends Marker {
           className: "zd-location-label",
         })
         .openTooltip();
+      marker.labelVariant = "plain";
     }
 
     if (json.path) {
@@ -156,19 +163,26 @@ export class ZDMarker extends Marker {
 
   public handleZoom(zoom: number): void {
     if (this.zoomAdjustedCoords != undefined) {
-      this.setLatLng(this.zoomAdjustedCoords[zoom] ?? this.originalLatLng);
+      const adjusted = this.zoomAdjustedCoords[zoom] ?? this.originalLatLng;
+      const current = this.getLatLng();
+      if (current.lat !== adjusted[0] || current.lng !== adjusted[1]) {
+        this.setLatLng(adjusted);
+      }
     }
 
     if (this.showLabelForZoomLevel != undefined) {
-      if (this.showLabelForZoomLevel <= zoom) {
+      const wantsLabel = this.showLabelForZoomLevel <= zoom;
+      if (wantsLabel && this.labelVariant !== "withIcon") {
         this.bindTooltip(this.name, {
           permanent: true,
           direction: "center",
           className: "zd-location-label zd-location-label--with-icon",
           offset: [0, this.labelOffset ?? 0],
         });
-      } else {
+        this.labelVariant = "withIcon";
+      } else if (!wantsLabel && this.labelVariant !== "none") {
         this.unbindTooltip();
+        this.labelVariant = "none";
       }
     }
   }

@@ -3,9 +3,6 @@ import { ControlPane } from "./ControlPane";
 import type { ZDMarker } from "../ZDMarker";
 import type { MapLayer } from "../MapLayer";
 import { faSearch } from "@fortawesome/free-solid-svg-icons/faSearch";
-import { library } from "@fortawesome/fontawesome-svg-core";
-
-library.add(faSearch);
 
 export interface LayerSearchResults {
   layer: MapLayer;
@@ -21,7 +18,7 @@ export class SearchControl extends ControlPane {
     resultSelected: (selection: ZDMarker, layer: MapLayer) => void
   ) {
     super({
-      icon: "fa-search",
+      faIcon: faSearch,
       title: "Search",
     });
 

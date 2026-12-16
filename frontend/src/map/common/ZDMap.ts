@@ -14,7 +14,6 @@ import { LatLngBounds, Map, Point } from "leaflet";
 import { ObjectsControl } from "./Controls/ObjectsControl";
 import type { Options as ObjectsControlOptions } from "./Controls/ObjectsControl";
 import { ControlDock } from "./Controls/ControlDock";
-import { dom } from "@fortawesome/fontawesome-svg-core";
 import { Dialog } from "./Dialog";
 import { FilterControl } from "./Controls/FilterControl";
 import type { ICategory } from "./ICategory";
@@ -28,8 +27,6 @@ import { WikiConnector } from "./WikiConnector";
 import type { ZDMarker } from "./ZDMarker";
 import { ZoomControl } from "./Controls/ZoomControl";
 import type { ZDHandler } from "./Handlers/ZDHandler";
-
-dom.watch();
 
 export interface ZDMapOptions extends L.MapOptions {
   directory: string;

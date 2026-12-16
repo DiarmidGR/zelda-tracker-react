@@ -4,9 +4,6 @@ import type { ICategory } from "../ICategory";
 import type { LocalStorage } from "../LocalStorage";
 import type { MapLayer } from "../MapLayer";
 import { faFilter } from "@fortawesome/free-solid-svg-icons/faFilter";
-import { library } from "@fortawesome/fontawesome-svg-core";
-
-library.add(faFilter);
 
 interface LegendItem {
   category: ICategory;
@@ -34,7 +31,7 @@ export class FilterControl extends ControlPane {
     settingsStore: LocalStorage
   ) {
     super({
-      icon: "fa-filter",
+      faIcon: faFilter,
       title: "Filter",
     });
 

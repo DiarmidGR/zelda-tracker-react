@@ -5,10 +5,7 @@ import type { WikiConnector } from "../WikiConnector";
 import type { MapLayer } from "../MapLayer";
 import type { LocalStorage } from "../LocalStorage";
 import { faCog } from "@fortawesome/free-solid-svg-icons/faCog";
-import { library } from "@fortawesome/fontawesome-svg-core";
 import type { ZDHandler } from "../Handlers/ZDHandler";
-
-library.add(faCog);
 
 type ToggleableSettingsRowConfig = {
   settingsContent: HTMLTableElement;
@@ -87,7 +84,7 @@ export class SettingsControl extends ControlPane {
     controls: ControlDock
   ) {
     super({
-      icon: "fa-cog",
+      faIcon: faCog,
       title: "Settings",
     });
 

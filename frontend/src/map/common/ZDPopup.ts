@@ -1,20 +1,11 @@
 import { DomEvent, DomUtil, Popup } from "leaflet";
-import { dom, library } from "@fortawesome/fontawesome-svg-core";
 import type { WikiConnector } from "./WikiConnector";
 import { faCheck } from "@fortawesome/free-solid-svg-icons/faCheck";
 import { faCircleNotch } from "@fortawesome/free-solid-svg-icons/faCircleNotch";
 import { faEdit } from "@fortawesome/free-solid-svg-icons/faEdit";
 import { faExclamationCircle } from "@fortawesome/free-solid-svg-icons/faExclamationCircle";
 import { faUndo } from "@fortawesome/free-solid-svg-icons/faUndo";
-
-library.add(
-  faCheck,
-  faUndo,
-  faEdit,
-  faCircleNotch,
-  faExclamationCircle
-);
-dom.watch();
+import { createFaIcon } from "./FaIcon";
 
 /* Const object plus union type rather than an enum (the tracker's tsconfig
  * forbids non-erasable runtime syntax). */
@@ -105,8 +96,9 @@ export class ZDPopup extends Popup {
       "zd-popup__control zd-popup__control--complete",
       this.controls
     );
-    DomUtil.create("i", "fas fa-check", completeButton).title =
-      "Mark completed";
+    completeButton.appendChild(
+      createFaIcon(faCheck, { title: "Mark completed" })
+    );
     DomEvent.addListener(completeButton, "click", () => {
       this.myOptions.wiki.complete(this.myOptions.id);
       this.markCompleted();
@@ -118,8 +110,9 @@ export class ZDPopup extends Popup {
       "zd-popup__control zd-popup__control--uncomplete",
       this.controls
     );
-    DomUtil.create("i", "fas fa-undo", uncompleteButton).title =
-      "Mark not completed";
+    uncompleteButton.appendChild(
+      createFaIcon(faUndo, { title: "Mark not completed" })
+    );
     DomEvent.addListener(uncompleteButton, "click", () => {
       this.myOptions.wiki.uncomplete(this.myOptions.id);
       this.markUncompleted();
@@ -147,7 +140,7 @@ export class ZDPopup extends Popup {
       );
       editButton.setAttribute("target", "_blank");
       editButton.setAttribute("href", editLink);
-      DomUtil.create("i", "fas fa-edit", editButton).title = "Edit";
+      editButton.appendChild(createFaIcon(faEdit, { title: "Edit" }));
     }
 
     this.setContent(this.container);
@@ -306,7 +299,11 @@ export class ZDPopup extends Popup {
       "zd-popup__loading-indicator",
       this.body
     );
-    DomUtil.create("i", "fas fa-circle-notch fa-spin fa-3x fa-fw", loading);
+    loading.appendChild(
+      createFaIcon(faCircleNotch, {
+        classes: ["fa-spin", "fa-3x", "fa-fw"],
+      })
+    );
   }
 
   private loadContent(content: string): void {
@@ -330,7 +327,9 @@ export class ZDPopup extends Popup {
     this.contentState = ContentState.Error;
     DomUtil.empty(this.body);
     const error = DomUtil.create("div", "zd-popup__error-indicator", this.body);
-    DomUtil.create("i", "fas fa-exclamation-circle fa-3x fa-fw", error);
+    error.appendChild(
+      createFaIcon(faExclamationCircle, { classes: ["fa-3x", "fa-fw"] })
+    );
     const message = DomUtil.create("p", "", this.body);
     message.innerHTML = "Failed to load content";
   }

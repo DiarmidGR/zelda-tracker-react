@@ -1,7 +1,12 @@
 import { DomEvent, DomUtil } from "leaflet";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { createFaIcon } from "../FaIcon";
 
 export interface Options {
-  icon: string;
+  /** FontAwesome icon, rendered inline as SVG. Mutually exclusive with `icon`. */
+  faIcon?: IconDefinition;
+  /** Image URL used as the button's background image. Mutually exclusive with `faIcon`. */
+  icon?: string;
   title: string;
 }
 
@@ -14,9 +19,9 @@ export class ControlPane {
 
   protected constructor(options: Options) {
     this.button = DomUtil.create("div", "zd-control__button");
-    if (options.icon.startsWith("fa-")) {
-      DomUtil.create("i", `fa ${options.icon}`, this.button);
-    } else {
+    if (options.faIcon) {
+      this.button.appendChild(createFaIcon(options.faIcon));
+    } else if (options.icon) {
       this.button.style.backgroundImage = `url('${options.icon}')`;
     }
     this.button.title = options.title;
