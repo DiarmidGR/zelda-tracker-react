@@ -75,8 +75,14 @@ body {
   flex-direction: column;
 }
 
+/* The site's content column. 1280px is the de-facto cap for dense app
+ * layouts — Bootstrap and Tailwind container breakpoints land at 1320/1280 —
+ * wide enough for five card columns on a 1440px laptop with comfortable
+ * margins on larger screens, while the 100% - 2rem floor keeps phone gutters
+ * intact. Everything (collection workspaces, the map, the header band) lives
+ * in this one column, so the width change is consistent site-wide. */
 .wrap {
-  width: min(1100px, 100% - 2rem);
+  width: min(1280px, 100% - 2rem);
   margin-inline: auto;
 }
 
