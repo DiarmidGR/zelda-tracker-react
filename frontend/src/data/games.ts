@@ -23,6 +23,9 @@ export interface CollectionMeta {
    * piece counts (the map) set this false — there is no completion to
    * report. Defaults to true. */
   showCount?: boolean;
+  /** False for placeholders whose data has not landed yet (future updates):
+   * the chip renders disabled and stays quiet. Defaults to true. */
+  ready?: boolean;
 }
 
 export interface GameMeta {
@@ -90,11 +93,13 @@ const trackedGames: GameMeta[] = (() => {
 })();
 
 /* Breath of the Wild has no generated collections yet — what it has is the
- * ported interactive map (src/map/). The map is modelled as the game's one
- * collection so the header renders it like any other game/chip pair; its id
- * doubles as the selection (URL hash #botw-map) that App swaps the main
- * view for the map. BotW was the last coming-soon placeholder; once its
- * collections are generated they join trackedGames and this entry goes. */
+ * ported interactive map (src/map/). The map is modelled as a collection so
+ * the header renders it like any other game/chip pair; its id doubles as the
+ * selection (URL hash #botw-map) that App swaps the main view for the map.
+ * The two quest boards are future updates: they sit in the chip row as
+ * disabled placeholders until their data lands. BotW was the last
+ * coming-soon placeholder; once its collections are generated they join
+ * trackedGames and this entry goes. */
 export const BOTW_MAP_COLLECTION_ID = 'botw-map';
 
 export const MAP_GAMES: GameMeta[] = [
@@ -102,7 +107,10 @@ export const MAP_GAMES: GameMeta[] = [
     id: 'botw',
     title: 'Breath of the Wild',
     navIcon: '/icons/botw.png',
-    titleLogo: null,
+    /* The same fixed-slot title artwork the tracked games carry in the
+       header band — with it present the band's subtitle normalizes to the
+       shared "Collectible tracker" label instead of the name fallback. */
+    titleLogo: '/titles/botw.webp',
     collections: [
       {
         id: BOTW_MAP_COLLECTION_ID,
@@ -110,6 +118,24 @@ export const MAP_GAMES: GameMeta[] = [
         icon: '/icons/botw-map.webp',
         total: 0,
         showCount: false,
+      },
+      {
+        id: 'botw-side-quests',
+        label: 'Side Quests',
+        /* The map's own legend emblems, so the placeholder chips speak the
+           same visual language as the markers they will track. */
+        icon: '/botw/icons/sidequest.png',
+        total: 0,
+        showCount: false,
+        ready: false,
+      },
+      {
+        id: 'botw-shrine-quests',
+        label: 'Shrine Quests',
+        icon: '/botw/icons/shrinequest.png',
+        total: 0,
+        showCount: false,
+        ready: false,
       },
     ],
   },

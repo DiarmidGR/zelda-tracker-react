@@ -206,12 +206,18 @@ export default function Header({
             >
               {activeGame.collections.map((collection) => {
                 const active = collection.id === activeCollection.id;
+                /* Future-update placeholders render disabled and quiet until
+                   their data lands, the same treatment the game row gives a
+                   game with no collections yet. */
+                const ready = collection.ready !== false;
                 return (
                   <button
                     key={collection.id}
                     type="button"
                     className={active ? 'active' : undefined}
                     aria-pressed={active}
+                    disabled={!ready}
+                    title={ready ? undefined : `${collection.label} — coming soon`}
                     onClick={() => onSelect(collection.id)}
                   >
                     {collection.icon && (
