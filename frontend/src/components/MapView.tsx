@@ -15,8 +15,19 @@ export default function MapView() {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    const { dispose } = createBotWMap(container);
-    return dispose;
+    const { map, dispose } = createBotWMap(container);
+    // The map's height is whatever the page's flex column leaves it between
+    // header and footer, so the container box shifts once webfonts and late
+    // CSS settle after mount — cold loads especially. Leaflet only recomputes
+    // its size on window resize events, so without this the map stays
+    // misaligned until the visitor resizes the window or toggles fullscreen:
+    // black gaps where tiles don't cover, zoom centred on stale geometry.
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      dispose();
+    };
   }, []);
 
   return (
