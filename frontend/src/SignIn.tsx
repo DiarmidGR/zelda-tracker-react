@@ -112,7 +112,7 @@ export default function SignIn() {
     <>
       <main className="signin">
         <h1 className="signin-brand">
-          The Legend of <span className="gold">Zelda</span>
+          <span className="gold">Zelda</span> Tracker
         </h1>
         <p className="subtitle">Collectible Tracker</p>
 

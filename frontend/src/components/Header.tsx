@@ -112,7 +112,7 @@ export default function Header({
           real sign-out. */}
       <div className="wrap header-bar">
         <h1 className="brand">
-          The Legend of <span className="gold">Zelda</span>
+          <span className="gold">Zelda</span> Tracker
         </h1>
         {user ? (
           <a
