@@ -77,23 +77,29 @@
   width: 100%;
 }
 
+/* The row's footprint is fixed: the button owns a 52px height — 54px with
+ * the segmented hairline around it, exactly the row's pre-artwork size —
+ * and the artwork is sized to sit inside it, so the tabs can grow without
+ * the header ever getting taller. */
 .game-switch button {
   flex: 1 1 0;
   min-width: 0;
+  height: 52px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 0.4rem;
+  padding: 0;
   font-size: 0.95rem;
 }
 
 /* The whole tab is the artwork: Zelda Dungeon's game-nav icon carries the
- * game's title in the image, so the icon runs large enough for its built-in
- * lettering to stay readable at every width — the row spreads the tabs
- * evenly, and the fixed square keeps the header from reflowing. */
+ * game's title in the image, so it runs near its native 60px — close to
+ * 1:1 on screen, which is what keeps the built-in lettering crisp (the
+ * old 38px render shrank it to ~2/3 and softened the text). The hairline
+ * cells tile the artwork edge-to-edge, the way ZD's own games bar does. */
 .game-switch .game-icon {
-  width: 38px;
-  height: 38px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
   flex: none;
 }
@@ -243,6 +249,16 @@
  * Responsive                                                          *
  * ------------------------------------------------------------------ */
 
+/* Below ~540px nine tabs spread across the row leave cells narrower than
+ * the artwork, so the icons step down to the size the tightest phones
+ * (390px: ~40px cells) can hold without touching their seams. */
+@media (max-width: 540px) {
+  .game-switch .game-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
 @media (max-width: 640px) {
   /* Narrow screens turn the chip row into a vertical column in the space
    * beside the artwork: one collection per row, each as wide as the column,
@@ -296,7 +312,7 @@
 
 /* Comfortable touch targets on coarse pointers: the chips get taller rows,
  * and the bar's sign-out chip stays a comfortable tap. (The game-switch
- * buttons already measure ~52px tall around their artwork and are left
+ * buttons already measure 54px tall around their artwork and are left
  * alone.) */
 @media (pointer: coarse) {
   .btn.signout {
