@@ -102,9 +102,14 @@ const trackedGames: GameMeta[] = (() => {
  * trackedGames and this entry goes. */
 export const BOTW_MAP_COLLECTION_ID = 'botw-map';
 
+/* The BotW game group's id. The map is the only thing it carries today, so the
+ * header's hover warm-up keys off this to preload the map's data (see
+ * map/preload.ts) rather than a generated content chunk. */
+export const BOTW_GAME_ID = 'botw';
+
 export const MAP_GAMES: GameMeta[] = [
   {
-    id: 'botw',
+    id: BOTW_GAME_ID,
     title: 'Breath of the Wild',
     navIcon: '/icons/botw.png',
     /* The same fixed-slot title artwork the tracked games carry in the

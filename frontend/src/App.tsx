@@ -9,7 +9,9 @@ import Footer from './components/Footer';
 import Fairy from './components/Fairy';
 import { COLLECTION_INDEX } from './data/collections';
 import { loadGame, preloadGame } from './data/content/loaders';
+import { preloadBotWMap } from './map/preload';
 import {
+  BOTW_GAME_ID,
   BOTW_MAP_COLLECTION_ID,
   findCollection,
   firstCollection,
@@ -157,6 +159,16 @@ function App() {
     setSelectedId(id);
     const want = `#${id}`;
     if (window.location.hash !== want) window.location.hash = want;
+  }, []);
+
+  /* Warm a tab's content on hover/focus so selecting it later is instant. The
+   * eight generated games warm their lazy content chunk; Breath of the Wild has
+   * no chunk (its map ships in the main bundle), so its tab warms the map's
+   * marker JSONs and default-view tiles instead. Fire-and-forget, safe to call
+   * repeatedly. */
+  const handlePreload = useCallback((gameId: string) => {
+    preloadGame(gameId);
+    if (gameId === BOTW_GAME_ID) preloadBotWMap();
   }, []);
 
   // Back/forward jumps and hand-edited hashes. Our own writes always land
@@ -407,7 +419,7 @@ function App() {
         counts={tabCounts}
         user={user}
         onSignOut={signOut}
-        onPreload={preloadGame}
+        onPreload={handlePreload}
       />
       {isMapSelection ? (
         /* The map view replaces the whole collection workspace: no stats,

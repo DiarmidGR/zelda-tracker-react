@@ -16,7 +16,30 @@ import { Layer } from "./common/Layer";
 import { ZDMap } from "./common/ZDMap";
 import "./style.scss";
 
-const JSON_VER = "1";
+/* Cache-busting version for the marker JSONs; the hover warm-up (preload.ts)
+ * fetches the same URLs so its responses are the ones the map reads from
+ * cache. Bump together with the marker data. */
+export const JSON_VER = "1";
+
+/* The map's geometry, shared with the hover warm-up so the tiles it warms are
+ * exactly the ones the default view requests. Keep in sync with ZDMap.create
+ * below — the warm-up reads these to compute its tile range. */
+export const BOTW_MAP_GEOMETRY = {
+  mapSizePixels: 24000,
+  tileSizePixels: 750,
+  center: [-3750, -1900] as [number, number],
+};
+
+/* The marker JSONs the map fetches on open (in load order). The warm-up
+ * fetches the same set. seeds.json is the one file whose categories need
+ * coord normalisation before the markers are added (see normalizeSeeds). */
+export const BOTW_MARKER_FILES = [
+  "locations.json",
+  "pins.json",
+  "seeds.json",
+  "treasures.json",
+  "wiki.json",
+] as const;
 
 export interface BotWMapHandle {
   map: ZDMap;
@@ -32,15 +55,42 @@ interface RawSeed {
   loc?: string;
 }
 
+/* Reshape seeds.json's raw markers into Schema.Marker shape, keeping any
+ * extra points as a path. Mutates the categories in place and returns them —
+ * the marker layers expect Schema.Marker-shaped markers, and seeds.json is
+ * the only file that ships this alternate coord format. */
+function normalizeSeeds(categories: Schema.Category[]): Schema.Category[] {
+  categories.forEach((cat) => {
+    if (!cat || !Array.isArray(cat.layers)) return;
+    cat.layers.forEach((layer) => {
+      if (!layer || !Array.isArray(layer.markers)) return;
+      layer.markers = layer.markers.map((m) => {
+        const raw = m as unknown as RawSeed;
+        const list = Array.isArray(raw.coords)
+          ? (raw.coords as LatLngTuple[])
+          : [raw.coords as LatLngTuple];
+        return {
+          coords: list[0],
+          id: raw.id,
+          name: "Korok Seed",
+          link: `${raw.loc ?? ""}#${raw.id}`,
+          path: list.length > 1 ? list : undefined,
+        };
+      });
+    });
+  });
+  return categories;
+}
+
 export function createBotWMap(container: HTMLElement): BotWMapHandle {
   let disposed = false;
 
   const map = ZDMap.create(container, {
     directory: "botw",
     gameTitle: "Breath of the Wild",
-    mapSizePixels: 24000,
-    tileSizePixels: 750,
-    center: [-3750, -1900],
+    mapSizePixels: BOTW_MAP_GEOMETRY.mapSizePixels,
+    tileSizePixels: BOTW_MAP_GEOMETRY.tileSizePixels,
+    center: BOTW_MAP_GEOMETRY.center,
     progressCollectionId: BOTW_MAP_COLLECTION_ID,
   });
 
@@ -185,42 +235,23 @@ export function createBotWMap(container: HTMLElement): BotWMapHandle {
     return r.json();
   }
 
-  const locations = fetchJson("locations.json").then(addJson);
-  const pins = fetchJson("pins.json").then(addJson);
-  const seeds = fetchJson("seeds.json")
-    .then((categories: Schema.Category[]) => {
-      // mutate every category -> every layer -> every marker
-      categories.forEach((cat) => {
-        if (!cat || !Array.isArray(cat.layers)) return;
-        cat.layers.forEach((layer) => {
-          if (!layer || !Array.isArray(layer.markers)) return;
-          layer.markers = layer.markers.map((m) => {
-            const raw = m as unknown as RawSeed;
-            const list = Array.isArray(raw.coords)
-              ? (raw.coords as LatLngTuple[])
-              : [raw.coords as LatLngTuple];
-            return {
-              coords: list[0],
-              id: raw.id,
-              name: "Korok Seed",
-              link: `${raw.loc ?? ""}#${raw.id}`,
-              path: list.length > 1 ? list : undefined,
-            };
-          });
-        });
-      });
-
-      addJson(categories);
-    })
-    .catch((err) => {
-      console.error("Error loading/processing seeds.json", err);
-    });
-
-  const treasures = fetchJson("treasures.json").then(addJson);
-  const wiki = fetchJson("wiki.json").then(addJson);
+  /* Fetch every marker JSON and add its markers as each lands. seeds.json is
+   * the only file whose markers need reshaping first (normalizeSeeds); a
+   * failure there is logged and the rest of the map proceeds, just as the
+   * other files' failures are absorbed by allSettled below. */
+  const loads = BOTW_MARKER_FILES.map((file) => {
+    const load = fetchJson(file)
+      .then((categories) =>
+        file === "seeds.json" ? normalizeSeeds(categories) : categories
+      )
+      .then(addJson);
+    return file === "seeds.json"
+      ? load.catch((err) => console.error("Error loading/processing seeds.json", err))
+      : load;
+  });
 
   void (async () => {
-    await Promise.allSettled([locations, pins, seeds, treasures, wiki]);
+    await Promise.allSettled(loads);
     if (!disposed) {
       // Restores completion data: the account's when signed in (reconciled
       // with this device's), else the device's own localStorage completions.
