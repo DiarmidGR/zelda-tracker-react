@@ -67,6 +67,11 @@
   .zd-controls {
     display: flex;
     height: 100%;
+    /* Leaflet marks every control container pointer-events: auto via
+       .leaflet-control. Once the corner spans the whole map, the aside's box
+       would swallow map interaction everywhere except where a panel is open,
+       so hit testing belongs to the dock and the visible panel only. */
+    pointer-events: none;
   }
 
   .leaflet-left .zd-controls {
@@ -84,6 +89,7 @@
   .zd-controls__dock {
     background: black;
     display: flex;
+    pointer-events: auto;
   }
 
   .zd-controls__dock__group {
@@ -104,8 +110,13 @@
   }
 
   .zd-control__button {
+    /* Centre the glyph with flex: the icons are inline-block SVGs sitting on
+       a text baseline, so a line-height box leaves them low in the button and
+       any border or padding nudges them off-centre. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 5px;
-    line-height: 30px;
     font-size: 22px;
     text-align: center;
     color: white;
@@ -115,9 +126,18 @@
     cursor: pointer;
   }
 
+  .zd-control__button.disabled {
+    color: #bbb;
+    cursor: default;
+  }
+
   .zd-controls__pane-container {
     overflow: hidden;
     background: rgba(0, 0, 0, 0.8);
+  }
+
+  .zd-controls__pane-container.visible {
+    pointer-events: auto;
   }
 
   .zd-control__pane {
@@ -136,6 +156,15 @@
   }
 
   @media (orientation: landscape) {
+    /* Leaflet sizes its corners to their content, so percentage heights on
+       the dock and the pane container resolve against nothing and the two end
+       up different heights (and jump whenever a pane of another content
+       height becomes visible). Spanning the corner from the map's top edge
+       gives the dock column and the panel one shared, stable height. */
+    .leaflet-bottom.leaflet-left {
+      top: 0;
+    }
+
     .zd-controls {
       height: 100%;
     }
@@ -155,13 +184,15 @@
     }
 
     .zd-control__button {
-      padding-top: 2px;
       width: 30px;
       height: 28px;
     }
 
+    /* The bar marks the open pane. As an inset shadow it paints over the same
+       pixels a border would, without shrinking the content box and shifting
+       the icon off-centre. */
     .zd-control__button.selected {
-      border-right: 5px solid white;
+      box-shadow: inset -5px 0 0 0 white;
     }
 
     .zd-controls__pane-container {
@@ -176,7 +207,9 @@
 
     .zd-control__pane {
       width: calc(100% - 50px);
-      height: 100%;
+      /* Leave room for the pane's own 5px margins, or its bottom edge is
+         clipped by the container's overflow: hidden. */
+      height: calc(100% - 10px);
     }
 
     @media (min-width: 768px) {
@@ -191,6 +224,14 @@
   }
 
   @media (orientation: portrait) {
+    /* Same reason as landscape, for both axes: the corner needs a definite
+       width and height for the dock's 100% width and the panel's percentage
+       height to resolve. */
+    .leaflet-bottom.leaflet-left {
+      top: 0;
+      right: 0;
+    }
+
     .zd-controls {
       flex-direction: column-reverse;
       width: 100%;
@@ -211,14 +252,13 @@
     }
 
     .zd-control__button {
-      padding-left: 2px;
       width: 28px;
       height: 30px;
     }
 
+    /* Bar on the panel side of the dock, without shifting the icon. */
     .zd-control__button.selected {
-      margin-top: 0;
-      border-top: 5px solid white;
+      box-shadow: inset 0 5px 0 0 white;
     }
 
     .zd-controls__pane-container {
@@ -232,8 +272,11 @@
     }
 
     .zd-control__pane {
-      width: 100%;
-      height: calc(100% - 50px);
+      width: calc(100% - 10px);
+      /* The pane's 5px margins must fit inside the container: container
+         height minus 10px, the same relationship the original dvh-based
+         layout had (pane = viewport - 50px, container = viewport - 40px). */
+      height: calc(100% - 10px);
     }
 
     @media (min-height: 600px) {
@@ -257,9 +300,14 @@
     display: flex;
     flex-direction: column;
     list-style: none;
-    margin: none;
+    margin: 0;
     padding: 0;
     overflow-y: auto;
+    /* Fill the pane and scroll inside it: without min-height: 0 a flex item
+       refuses to shrink below its content and long result lists are clipped
+       by the pane container instead of scrolling. */
+    flex: 1;
+    min-height: 0;
   }
 
   .zd-search__results .zd-legend-group__body {
@@ -304,6 +352,7 @@
     display: flex;
     flex-direction: column;
     flex-grow: 1;
+    min-height: 0;
     overflow-y: auto;
   }
 
@@ -337,6 +386,14 @@
     column-count: 2;
     list-style: none;
     padding: 0;
+  }
+
+  /* FilterControl/ObjectsControl toggle this class on the ▼/▶ dropdown and
+     SearchControl puts it on every result group. The base display: none above
+     would keep all of them hidden without this rule — the upstream engine's
+     stylesheet never had the counterpart, so panes rendered empty. */
+  .zd-legend-group__body.visible {
+    display: block;
   }
 
   .zd-legend__category {
@@ -403,13 +460,6 @@
   .zd-settings__button {
     width: 50px;
     text-align: center;
-  }
-
-  //ZOOM
-  .leaflet-control a.leaflet-disabled {
-    background-color: rgba(0, 0, 0, 0.8);
-    color: #bbb;
-    cursor: default;
   }
 
   /* TOAST */
