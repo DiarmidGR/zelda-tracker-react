@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header';
+import MapView from './components/MapView';
 import Stats from './components/Stats';
 import Toolbar from './components/Toolbar';
 import Grid from './components/Grid';
@@ -8,7 +9,14 @@ import Footer from './components/Footer';
 import Fairy from './components/Fairy';
 import { COLLECTION_INDEX } from './data/collections';
 import { loadGame, preloadGame } from './data/content/loaders';
-import { findCollection, firstCollection, hasWorld, labelsOf, worldOptions } from './data/games';
+import {
+  BOTW_MAP_COLLECTION_ID,
+  findCollection,
+  firstCollection,
+  hasWorld,
+  labelsOf,
+  worldOptions,
+} from './data/games';
 import type { Collection, CollectionIndex, Piece } from './data/types';
 import {
   loadCollected,
@@ -44,12 +52,17 @@ function App() {
   // A hash in the URL wins over the remembered selection — a shared or
   // bookmarked link must open exactly the view it points at. Falls back to
   // the first collection when both are unset or stale; unknown ids fold
-  // through findCollection's legacy map onto the explicit ones.
+  // through findCollection's legacy map onto the explicit ones. The map
+  // selection (#botw-map) is not a generated collection, so it is resolved
+  // before findCollection gets a chance to fold it away.
   const [selectedId, setSelectedId] = useState(() => {
+    const fromHash = idFromHash();
+    if (fromHash === BOTW_MAP_COLLECTION_ID) return fromHash;
     const remembered = rememberedGame();
-    return findCollection(idFromHash() ?? remembered)?.id ?? firstCollection().id;
+    return findCollection(fromHash ?? remembered)?.id ?? firstCollection().id;
   });
 
+  const isMapSelection = selectedId === BOTW_MAP_COLLECTION_ID;
   const collection = findCollection(selectedId) ?? firstCollection();
   const labels = labelsOf(collection);
   const total = collection.heartPieces.length;
@@ -95,6 +108,13 @@ function App() {
    * ------------------------------------------------------------------ */
 
   useEffect(() => {
+    // The map view carries no collection progress of its own — no save to
+    // reload, no game to remember — so only the filter reset applies.
+    if (selectedId === BOTW_MAP_COLLECTION_ID) {
+      // eslint-disable-next-line set-state-in-effect
+      setFilters((f) => ({ query: '', world: 'all', status: f.status }));
+      return;
+    }
     const g = findCollection(selectedId) ?? firstCollection();
     if (!skipLoadRef.current) setCollected(loadCollected(g));
     skipLoadRef.current = false;
@@ -114,6 +134,8 @@ function App() {
    * only fetches the display data the grid, lightbox, and search need.
    * Visited games stay cached, so returning to one is synchronous. */
   useEffect(() => {
+    // The map ships its own marker data under public/botw — no content chunk.
+    if (selectedId === BOTW_MAP_COLLECTION_ID) return;
     const g = findCollection(selectedId) ?? firstCollection();
     if (content[g.gameId]) return;
     let cancelled = false;
@@ -146,6 +168,11 @@ function App() {
     const onHashChange = () => {
       const id = idFromHash();
       if (!id) return;
+      // The map selection is not a generated collection — accept it as-is.
+      if (id === BOTW_MAP_COLLECTION_ID) {
+        setSelectedId(id);
+        return;
+      }
       const g = findCollection(id);
       if (!g) {
         select(firstCollection().id);
@@ -382,61 +409,67 @@ function App() {
         onSignOut={signOut}
         onPreload={preloadGame}
       />
-      <main className="wrap">
-        <Stats collection={collection} count={collected.size} />
-        <Toolbar
-          query={filters.query}
-          world={filters.world}
-          status={filters.status}
-          hasWorld={hasWorldDimension}
-          worlds={worlds}
-          searchLabel={`Search ${labels.itemPlural}`}
-          markAllTitle={`Mark all ${total} ${labels.itemPlural} as collected`}
-          onQuery={onQuery}
-          onWorld={onWorld}
-          onStatus={onStatus}
-          onMarkAll={markAll}
-          onReset={reset}
-          onExport={exportProgress}
-          onImport={importProgress}
-        />
-        <p className="result-count" aria-live="polite">
-          {resultText}
-        </p>
-        <div className="complete-banner panel" hidden={collected.size !== total}>
-          <span className="complete-heart" aria-hidden="true">
-            {'❤'}
-          </span>
-          <span>
-            All {total} {labels.collection} collected — every last one is yours!
-          </span>
-        </div>
-        {contentReady ? (
-          <>
-            <Grid
-              pieces={visiblePieces}
-              collected={collected}
-              defaultIds={defaultIds}
-              labels={labels}
-              collection={collection}
-              onToggle={togglePiece}
-              onOpen={openLightbox}
-            />
-            <p className="no-results" hidden={visiblePieces.length !== 0}>
-              No {labels.itemPlural} match your filters.
-            </p>
-          </>
-        ) : (
-          /* The game's content chunk is still in flight — a brief, quiet
-             placeholder. Hover-preloading a tab usually makes this instant. */
-          <div className="grid-loading" role="status" aria-live="polite">
-            <span className="grid-loading-heart" aria-hidden="true">
+      {isMapSelection ? (
+        /* The map view replaces the whole collection workspace: no stats,
+           toolbar, or grid — the interactive map is the page. */
+        <MapView />
+      ) : (
+        <main className="wrap">
+          <Stats collection={collection} count={collected.size} />
+          <Toolbar
+            query={filters.query}
+            world={filters.world}
+            status={filters.status}
+            hasWorld={hasWorldDimension}
+            worlds={worlds}
+            searchLabel={`Search ${labels.itemPlural}`}
+            markAllTitle={`Mark all ${total} ${labels.itemPlural} as collected`}
+            onQuery={onQuery}
+            onWorld={onWorld}
+            onStatus={onStatus}
+            onMarkAll={markAll}
+            onReset={reset}
+            onExport={exportProgress}
+            onImport={importProgress}
+          />
+          <p className="result-count" aria-live="polite">
+            {resultText}
+          </p>
+          <div className="complete-banner panel" hidden={collected.size !== total}>
+            <span className="complete-heart" aria-hidden="true">
               {'❤'}
             </span>
-            Loading {collection.gameTitle} collection…
+            <span>
+              All {total} {labels.collection} collected — every last one is yours!
+            </span>
           </div>
-        )}
-      </main>
+          {contentReady ? (
+            <>
+              <Grid
+                pieces={visiblePieces}
+                collected={collected}
+                defaultIds={defaultIds}
+                labels={labels}
+                collection={collection}
+                onToggle={togglePiece}
+                onOpen={openLightbox}
+              />
+              <p className="no-results" hidden={visiblePieces.length !== 0}>
+                No {labels.itemPlural} match your filters.
+              </p>
+            </>
+          ) : (
+            /* The game's content chunk is still in flight — a brief, quiet
+               placeholder. Hover-preloading a tab usually makes this instant. */
+            <div className="grid-loading" role="status" aria-live="polite">
+              <span className="grid-loading-heart" aria-hidden="true">
+                {'❤'}
+              </span>
+              Loading {collection.gameTitle} collection…
+            </div>
+          )}
+        </main>
+      )}
       <Lightbox
         piece={lightboxPiece}
         total={total}

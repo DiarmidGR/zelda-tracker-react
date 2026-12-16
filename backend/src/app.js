@@ -10,7 +10,9 @@ const progressRoutes = require("./routes/progress");
 
 const app = express();
 
-app.use(express.json());
+// 1mb so a whole map's completion upload (thousands of deltas in one batch)
+// fits in a single request.
+app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
 // Health check: is the process up, and can it reach MySQL?

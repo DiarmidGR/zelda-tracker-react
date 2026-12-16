@@ -139,20 +139,26 @@ export default function Header({
         <div className="segmented game-switch" role="group" aria-label="Choose a game">
           {GAMES.map((game) => {
             const active = game.id === activeGame.id;
+            /* A game with no collections would select nothing — render it as
+               a disabled "coming soon" tab instead. (Today every game in
+               data/games.ts carries at least one collection.) */
+            const ready = game.collections.length > 0;
+            const label = ready ? game.title : `${game.title} — coming soon`;
             return (
               <button
                 key={game.id}
                 type="button"
                 className={active ? 'active' : undefined}
+                disabled={!ready}
                 aria-pressed={active}
-                aria-label={game.title}
-                title={game.title}
+                aria-label={label}
+                title={label}
                 /* Warm this game's content chunk as soon as the pointer (or
                    keyboard focus) lands on the tab, so clicking it opens with
                    no fetch wait. Fire-and-forget; safe to call repeatedly. */
-                onMouseEnter={() => onPreload(game.id)}
-                onFocus={() => onPreload(game.id)}
-                onClick={() => onSelect(game.collections[0].id)}
+                onMouseEnter={() => ready && onPreload(game.id)}
+                onFocus={() => ready && onPreload(game.id)}
+                onClick={() => ready && onSelect(game.collections[0].id)}
               >
                 {/* Game emblem to the left of the name. Decorative: the
                     button text already names the game, so the icon carries
@@ -220,16 +226,19 @@ export default function Header({
                     {/* Completion count after the name, so every tab reports
                         its own status at a glance; recomputed from storage
                         on every save so synced pairs and mirrored partner
-                        collections stay truthful. */}
-                    <span
-                      className={
-                        (counts[collection.id] ?? 0) === collection.total
-                          ? 'tab-count complete'
-                          : 'tab-count'
-                      }
-                    >
-                      {counts[collection.id] ?? 0}/{collection.total}
-                    </span>
+                        collections stay truthful. Views that are not piece
+                        counts (the map) carry no completion to report. */}
+                    {collection.showCount !== false && (
+                      <span
+                        className={
+                          (counts[collection.id] ?? 0) === collection.total
+                            ? 'tab-count complete'
+                            : 'tab-count'
+                        }
+                      >
+                        {counts[collection.id] ?? 0}/{collection.total}
+                      </span>
+                    )}
                   </button>
                 );
               })}

@@ -1,0 +1,658 @@
+/* Styles for the ported Zelda Dungeon map engine (from the maps project's
+ * src/common/style.scss), adapted for the tracker:
+ *  - everything is scoped under .zd-map-root so none of the map's generic
+ *    utility classes (.selectable, .selected, .toggleable, ...) or element
+ *    rules leak into the tracker's own styling;
+ *  - the layout follows the map container instead of the viewport (the
+ *    original page was the whole window; here the map is one view among
+ *    others), so the 100dvh/100dvw sizing becomes percentages;
+ *  - HyliaSerif is bundled locally; the Google Fonts / OpenSansBold webfont
+ *    imports are dropped in favor of the tracker's system font stack.
+ */
+@use "sass:list";
+@use "leaflet/dist/leaflet.css";
+@use "leaflet.markercluster/dist/MarkerCluster.css";
+@use "leaflet-control-window/src/L.Control.Window.css";
+
+/* Custom HyliaSerif font from https://artsyomni.com/hyliaserif */
+@font-face {
+  font-family: HyliaSerif;
+  src: url(./fonts/HyliaSerifBeta-Regular.otf);
+}
+
+/// Stroke font-character
+/// @param  {Integer} $stroke - Stroke width
+/// @param  {Color}   $color  - Stroke color
+/// @return {List}            - text-shadow list
+@function stroke($stroke, $color) {
+  $shadow: ();
+  $from: $stroke * -1;
+  @for $i from $from through $stroke {
+    @for $j from $from through $stroke {
+      $shadow: list.append($shadow, $i * 1px $j * 1px 0 $color, comma);
+    }
+  }
+  @return $shadow;
+}
+
+/// Stroke font-character
+/// @param  {Integer} $stroke - Stroke width
+/// @param  {Color}   $color  - Stroke color
+/// @return {Style}           - text-shadow
+@mixin stroke($stroke, $color) {
+  text-shadow: stroke($stroke, $color);
+}
+
+.zd-map-root {
+  /* The map fills the space the tracker's flex column leaves it (between the
+     header and the footer), with a floor so it stays usable on short screens. */
+  flex: 1;
+  width: 100%;
+  min-height: 620px;
+  /* Leaflet stacks its panes (z-index 200-700) and controls (1000) inside the
+     container; with z-index auto the container forms no stacking context and
+     those values would compete at page level, burying page chrome like the
+     cursor fairy (z-index 90). Contain the whole scale inside the widget. */
+  position: relative;
+  z-index: 0;
+  background: #000000;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  .leaflet-container {
+    background: #000000;
+  }
+
+  /* CONTROLS */
+
+  .zd-controls {
+    display: flex;
+    height: 100%;
+  }
+
+  .leaflet-left .zd-controls {
+    margin-left: 0;
+  }
+
+  .leaflet-right .zd-controls {
+    margin-right: 0;
+  }
+
+  .leaflet-bottom .zd-controls {
+    margin-bottom: 0;
+  }
+
+  .zd-controls__dock {
+    background: black;
+    display: flex;
+  }
+
+  .zd-controls__dock__group {
+    display: flex;
+    flex: 1;
+  }
+
+  .zd-controls__dock__group:nth-child(2) {
+    justify-content: center;
+  }
+
+  .zd-controls__dock__group:nth-child(3) {
+    justify-content: end;
+  }
+
+  .zd-control__button-group {
+    display: flex;
+  }
+
+  .zd-control__button {
+    margin: 5px;
+    line-height: 30px;
+    font-size: 22px;
+    text-align: center;
+    color: white;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-clip: padding-box;
+    cursor: pointer;
+  }
+
+  .zd-controls__pane-container {
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  .zd-control__pane {
+    display: none;
+    margin: 5px;
+    color: white;
+  }
+
+  .zd-control__pane.visible {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .zd-control__pane h3 {
+    font-size: 14px;
+  }
+
+  @media (orientation: landscape) {
+    .zd-controls {
+      height: 100%;
+    }
+
+    .zd-controls__dock {
+      height: 100%;
+      width: 40px;
+      flex-direction: column;
+    }
+
+    .zd-controls__dock__group {
+      flex-direction: column;
+    }
+
+    .zd-control__button-group {
+      flex-direction: column;
+    }
+
+    .zd-control__button {
+      padding-top: 2px;
+      width: 30px;
+      height: 28px;
+    }
+
+    .zd-control__button.selected {
+      border-right: 5px solid white;
+    }
+
+    .zd-controls__pane-container {
+      width: 0;
+      height: 100%;
+      transition: width 0.2s;
+    }
+
+    .zd-controls__pane-container.visible {
+      width: calc(100% - 40px);
+    }
+
+    .zd-control__pane {
+      width: calc(100% - 50px);
+      height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .zd-controls__pane-container.visible {
+        width: 330px;
+      }
+
+      .zd-control__pane {
+        width: 320px;
+      }
+    }
+  }
+
+  @media (orientation: portrait) {
+    .zd-controls {
+      flex-direction: column-reverse;
+      width: 100%;
+    }
+
+    .zd-controls__dock {
+      height: 40px;
+      width: 100%;
+      flex-direction: row;
+    }
+
+    .zd-controls__dock__group {
+      flex-direction: row;
+    }
+
+    .zd-control__button-group {
+      flex-direction: row;
+    }
+
+    .zd-control__button {
+      padding-left: 2px;
+      width: 28px;
+      height: 30px;
+    }
+
+    .zd-control__button.selected {
+      margin-top: 0;
+      border-top: 5px solid white;
+    }
+
+    .zd-controls__pane-container {
+      width: 100%;
+      height: 0;
+      transition: height 0.2s;
+    }
+
+    .zd-controls__pane-container.visible {
+      height: calc(100% - 40px);
+    }
+
+    .zd-control__pane {
+      width: 100%;
+      height: calc(100% - 50px);
+    }
+
+    @media (min-height: 600px) {
+      .zd-controls__pane-container.visible {
+        height: calc(50% - 40px);
+      }
+    }
+  }
+
+  /* SEARCH CONTROL */
+
+  .zd-search__searchbox {
+    box-sizing: border-box;
+    height: 34px;
+    min-height: 34px; // prevent flex from squishing it
+    width: 100%;
+    font-size: inherit;
+  }
+
+  .zd-search__results {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: none;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .zd-search__results .zd-legend-group__body {
+    column-count: 1;
+  }
+
+  /* FILTER/OBJECTS CONTROLS */
+
+  .zd-tabs {
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .zd-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-basis: 0;
+    flex-grow: 1;
+    height: 35px;
+  }
+
+  .zd-tab--button {
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-clip: padding-box;
+  }
+
+  .zd-tab--button.selected {
+    border-bottom: 5px solid white;
+  }
+
+  .zd-legend__categories {
+    list-style: none;
+    margin: 0;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  .zd-legend-group {
+    margin-top: 1em;
+  }
+
+  .zd-legend-group__header {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .zd-legend-group__title,
+  .zd-legend-group__dropdown {
+    color: #e1d698;
+    //Adds an outline to the text to make it stand out better
+    margin: 0px 0px 0px 0px;
+    font-family: "HyliaSerif", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: lighter !important;
+    filter: drop-shadow(-1px -1px 0px #000000) drop-shadow(1px -1px 0px #000000)
+      drop-shadow(1px 1px 0px #000000) drop-shadow(-1px 1px 0px #000000);
+  }
+
+  .zd-legend-group__dropdown {
+    margin-right: 5px;
+  }
+
+  .zd-legend-group__body {
+    display: none;
+    column-count: 2;
+    list-style: none;
+    padding: 0;
+  }
+
+  .zd-legend__category {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    height: 35px;
+    background-repeat: no-repeat;
+  }
+
+  .zd-legend__category-div {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+  }
+
+  //Changes color from black to target color for svg #e6e61d, and adds a black drop shadow
+  //https://codepen.io/sosuke/pen/Pjoqqp
+  .zd-legend__icon__svg,
+  .zd-marker-icon-svg {
+    filter: invert(90%) sepia(51%) saturate(731%) hue-rotate(359deg)
+      brightness(89%) contrast(104%) drop-shadow(-1px -1px 0px #000000)
+      drop-shadow(1px -1px 0px #000000) drop-shadow(1px 1px 0px #000000)
+      drop-shadow(-1px 1px 0px #000000);
+  }
+
+  //Fix SVG alignment with the custom fonts
+  .svg-inline--fa {
+    vertical-align: -0.1em;
+  }
+
+  .toggleable {
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+  }
+
+  .hideable {
+    display: none;
+  }
+
+  .selectable {
+    cursor: pointer;
+    transition: color 0.2s;
+    color: rgba($color: #ffffff, $alpha: 0.7);
+  }
+
+  .selected {
+    color: rgba($color: #ffffff, $alpha: 1) !important;
+    text-decoration: underline;
+  }
+
+  /* SETTINGS CONTROL */
+
+  .zd-settings__setting {
+    height: 30px;
+  }
+
+  .zd-settings__label {
+    text-align: left;
+  }
+
+  .zd-settings__button {
+    width: 50px;
+    text-align: center;
+  }
+
+  //ZOOM
+  .leaflet-control a.leaflet-disabled {
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #bbb;
+    cursor: default;
+  }
+
+  /* TOAST */
+
+  .zd-toast-container {
+    max-width: 100%;
+    width: 500px;
+  }
+
+  .leaflet-right .leaflet-control.zd-toast-container {
+    margin-right: 0;
+  }
+
+  .leaflet-top .leaflet-control.zd-toast-container {
+    margin-top: 0;
+  }
+
+  .zd-toast {
+    margin: 1em;
+    padding: 1em;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+  }
+
+  .zd-toast--sticky {
+    margin: 0;
+  }
+
+  .zd-toast--link {
+    cursor: pointer;
+  }
+
+  @media (orientation: portrait) {
+    .zd-toast-container {
+      width: 100%;
+    }
+  }
+
+  @media (orientation: landscape) {
+    .zd-toast-container {
+      max-width: calc(100% - 370px);
+    }
+  }
+
+  /* LOCATION TEXT LABELS */
+
+  .leaflet-tooltip-pane {
+    z-index: 550; /* put location text labels underneath markers */
+  }
+
+  .leaflet-tooltip.zd-location-label {
+    background-color: transparent;
+    border: transparent;
+    box-shadow: none;
+  }
+
+  // Both classes sit on the map container itself, so match on the same node.
+  &.zd-map-botw .leaflet-tooltip.zd-location-label {
+    font-size: 18px;
+    color: #f8efae;
+    @include stroke(1, #977f41);
+  }
+
+  /* MARKERS */
+
+  .zd-marker-cluster > div {
+    background-clip: padding-box;
+    overflow: hidden;
+  }
+
+  .zd-marker-cluster > div > div {
+    margin-left: 5px;
+    margin-top: 5px;
+    text-align: center;
+    font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif;
+  }
+
+  .zd-marker-cluster--small > div {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  .zd-marker-cluster--small > div > div {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+  }
+
+  .zd-marker-cluster--small > div > div > span {
+    line-height: 30px;
+  }
+
+  .zd-marker-cluster--medium > div {
+    width: 50px;
+    height: 50px;
+    border-radius: 25px;
+  }
+
+  .zd-marker-cluster--medium > div > div {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  .zd-marker-cluster--medium > div > div > span {
+    line-height: 40px;
+  }
+
+  .zd-marker-cluster--large > div {
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+  }
+
+  .zd-marker-cluster--large div > div {
+    width: 50px;
+    height: 50px;
+    border-radius: 25px;
+  }
+
+  .zd-marker-cluster--large > div > div > span {
+    line-height: 50px;
+  }
+
+  /* POPUPS */
+
+  .zd-popup__loading-indicator {
+    text-align: center;
+    color: white;
+  }
+
+  .zd-popup__error-indicator {
+    text-align: center;
+    color: white;
+  }
+
+  .zd-popup__footer {
+    text-align: center;
+    font-style: italic;
+  }
+
+  .zd-popup__controls {
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .zd-popup__controls .zd-popup__control {
+    color: white;
+  }
+
+  .zd-popup__controls .zd-popup__control:hover {
+    color: #7f7f7f;
+    cursor: pointer;
+  }
+
+  .zd-popup__control + .zd-popup__control,
+  .zd-popup__coordinate + .zd-popup__coordinate {
+    margin-left: 18px;
+  }
+
+  .zd-popup__control--uncomplete {
+    display: none;
+  }
+
+  .zd-popup__controls--completed .zd-popup__control--complete {
+    display: none;
+  }
+
+  .zd-popup__controls--completed .zd-popup__control--uncomplete {
+    display: inline-block;
+    margin-left: 0;
+  }
+
+  .zd-popup__controls--noedit .zd-popup__control--edit {
+    display: none;
+  }
+
+  .internal-link {
+    border-bottom: 1px dashed white;
+    cursor: pointer;
+  }
+
+  .zd-popup li.gallerybox {
+    display: block;
+  }
+
+  .zd-popup__title {
+    font-family: "HyliaSerif", "Segoe UI", system-ui, sans-serif;
+    font-weight: lighter;
+  }
+
+  // Wiki content in popups
+
+  .zd-popup a {
+    color: #0096ff;
+  }
+
+  .zd-popup__body figure {
+    margin: 0; // fix margins on images
+  }
+
+  .zd-popup__body .center {
+    width: 100%;
+    text-align: center;
+  }
+
+  .zd-popup__body *.center * {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  //Contribute links etc...
+  .leaflet-popup-content a {
+    color: #0096ff;
+  }
+
+  .leaflet-popup-content-wrapper {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  .leaflet-popup-tip {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  .leaflet-popup-content {
+    color: white;
+  }
+
+  .leaflet-container a.leaflet-popup-close-button {
+    color: white;
+  }
+
+  .zd-popup__body {
+    margin-bottom: 0.5em;
+  }
+
+  .zd-popup__footer {
+    margin-bottom: 0.5em;
+  }
+
+  /* Modal dialogs (leaflet-control-window) are centered on the map container. */
+  .leaflet-control-window-wrapper {
+    position: absolute;
+  }
+}

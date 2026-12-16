@@ -109,6 +109,19 @@
   flex: none;
 }
 
+/* Placeholder tab (a game with no collections yet — COMING_SOON_GAMES in
+ * src/data/games.ts): disabled until its data lands, so it stays quiet —
+ * dimmed, no hover invitation, and no pointer that suggests a click. */
+.game-switch button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.game-switch button:disabled:hover {
+  color: var(--text-dim);
+  background: transparent;
+}
+
 /* In the header band the subtitle sits above the chips, so its spacing
  * flips; the sign-in page keeps the global margin above (index.css). */
 .site-header .subtitle {
@@ -265,6 +278,12 @@
 @media (max-width: 1000px) {
   .game-switch .game-name {
     display: none;
+  }
+
+  /* Placeholder tabs carry no emblem, so their name stays (ellipsized like
+   * the wide-screen tabs) instead of the cell going blank. */
+  .game-switch button:disabled .game-name {
+    display: inline;
   }
 
   .active-game {

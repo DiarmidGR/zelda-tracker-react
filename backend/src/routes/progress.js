@@ -9,8 +9,12 @@ const { requireAuth } = require("../middleware/auth");
 const router = express.Router();
 
 const COLLECTION_RE = /^[a-z0-9][a-z0-9-]{0,63}$/i;
-const ITEM_RE = /^[\x21-\x7E]{1,64}$/; // printable ASCII, no whitespace
-const MAX_CHANGES = 1000;
+// Printable ASCII, whitespace included: map marker ids carry spaces
+// ("Akkala Tower"), while collection ids stay the tracker's slugs.
+const ITEM_RE = /^[\x20-\x7E]{1,64}$/;
+// One batch can carry a whole map's completion upload — BotW has ~3,500
+// markers — and the guest-to-account reconciliation that follows it.
+const MAX_CHANGES = 5000;
 
 router.use(requireAuth);
 

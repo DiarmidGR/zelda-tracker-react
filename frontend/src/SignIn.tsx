@@ -31,6 +31,15 @@ async function postJson(url: string, body: Record<string, string>): Promise<void
   }
 }
 
+/* Where a successful sign-in lands: the ?next= the door was opened with (the
+ * map's sign-in prompt sends the visitor's current path, e.g. /#botw-map),
+ * validated to a same-site path so it can't be turned into an open redirect;
+ * otherwise the tracker's front page. */
+function nextTarget(): string {
+  const next = new URLSearchParams(window.location.search).get('next');
+  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
+}
+
 export default function SignIn() {
   const [signInError, setSignInError] = useState<string | null>(null);
   const [registerError, setRegisterError] = useState<string | null>(null);
@@ -46,7 +55,7 @@ export default function SignIn() {
   useEffect(() => {
     fetch('/api/auth/me')
       .then((res) => {
-        if (res.ok) window.location.replace('/');
+        if (res.ok) window.location.replace(nextTarget());
       })
       .catch(() => {
         /* Backend unreachable (static preview) — stay put. */
@@ -75,7 +84,7 @@ export default function SignIn() {
         email: String(form.get('email') ?? ''),
         password: String(form.get('password') ?? ''),
       });
-      window.location.assign('/');
+      window.location.assign(nextTarget());
     } catch (err) {
       setSignInError(err instanceof Error ? err.message : String(err));
     }
@@ -93,7 +102,7 @@ export default function SignIn() {
     }
     try {
       await postJson('/api/auth/register', { email, password });
-      window.location.assign('/');
+      window.location.assign(nextTarget());
     } catch (err) {
       setRegisterError(err instanceof Error ? err.message : String(err));
     }

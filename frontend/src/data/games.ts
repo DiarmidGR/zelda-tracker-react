@@ -19,6 +19,10 @@ export interface CollectionMeta {
   icon: string | null;
   /** Total pieces in the collection. */
   total: number;
+  /** Show the collected/total count badge on the chip. Views that are not
+   * piece counts (the map) set this false — there is no completion to
+   * report. Defaults to true. */
+  showCount?: boolean;
 }
 
 export interface GameMeta {
@@ -60,8 +64,8 @@ export function normalizeCollectionId(id: string): string {
   return LEGACY_COLLECTION_IDS[id] ?? id;
 }
 
-/** The game groups for the header's tab row, in first-appearance order. */
-export const GAMES: GameMeta[] = (() => {
+/* The tracked game groups, in first-appearance order of their collections. */
+const trackedGames: GameMeta[] = (() => {
   const groups: GameMeta[] = [];
   for (const collection of COLLECTION_INDEX) {
     let group = groups.find((g) => g.id === collection.gameId);
@@ -84,6 +88,36 @@ export const GAMES: GameMeta[] = (() => {
   }
   return groups;
 })();
+
+/* Breath of the Wild has no generated collections yet — what it has is the
+ * ported interactive map (src/map/). The map is modelled as the game's one
+ * collection so the header renders it like any other game/chip pair; its id
+ * doubles as the selection (URL hash #botw-map) that App swaps the main
+ * view for the map. BotW was the last coming-soon placeholder; once its
+ * collections are generated they join trackedGames and this entry goes. */
+export const BOTW_MAP_COLLECTION_ID = 'botw-map';
+
+export const MAP_GAMES: GameMeta[] = [
+  {
+    id: 'botw',
+    title: 'Breath of the Wild',
+    navIcon: '/icons/botw.png',
+    titleLogo: null,
+    collections: [
+      {
+        id: BOTW_MAP_COLLECTION_ID,
+        label: 'Map',
+        icon: '/icons/botw-map.webp',
+        total: 0,
+        showCount: false,
+      },
+    ],
+  },
+];
+
+/** The game groups for the header's tab row: the tracked games in
+ * first-appearance order, then the map-only games. */
+export const GAMES: GameMeta[] = [...trackedGames, ...MAP_GAMES];
 
 /** Look a collection up by id (legacy ids fold onto the new ones); null when
  * unknown. Returns the light index entry — display fields come from the
