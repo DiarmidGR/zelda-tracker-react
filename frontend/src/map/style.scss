@@ -116,6 +116,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Anchor for the selected-pane indicator drawn in the margin gap below. */
+    position: relative;
     margin: 5px;
     font-size: 22px;
     text-align: center;
@@ -188,11 +190,17 @@
       height: 28px;
     }
 
-    /* The bar marks the open pane. As an inset shadow it paints over the same
-       pixels a border would, without shrinking the content box and shifting
-       the icon off-centre. */
-    .zd-control__button.selected {
-      box-shadow: inset -5px 0 0 0 white;
+    /* The bar marks the open pane, on the seam toward the panel. It lives in
+       the button's 5px margin gap: icons are up to 27.5px wide in a 30px
+       button, so any bar drawn inside the button clips into the glyph. */
+    .zd-control__button.selected::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      width: 5px;
+      background: white;
     }
 
     .zd-controls__pane-container {
@@ -256,9 +264,16 @@
       height: 30px;
     }
 
-    /* Bar on the panel side of the dock, without shifting the icon. */
-    .zd-control__button.selected {
-      box-shadow: inset 0 5px 0 0 white;
+    /* Bar on the seam toward the panel (above the dock), out of the glyph's
+       way — same reasoning as the landscape rule. */
+    .zd-control__button.selected::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 5px;
+      background: white;
     }
 
     .zd-controls__pane-container {
