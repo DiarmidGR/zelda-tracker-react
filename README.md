@@ -87,3 +87,12 @@ environment variables — see the comments in that file.
     cd frontend
     npm run build        # tsc + vite build
     npm run lint         # oxlint
+
+## Credits & legal
+
+Fan-made tracker · not affiliated with Nintendo. The Legend of Zelda © Nintendo.
+
+Collectible data from the [Zelda Dungeon Wiki](https://www.zeldadungeon.net/wiki/);
+game icons from [Zelda Dungeon](https://www.zeldadungeon.net/).
+
+© Diarmid Rendell · [GitHub](https://github.com/DiarmidGR)

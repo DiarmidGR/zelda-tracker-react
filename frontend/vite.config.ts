@@ -34,6 +34,13 @@ function cacheMapAssets(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), cacheMapAssets()],
+  /* The footer's "last modified" stamp: when this bundle was built. A build
+   * timestamp rather than a git date because .git never enters the Docker
+   * build context (.dockerignore excludes it), so a git query would have to
+   * fail inside the image build. */
+  define: {
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   // The backend (backend/, Express on :3000) owns the /api surface — auth and
   // progress. In dev the Vite server proxies those paths through, so the
   // frontend's same-origin fetch('/api/...') calls hit the real backend with

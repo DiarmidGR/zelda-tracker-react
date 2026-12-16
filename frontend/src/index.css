@@ -592,6 +592,13 @@ body {
   text-underline-offset: 0.15em;
 }
 
+/* The middots between the footer's three items: breathing room, and dimmed
+ * enough that the eye lands on the words, not the punctuation. */
+.site-footer__sep {
+  margin: 0 0.55em;
+  opacity: 0.55;
+}
+
 /* ------------------------------------------------------------------ *
  * Sign in (signin.html) — one hairline panel set on the night sheet  *
  * ------------------------------------------------------------------ */

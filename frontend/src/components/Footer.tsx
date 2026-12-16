@@ -1,29 +1,24 @@
-/* The site footer: provenance and credits. Static markup, identical to the
- * original index.html. */
+/* The site footer: one quiet line — copyright, GitHub, and when this build
+ * was made. Provenance and the Nintendo disclaimer live in the README. */
 export default function Footer() {
+  const built = new Date(__BUILD_TIME__);
+  const date = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(built);
+
   return (
     <footer className="site-footer">
       <div className="wrap">
         <p>
-          Fan-made tracker &middot; not affiliated with Nintendo. The Legend of Zelda &copy;
-          Nintendo.
-        </p>
-        <p>
-          Collectible data from the{' '}
-          <a href="https://www.zeldadungeon.net/wiki/" rel="noopener">
-            Zelda Dungeon Wiki
-          </a>
-          ; game icons from{' '}
-          <a href="https://www.zeldadungeon.net/" rel="noopener">
-            Zelda Dungeon
-          </a>
-          .
-        </p>
-        <p>
-          &copy; Diarmid Rendell &middot;{' '}
+          &copy; {built.getFullYear()} Diarmid Rendell
+          <span className="site-footer__sep">&middot;</span>
           <a href="https://github.com/DiarmidGR" rel="noopener">
             GitHub
           </a>
+          <span className="site-footer__sep">&middot;</span>
+          Last modified {date}
         </p>
       </div>
     </footer>
