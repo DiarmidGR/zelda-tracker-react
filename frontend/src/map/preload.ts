@@ -1,19 +1,16 @@
 /* Hover warm-up for the Breath of the Wild map.
  *
- * The map's JavaScript ships in the main bundle (MapView is a static import),
- * so there is no lazy content chunk to warm the way the eight generated games
- * have. What opening the map actually waits on is its data: the five marker
- * JSONs and the base-map tiles for the default view. Hovering the BotW tab
- * fires those same fetches here, so the browser's HTTP cache holds them by the
- * time the tab is clicked and the map's own requests are served from cache.
+ * The map's JavaScript — leaflet, the marker engine, its stylesheet — lives in
+ * its own lazy chunk (MapView is a dynamic import), so hovering the BotW tab
+ * warms that chunk along with the map's data: the five marker JSONs and the
+ * base-map tiles for the default view. Clicking the tab then finds everything
+ * already in the browser's HTTP cache.
  *
  * Fire-and-forget and run at most once per page load; failures are silent —
- * the map's on-demand fetches will simply retry. Nothing here touches the map
- * engine; it only reads the shared geometry/manifest from botw.ts (and the
- * app's own ZDCRS) so the warmed URLs are exactly the ones the map requests. */
-import { latLng } from "leaflet";
-import { create as createCRS } from "./common/ZDCRS";
-import { BOTW_MAP_GEOMETRY, BOTW_MARKER_FILES, JSON_VER } from "./botw";
+ * the map's on-demand fetches will simply retry. The map modules are loaded
+ * with dynamic imports so the engine stays out of the main bundle; nothing
+ * here runs until the tab is hovered. */
+import type { CRS, LatLng } from "leaflet";
 
 /* The .wrap column the map fills caps its width at 1280px; the height is what
  * the page's flex column leaves between header and footer, which is not
@@ -24,15 +21,24 @@ import { BOTW_MAP_GEOMETRY, BOTW_MARKER_FILES, JSON_VER } from "./botw";
 const WRAP_COLUMN_MAX_WIDTH = 1280;
 const REPRESENTATIVE_MAP_HEIGHT = 640;
 
+interface TileGeometry {
+  mapSizePixels: number;
+  tileSizePixels: number;
+  center: [number, number];
+}
+
 /* The default view's tile URLs, derived from the map's own geometry and CRS so
  * they track any change to botw.ts / ZDCRS. ZDMap defaults to maxZoom - 2, and
  * maxZoom is the largest integer zoom whose tile grid still covers the map. */
-function defaultViewTileUrls(): string[] {
-  const { mapSizePixels, tileSizePixels, center } = BOTW_MAP_GEOMETRY;
+function defaultViewTileUrls(
+  geometry: TileGeometry,
+  crs: CRS,
+  latLngOf: (lat: number, lng: number) => LatLng
+): string[] {
+  const { mapSizePixels, tileSizePixels, center } = geometry;
   const maxZoom = Math.round(Math.log2(mapSizePixels / tileSizePixels));
   const zoom = maxZoom - 2;
-  const crs = createCRS(mapSizePixels, tileSizePixels);
-  const centerPx = crs.latLngToPoint(latLng(center[0], center[1]), zoom);
+  const centerPx = crs.latLngToPoint(latLngOf(center[0], center[1]), zoom);
 
   const viewWidth = Math.min(
     WRAP_COLUMN_MAX_WIDTH,
@@ -60,20 +66,41 @@ function defaultViewTileUrls(): string[] {
 
 let warmed = false;
 
-/** Warm the BotW map's data — the five marker JSONs and the default view's
- * tiles — so clicking its tab opens instantly. Safe to call repeatedly; the
- * first call starts the fetches and later calls are no-ops. Failures are
- * silent (the map's own load retries). */
+/** Warm the BotW map — its lazy JS chunk, the five marker JSONs, and the
+ * default view's tiles — so clicking its tab opens instantly. Safe to call
+ * repeatedly; the first call starts the fetches and later calls are no-ops.
+ * Failures are silent (the map's own load retries). */
 export function preloadBotWMap(): void {
   if (warmed) return;
   warmed = true;
 
-  const base = import.meta.env.BASE_URL;
-  const jobs: Promise<unknown>[] = [
-    ...BOTW_MARKER_FILES.map((file) =>
-      fetch(`${base}botw/markers/${file}?v=${JSON_VER}`).catch(() => {})
-    ),
-    ...defaultViewTileUrls().map((url) => fetch(url).catch(() => {})),
-  ];
-  void Promise.allSettled(jobs);
+  void (async () => {
+    /* Load the map chunk's modules dynamically — this is what pulls the engine
+     * (and leaflet with it) into the browser's cache on hover. */
+    const [
+      { BOTW_MARKER_FILES, BOTW_MAP_GEOMETRY, JSON_VER },
+      { create: createCRS },
+      leaflet,
+    ] = await Promise.all([
+      import("./botw"),
+      import("./common/ZDCRS"),
+      import("leaflet"),
+    ]);
+
+    const base = import.meta.env.BASE_URL;
+    const jobs: Promise<unknown>[] = [
+      ...BOTW_MARKER_FILES.map((file) =>
+        fetch(`${base}botw/markers/${file}?v=${JSON_VER}`).catch(() => {})
+      ),
+      ...defaultViewTileUrls(
+        BOTW_MAP_GEOMETRY,
+        createCRS(
+          BOTW_MAP_GEOMETRY.mapSizePixels,
+          BOTW_MAP_GEOMETRY.tileSizePixels
+        ),
+        leaflet.latLng
+      ).map((url) => fetch(url).catch(() => {})),
+    ];
+    await Promise.allSettled(jobs);
+  })();
 }

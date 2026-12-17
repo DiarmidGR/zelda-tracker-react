@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header';
-import MapView from './components/MapView';
 import Stats from './components/Stats';
 import Toolbar from './components/Toolbar';
 import Grid from './components/Grid';
@@ -31,6 +30,12 @@ import {
 } from './lib/storage';
 import { flushQueue, queueSyncDiff, startSync } from './lib/sync';
 import { cap } from './lib/text';
+
+/* The map view is the only consumer of leaflet and the ported map engine
+ * (~250 KB minified), and it is one hash selection among many — keep it out
+ * of the initial bundle and load it when the map tab is first shown. The
+ * BotW tab's hover warm-up pre-fetches it, so the click usually pays nothing. */
+const MapView = lazy(() => import('./components/MapView'));
 
 interface Filters {
   /** Raw search text; trimming/lowercasing happens at match time. */
@@ -165,9 +170,8 @@ function App() {
   /* Warm a tab's content on hover/focus so selecting it later is instant. The
    * eight generated games warm their lazy content chunk plus the first
    * collection's artwork (the grid images the category page paints); Breath of
-   * the Wild has no chunk (its map ships in the main bundle), so its tab warms
-   * the map's marker JSONs and default-view tiles instead. Fire-and-forget, safe
-   * to call repeatedly. */
+   * the Wild warms its lazy map chunk plus the map's marker JSONs and
+   * default-view tiles. Fire-and-forget, safe to call repeatedly. */
   const handlePreload = useCallback((gameId: string) => {
     preloadGame(gameId);
     preloadFirstCollection(gameId);
@@ -427,7 +431,21 @@ function App() {
       {isMapSelection ? (
         /* The map view replaces the whole collection workspace: no stats,
            toolbar, or grid — the interactive map is the page. */
-        <MapView />
+        <Suspense
+          fallback={
+            /* The same quiet placeholder the grid uses while a content chunk
+               is in flight — the tab's hover warm-up almost always has the map
+               chunk in cache by the click, so this rarely flashes. */
+            <div className="grid-loading" role="status" aria-live="polite">
+              <span className="grid-loading-heart" aria-hidden="true">
+                {'❤'}
+              </span>
+              Loading the map…
+            </div>
+          }
+        >
+          <MapView />
+        </Suspense>
       ) : (
         <main className="wrap">
           <Stats collection={collection} count={collected.size} />
