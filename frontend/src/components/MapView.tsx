@@ -30,14 +30,12 @@ export default function MapView() {
     };
   }, []);
 
-  /* The map lives in the site's .wrap column — the same band every other
-   * tab's workspace occupies — so switching between the map and a collection
-   * never changes the page's width, and the transition reads as one layout
-   * rather than a jump from full-bleed black to a centred panel. */
+  /* The map is full-bleed: the page's flex column gives it everything
+   * between the header and the footer, edge to edge, so the map view owns
+   * the whole band the way it did when it was first seated on the page. */
   return (
     <div
       ref={containerRef}
-      className="wrap"
       role="application"
       aria-label="Breath of the Wild interactive map"
     />

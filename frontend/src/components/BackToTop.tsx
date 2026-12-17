@@ -5,8 +5,7 @@ import './BackToTop.css';
  * whole viewport, and Leaflet turns every finger drag into a map pan — page
  * scrolling dies with the header off-screen, leaving the visitor trapped with
  * no way back to the game tabs. This fixed "back to top" button restores that
- * way whenever the header has mostly scrolled out of view, on any collection
- * or view. */
+ * way as soon as the page has scrolled at all, on any collection or view. */
 
 /* The site's mobile breakpoint — the same line Header.css turns the header
  * into its narrow-screen layout. The button exists only below it: a desktop
@@ -20,23 +19,14 @@ export default function BackToTop() {
     const mq = window.matchMedia(MOBILE_QUERY);
     let queued = false;
 
-    /* The button shows while the header is mostly out of view — less than
-       half of its height still on screen. Measuring the header itself (not a
-       fixed scrollY constant) keeps the trigger right while its height moves
-       with fonts, chips, and breakpoints, and keeps the button hidden while
-       any part of the header is still a comfortable nav target. */
+    /* The button shows while the page is scrolled anywhere down, and hides
+       only while the visitor sits all the way at the top. Any scroll counts:
+       on the map view the header is the only way back to the game tabs, and
+       waiting for it to leave view delays the escape hatch too long — the
+       first flick can carry it off before any deeper threshold fires. */
     const update = () => {
       queued = false;
-      if (!mq.matches) {
-        setVisible(false);
-        return;
-      }
-      const header = document.querySelector<HTMLElement>('.site-header');
-      if (!header) return;
-      const rect = header.getBoundingClientRect();
-      const onScreen =
-        Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
-      setVisible(onScreen < rect.height / 2);
+      setVisible(mq.matches && window.scrollY > 0);
     };
 
     /* Scroll events fire faster than a frame needs to repaint; one

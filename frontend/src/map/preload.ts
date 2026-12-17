@@ -12,13 +12,12 @@
  * here runs until the tab is hovered. */
 import type { CRS, LatLng } from "leaflet";
 
-/* The .wrap column the map fills caps its width at 1280px; the height is what
- * the page's flex column leaves between header and footer, which is not
- * knowable before the map mounts, so a representative figure stands in for it.
- * The width follows the live viewport (capped at the column), so the computed
- * range matches the tiles the default view actually requests — Leaflet's
- * one-tile keepBuffer added none at this zoom, so no slack is added here. */
-const WRAP_COLUMN_MAX_WIDTH = 1280;
+/* The map fills the viewport edge to edge; the height is what the page's
+ * flex column leaves between header and footer, which is not knowable before
+ * the map mounts, so a representative figure stands in for it. The width is
+ * the live viewport, so the computed range matches the tiles the default view
+ * actually requests — Leaflet's one-tile keepBuffer added none at this zoom,
+ * so no slack is added here. */
 const REPRESENTATIVE_MAP_HEIGHT = 640;
 
 interface TileGeometry {
@@ -40,10 +39,7 @@ function defaultViewTileUrls(
   const zoom = maxZoom - 2;
   const centerPx = crs.latLngToPoint(latLngOf(center[0], center[1]), zoom);
 
-  const viewWidth = Math.min(
-    WRAP_COLUMN_MAX_WIDTH,
-    Math.max(0, window.innerWidth - 32)
-  );
+  const viewWidth = Math.max(0, window.innerWidth);
   const viewHeight = REPRESENTATIVE_MAP_HEIGHT;
 
   const minX = Math.floor((centerPx.x - viewWidth / 2) / tileSizePixels);

@@ -69,6 +69,15 @@
   padding: 0.15rem 0 0;
 }
 
+/* View selections (the BotW map) carry no band, so the tab row is the
+ * header's last row — it inherits the breathing room the band's padding
+ * used to give, so the nav doesn't butt against the header's bottom rule
+ * and the map that begins beneath it. Collection pages keep the band's
+ * rhythm untouched. */
+.site-header.view-mode .nav-row {
+  padding-bottom: 0.75rem;
+}
+
 /* Two classes deep so the row wins over the .segmented base in index.css
  * (equal specificity, later source order would otherwise turn the
  * full-width tab row back into a content-hugging inline-flex). */

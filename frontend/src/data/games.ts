@@ -94,12 +94,13 @@ const trackedGames: GameMeta[] = (() => {
 
 /* Breath of the Wild has no generated collections yet — what it has is the
  * ported interactive map (src/map/). The map is modelled as a collection so
- * the header renders it like any other game/chip pair; its id doubles as the
- * selection (URL hash #botw-map) that App swaps the main view for the map.
- * The two quest boards are future updates: they sit in the chip row as
- * disabled placeholders until their data lands. BotW was the last
- * coming-soon placeholder; once its collections are generated they join
- * trackedGames and this entry goes. */
+ * its id doubles as the selection (URL hash #botw-map) that App swaps the
+ * main view for the map, and the header can carry BotW in its game row like
+ * any other game. The page shows no collection chips or title artwork for it
+ * — the view is the page, and Header hides its band for view selections — so
+ * the two quest boards sit here as future-update placeholders until their
+ * data lands. BotW was the last coming-soon placeholder; once its collections
+ * are generated they join trackedGames and this entry goes. */
 export const BOTW_MAP_COLLECTION_ID = 'botw-map';
 
 /* The BotW game group's id. The map is the only thing it carries today, so the
