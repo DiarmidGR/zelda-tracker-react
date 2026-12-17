@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GAMES } from '../data/games';
+import { GAMES, type GameMeta } from '../data/games';
 import './Header.css';
+
+/* Warm a game's title artwork into the browser cache so selecting its tab
+ * later swaps the band's logo instantly — no fetch wait, and the image's
+ * alt text never paints mid-swap. Fire-and-forget; each src is warmed once. */
+const warmedLogos = new Set<string>();
+function warmLogo(game: GameMeta): void {
+  const src = game.titleLogo;
+  if (!src || warmedLogos.has(src)) return;
+  warmedLogos.add(src);
+  new Image().src = src;
+}
 
 interface HeaderProps {
   /** The selected collection's id. */
@@ -153,11 +164,20 @@ export default function Header({
                 aria-pressed={active}
                 aria-label={label}
                 title={label}
-                /* Warm this game's content chunk as soon as the pointer (or
-                   keyboard focus) lands on the tab, so clicking it opens with
-                   no fetch wait. Fire-and-forget; safe to call repeatedly. */
-                onMouseEnter={() => ready && onPreload(game.id)}
-                onFocus={() => ready && onPreload(game.id)}
+                /* Warm this game's content chunk and title artwork as soon as
+                   the pointer (or keyboard focus) lands on the tab, so clicking
+                   it opens with no fetch wait and the band's logo is already a
+                   cache hit. Fire-and-forget; safe to call repeatedly. */
+                onMouseEnter={() => {
+                  if (!ready) return;
+                  onPreload(game.id);
+                  warmLogo(game);
+                }}
+                onFocus={() => {
+                  if (!ready) return;
+                  onPreload(game.id);
+                  warmLogo(game);
+                }}
                 onClick={() => ready && onSelect(game.collections[0].id)}
               >
                 {/* The tab is its artwork: Zelda Dungeon's game-nav icons
