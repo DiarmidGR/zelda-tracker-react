@@ -10,6 +10,7 @@ import type { Collection } from '../types';
 
 const loaders: Record<string, () => Promise<{ GAME_COLLECTIONS: Collection[] }>> = {
   "zelda": () => import('./zelda'),
+  "aol": () => import('./aol'),
   "alttp": () => import('./alttp'),
   "oot": () => import('./oot'),
   "tww": () => import('./tww'),
