@@ -53,19 +53,23 @@ app.get("/index.html", (req, res) => {
   res.redirect("/");
 });
 
-// The map's tiles/markers/icons (~50 MB of stable binaries) get a week of
-// caching instead of express.static's default max-age=0, so zooming doesn't
-// revalidate every tile — the live zeldadungeon.net map caches for 30 days
-// behind a CDN. Marker JSON is fetched with ?v=<JSON_VER>, so a data update
-// busts those caches when the version bumps; tiles and icons never change.
-app.use(
-  "/botw",
-  express.static(path.join(frontendDir, "botw"), {
-    maxAge: "7d",
-    index: false,
-    redirect: false,
-  })
-);
+// Stable binary asset directories get a week of caching instead of
+// express.static's default max-age=0, so repeat visits — and the frontend's
+// hover warm-ups — are served from cache rather than revalidating every file.
+// The map's ~50 MB of tiles/markers/icons and the collectible artwork never
+// change between deploys; marker JSON is fetched with ?v=<JSON_VER>, so a data
+// update busts those caches when the version bumps.
+const STABLE_ASSET_DIRS = ["botw", "hearts"];
+for (const dir of STABLE_ASSET_DIRS) {
+  app.use(
+    `/${dir}`,
+    express.static(path.join(frontendDir, dir), {
+      maxAge: "7d",
+      index: false,
+      redirect: false,
+    })
+  );
+}
 
 app.use(express.static(frontendDir));
 

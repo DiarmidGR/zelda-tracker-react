@@ -1,27 +1,31 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-/* The map's tiles/markers/icons are ~50 MB of stable binaries under
- * public/botw. Vite's dev server answers them with Cache-Control: no-cache,
- * so every tile a zoom touch needs costs a revalidation round-trip and a
- * re-decode — the live map (30-day cache + CDN edge) feels instantly
- * responsive for the same reason. Give the map's assets a week of caching
- * in dev too; the app's own modules stay no-cache, so HMR keeps working.
- * (Vite's static sender keeps response headers the middleware already set,
- * so this survives to the browser.) */
-function cacheMapAssets(): Plugin {
+/* Stable binary asset directories under public/ — the map's ~50 MB of
+ * tiles/markers/icons and the ~23 MB of collectible artwork. Vite's dev server
+ * answers them with Cache-Control: no-cache, so every file costs a
+ * revalidation round-trip and a re-decode; the hover warm-ups (map/preload.ts,
+ * data/preload.ts) only pay off if the warmed responses are actually cacheable,
+ * and the live site caches these behind a CDN for the same reason. Give them a
+ * week of caching in dev to match production; the app's own modules stay
+ * no-cache, so HMR keeps working. (Vite's static sender keeps response headers
+ * the middleware already set, so this survives to the browser.) */
+const STABLE_ASSET_PREFIXES = ['/botw/', '/hearts/']
+
+function cacheStaticAssets(): Plugin {
   const markAssets = (
     req: { url?: string },
     res: { setHeader: (name: string, value: string) => void },
     next: () => void
   ) => {
-    if (req.url?.startsWith('/botw/')) {
+    const url = req.url
+    if (url && STABLE_ASSET_PREFIXES.some((prefix) => url.startsWith(prefix))) {
       res.setHeader('Cache-Control', 'public, max-age=604800')
     }
     next()
   }
   return {
-    name: 'cache-map-assets',
+    name: 'cache-static-assets',
     configureServer(server) {
       server.middlewares.use(markAssets)
     },
@@ -33,7 +37,7 @@ function cacheMapAssets(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cacheMapAssets()],
+  plugins: [react(), cacheStaticAssets()],
   /* The footer's "last modified" stamp: when this bundle was built. A build
    * timestamp rather than a git date because .git never enters the Docker
    * build context (.dockerignore excludes it), so a git query would have to

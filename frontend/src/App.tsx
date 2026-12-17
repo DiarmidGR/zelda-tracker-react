@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import Fairy from './components/Fairy';
 import { COLLECTION_INDEX } from './data/collections';
 import { loadGame, preloadGame } from './data/content/loaders';
+import { preloadFirstCollection } from './data/preload';
 import { preloadBotWMap } from './map/preload';
 import {
   BOTW_GAME_ID,
@@ -162,12 +163,14 @@ function App() {
   }, []);
 
   /* Warm a tab's content on hover/focus so selecting it later is instant. The
-   * eight generated games warm their lazy content chunk; Breath of the Wild has
-   * no chunk (its map ships in the main bundle), so its tab warms the map's
-   * marker JSONs and default-view tiles instead. Fire-and-forget, safe to call
-   * repeatedly. */
+   * eight generated games warm their lazy content chunk plus the first
+   * collection's artwork (the grid images the category page paints); Breath of
+   * the Wild has no chunk (its map ships in the main bundle), so its tab warms
+   * the map's marker JSONs and default-view tiles instead. Fire-and-forget, safe
+   * to call repeatedly. */
   const handlePreload = useCallback((gameId: string) => {
     preloadGame(gameId);
+    preloadFirstCollection(gameId);
     if (gameId === BOTW_GAME_ID) preloadBotWMap();
   }, []);
 
