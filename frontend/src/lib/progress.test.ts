@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearLocalStorage, installLocalStorage } from '../../test/localstorage';
 import { COLLECTION_INDEX } from '../data/collections';
-import { findCollection, LEGACY_COLLECTION_IDS } from '../data/games';
+import { findCollection, BOTW_MAP_COLLECTION_ID, LEGACY_COLLECTION_IDS } from '../data/games';
 import type { CollectionIndex, PieceRef } from '../data/types';
 import {
   countCollectedIn,
@@ -265,5 +265,89 @@ describe('startSync reconciliation', () => {
         (c) => c.collection === g.id && c.item === String(g.heartPieces[0].id) && c.collected,
       ),
     ).toBe(true);
+  });
+});
+
+/* ---------------------------------------------------------------- *
+ * The queue has two producers: collection saves (queueSyncDiff) and
+ * the map's marker completions (WikiConnector's queueDelta calls).
+ * These pin the lifecycle the shared flush owes both.
+ * ---------------------------------------------------------------- */
+
+describe('flush lifecycle', () => {
+  it('keeps deltas queued while a flush is in flight and sends them next', async () => {
+    const { startSync, queueDelta, flushQueue } = await freshSync();
+    const posts: { collection: string; item: string; collected: boolean }[][] = [];
+    let release = () => {};
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    let postCount = 0;
+    vi.stubGlobal('fetch', (_url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') {
+        postCount++;
+        posts.push(JSON.parse(String(init.body)).changes);
+        // The first POST waits for the gate; later ones answer immediately.
+        return postCount === 1
+          ? gate.then(() => new Response('{}', { status: 200 }))
+          : Promise.resolve(new Response('{}', { status: 200 }));
+      }
+      return Promise.resolve(new Response(JSON.stringify({ progress: {} }), { status: 200 }));
+    });
+
+    startSync(() => {});
+    queueDelta('col-a', '1', true);
+    flushQueue(); // POST #1 in flight, carrying only delta '1'
+    queueDelta('col-a', '2', true); // queued mid-flight
+    release();
+
+    await vi.waitFor(() => expect(posts.length).toBe(2));
+    expect(posts[0]).toEqual([{ collection: 'col-a', item: '1', collected: true }]);
+    expect(posts[1]).toEqual([{ collection: 'col-a', item: '2', collected: true }]);
+    expect(readQueue()).toEqual([]);
+  });
+});
+
+describe('map marker boundary', () => {
+  /* WikiConnector keeps guest marker completions under its own maps-* key
+   * (map/common/LocalStorage.ts) — a separate namespace from the collection
+   * stores (STORE_PREFIX) and the sync queue. */
+  const MAP_KEY = 'maps-botw-completion';
+
+  it('reconciliation never touches the map guest completion store', async () => {
+    const g = COLLECTION_INDEX.find((c) => c.heartPieces.length > 2)!;
+    writeStore(g, firstIds(g, 2)); // so reconciliation has guest work to do
+    const seeded = JSON.stringify({ shrine_01: true });
+    localStorage.setItem(MAP_KEY, seeded);
+    const { startSync } = await freshSync();
+    const posts = stubProgressFetch({});
+    startSync(() => {});
+    // The guest upload must actually have been reconciled and sent —
+    // otherwise the assertion below would be vacuous.
+    await vi.waitFor(() => expect(posts.length).toBeGreaterThan(0));
+    const changes = posts[0].changes as { collection: string }[];
+    expect(changes.some((c) => c.collection === g.id)).toBe(true);
+    expect(localStorage.getItem(MAP_KEY)).toBe(seeded);
+  });
+
+  it('a queued map delta survives reconciliation and collection diffs', async () => {
+    const g = COLLECTION_INDEX.find((c) => c.heartPieces.length > 2)!;
+    writeStore(g, firstIds(g, 2));
+    const { startSync, queueDelta, queueSyncDiff } = await freshSync();
+    const posts = stubProgressFetch({});
+    startSync(() => {});
+    // Reconciliation ran (a POST was sent) and its flush drained the queue.
+    await vi.waitFor(() => {
+      expect(posts.length).toBeGreaterThan(0);
+      expect(readQueue()).toEqual([]);
+    });
+    queueDelta(BOTW_MAP_COLLECTION_ID, 'shrine_09', true);
+    queueSyncDiff(); // iterates COLLECTION_INDEX only — the map delta must ride through
+    expect(readQueue()).toContainEqual({
+      collection: BOTW_MAP_COLLECTION_ID,
+      item: 'shrine_09',
+      collected: true,
+    });
+    expect(localStorage.getItem(MAP_KEY)).toBeNull();
   });
 });

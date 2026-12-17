@@ -9,7 +9,11 @@ import { defineConfig, type Plugin } from 'vite'
  * and the live site caches these behind a CDN for the same reason. Give them a
  * week of caching in dev to match production; the app's own modules stay
  * no-cache, so HMR keeps working. (Vite's static sender keeps response headers
- * the middleware already set, so this survives to the browser.) */
+ * the middleware already set, so this survives to the browser.)
+ *
+ * backend/src/app.js (STABLE_ASSET_DIRS) mirrors this list for production —
+ * the two packages deploy separately, so neither can import the other's list;
+ * test/cache-policy.test.ts pins the two in step instead. */
 const STABLE_ASSET_PREFIXES = ['/botw/', '/hearts/']
 
 function cacheStaticAssets(): Plugin {

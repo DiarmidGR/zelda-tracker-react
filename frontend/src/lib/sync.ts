@@ -44,13 +44,16 @@ export function queueDelta(collectionId: string, itemId: string, on: boolean): v
   }
 }
 
-/** Send the queued deltas. On success the queue empties; on failure it stays
- * and retries on the next change or page load. */
+/** Send the queued deltas. On success the sent deltas leave the queue; on
+ * failure it stays and retries on the next change or page load. The queue has
+ * two producers — collection saves (queueSyncDiff) and the map's marker
+ * completions (WikiConnector) — and they flush together in one batch. */
 export function flushQueue(): void {
   if (!signedIn || flushInFlight) return;
   const queue = readQueue();
   if (!queue.length) return;
   flushInFlight = true;
+  let failed = false;
   fetch('/api/progress', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -58,13 +61,26 @@ export function flushQueue(): void {
   })
     .then((res) => {
       if (!res.ok) throw new Error(`sync rejected: ${res.status}`);
-      writeQueue([]);
+      /* Drop only the deltas this POST actually sent — keyed by collection,
+       * item, and value, so a superseding delta queued for the same item
+       * while the request was in flight survives (and a queued delta that
+       * happens to repeat a sent value is safe to drop: the server holds it
+       * already). Wiping the whole queue here would silently lose anything
+       * queued mid-flight: queueDelta has already recorded it in lastSynced,
+       * so no later diff would ever re-send it. */
+      const sent = new Set(queue.map((d) => `${d.collection}:${d.item}:${d.collected}`));
+      writeQueue(readQueue().filter((d) => !sent.has(`${d.collection}:${d.item}:${d.collected}`)));
     })
     .catch(() => {
       /* offline or rejected — the queue stands and retries later */
+      failed = true;
     })
     .finally(() => {
       flushInFlight = false;
+      /* A successful flush sends whatever was queued mid-flight right away;
+       * a failed one does not retry immediately (the next change or page
+       * load will), so an offline client cannot spin on failed requests. */
+      if (!failed && signedIn && readQueue().length) flushQueue();
     });
 }
 

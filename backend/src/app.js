@@ -59,6 +59,11 @@ app.get("/index.html", (req, res) => {
 // The map's ~50 MB of tiles/markers/icons and the collectible artwork never
 // change between deploys; marker JSON is fetched with ?v=<JSON_VER>, so a data
 // update busts those caches when the version bumps.
+//
+// frontend/vite.config.ts (STABLE_ASSET_PREFIXES) mirrors this list for the
+// dev/preview servers — the two packages deploy separately, so neither can
+// import the other's list; frontend/test/cache-policy.test.ts pins the
+// two in step instead.
 const STABLE_ASSET_DIRS = ["botw", "hearts"];
 for (const dir of STABLE_ASSET_DIRS) {
   app.use(
