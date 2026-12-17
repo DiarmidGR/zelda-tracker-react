@@ -1,0 +1,54 @@
+/* Zelda Tracker — the mobile "back to top" escape hatch (BackToTop.tsx).
+ * One fixed round button over the page chrome, in the journal's own
+ * language: the hairline panel box, the gold accent, the floating shadow.
+ * The component renders it only on narrow screens, once the header has
+ * mostly scrolled out of view — this sheet is all it can ever look like. */
+
+.back-to-top {
+  position: fixed;
+  /* Clear of the phone's rounded corners and home indicator. */
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  /* Above the cursor fairy (z-index 90 in index.css). The map keeps every
+     Leaflet z-index inside its own stacking context (.zd-map-root sets
+     z-index: 0), and the lightbox is a native <dialog> — top layer, above
+     everything — so 95 lands the button over page content and the fairy,
+     and under any open modal. */
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A comfortable touch target, the size the card hearts grow to on coarse
+     pointers, one step up since it carries a single glyph. */
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  appearance: none;
+  border: 1px solid var(--panel-edge);
+  border-radius: 50%;
+  /* Opaque panel tone: over the map's tiles or a card beneath it, the button
+     must read as its own object rather than bleeding the page through. */
+  background: var(--panel);
+  color: var(--gold-bright);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, color 0.15s ease;
+  /* Rises in as the header slips out of view; the sheet-wide
+     prefers-reduced-motion rule flattens this to an instant appearance. */
+  animation: back-to-top-in 0.25s ease-out;
+}
+
+.back-to-top:hover {
+  border-color: var(--moss-bright);
+}
+
+@keyframes back-to-top-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -6,6 +6,7 @@ import Grid from './components/Grid';
 import Lightbox from './components/Lightbox';
 import Footer from './components/Footer';
 import Fairy from './components/Fairy';
+import BackToTop from './components/BackToTop';
 import { COLLECTION_INDEX } from './data/collections';
 import { loadGame, preloadGame } from './data/content/loaders';
 import { preloadFirstCollection } from './data/preload';
@@ -510,6 +511,7 @@ function App() {
         onToggle={toggleFromLightbox}
       />
       <Footer />
+      <BackToTop />
       <Fairy />
     </>
   );
