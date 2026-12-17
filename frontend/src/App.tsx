@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header';
 import Stats from './components/Stats';
 import Toolbar from './components/Toolbar';
@@ -9,10 +9,7 @@ import Fairy from './components/Fairy';
 import { COLLECTION_INDEX } from './data/collections';
 import { loadGame, preloadGame } from './data/content/loaders';
 import { preloadFirstCollection } from './data/preload';
-import { preloadBotWMap } from './map/preload';
 import {
-  BOTW_GAME_ID,
-  BOTW_MAP_COLLECTION_ID,
   findCollection,
   firstCollection,
   hasWorld,
@@ -30,12 +27,7 @@ import {
 } from './lib/storage';
 import { flushQueue, queueSyncDiff, startSync } from './lib/sync';
 import { cap } from './lib/text';
-
-/* The map view is the only consumer of leaflet and the ported map engine
- * (~250 KB minified), and it is one hash selection among many — keep it out
- * of the initial bundle and load it when the map tab is first shown. The
- * BotW tab's hover warm-up pre-fetches it, so the click usually pays nothing. */
-const MapView = lazy(() => import('./components/MapView'));
+import { VIEW_BY_GAME, VIEW_BY_ID } from './views';
 
 interface Filters {
   /** Raw search text; trimming/lowercasing happens at match time. */
@@ -65,12 +57,14 @@ function App() {
   // before findCollection gets a chance to fold it away.
   const [selectedId, setSelectedId] = useState(() => {
     const fromHash = idFromHash();
-    if (fromHash === BOTW_MAP_COLLECTION_ID) return fromHash;
+    // A view selection (#botw-map) is not a generated collection — accept it
+    // as-is, before findCollection gets a chance to fold it away.
+    if (fromHash !== null && VIEW_BY_ID.has(fromHash)) return fromHash;
     const remembered = rememberedGame();
     return findCollection(fromHash ?? remembered)?.id ?? firstCollection().id;
   });
 
-  const isMapSelection = selectedId === BOTW_MAP_COLLECTION_ID;
+  const activeView = VIEW_BY_ID.get(selectedId);
   const collection = findCollection(selectedId) ?? firstCollection();
   const labels = labelsOf(collection);
   const total = collection.heartPieces.length;
@@ -116,9 +110,9 @@ function App() {
    * ------------------------------------------------------------------ */
 
   useEffect(() => {
-    // The map view carries no collection progress of its own — no save to
-    // reload, no game to remember — so only the filter reset applies.
-    if (selectedId === BOTW_MAP_COLLECTION_ID) {
+    // A view carries no collection progress of its own — no save to reload,
+    // no game to remember — so only the filter reset applies.
+    if (VIEW_BY_ID.has(selectedId)) {
       // eslint-disable-next-line set-state-in-effect
       setFilters((f) => ({ query: '', world: 'all', status: f.status }));
       return;
@@ -142,8 +136,8 @@ function App() {
    * only fetches the display data the grid, lightbox, and search need.
    * Visited games stay cached, so returning to one is synchronous. */
   useEffect(() => {
-    // The map ships its own marker data under public/botw — no content chunk.
-    if (selectedId === BOTW_MAP_COLLECTION_ID) return;
+    // Views ship their own data (the map under public/botw) — no content chunk.
+    if (VIEW_BY_ID.has(selectedId)) return;
     const g = findCollection(selectedId) ?? firstCollection();
     if (content[g.gameId]) return;
     let cancelled = false;
@@ -171,11 +165,12 @@ function App() {
    * eight generated games warm their lazy content chunk plus the first
    * collection's artwork (the grid images the category page paints); Breath of
    * the Wild warms its lazy map chunk plus the map's marker JSONs and
-   * default-view tiles. Fire-and-forget, safe to call repeatedly. */
+   * default-view tiles — whichever view a tab owns warms through the view
+   * registry. Fire-and-forget, safe to call repeatedly. */
   const handlePreload = useCallback((gameId: string) => {
     preloadGame(gameId);
     preloadFirstCollection(gameId);
-    if (gameId === BOTW_GAME_ID) preloadBotWMap();
+    VIEW_BY_GAME.get(gameId)?.preload?.();
   }, []);
 
   // Back/forward jumps and hand-edited hashes. Our own writes always land
@@ -187,8 +182,8 @@ function App() {
     const onHashChange = () => {
       const id = idFromHash();
       if (!id) return;
-      // The map selection is not a generated collection — accept it as-is.
-      if (id === BOTW_MAP_COLLECTION_ID) {
+      // A view selection is not a generated collection — accept it as-is.
+      if (VIEW_BY_ID.has(id)) {
         setSelectedId(id);
         return;
       }
@@ -428,23 +423,23 @@ function App() {
         onSignOut={signOut}
         onPreload={handlePreload}
       />
-      {isMapSelection ? (
-        /* The map view replaces the whole collection workspace: no stats,
-           toolbar, or grid — the interactive map is the page. */
+      {activeView ? (
+        /* The selected view replaces the whole collection workspace: no
+           stats, toolbar, or grid — the view is the page. */
         <Suspense
           fallback={
             /* The same quiet placeholder the grid uses while a content chunk
-               is in flight — the tab's hover warm-up almost always has the map
+               is in flight — the tab's hover warm-up usually has the view's
                chunk in cache by the click, so this rarely flashes. */
             <div className="grid-loading" role="status" aria-live="polite">
               <span className="grid-loading-heart" aria-hidden="true">
                 {'❤'}
               </span>
-              Loading the map…
+              {activeView.loadingLabel}
             </div>
           }
         >
-          <MapView />
+          <activeView.component />
         </Suspense>
       ) : (
         <main className="wrap">
