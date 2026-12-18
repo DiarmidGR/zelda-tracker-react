@@ -6,11 +6,30 @@
  * for the default view. Clicking the tab then finds everything already in the
  * browser's HTTP cache.
  *
+ * The BotW warm-up also precomputes the header's live counters (see
+ * preloadBotWCounters below): the band's counter boxes otherwise sit on an em
+ * dash until the map engine mounts, counts, and publishes — the hover preview
+ * parses the already-warmed marker JSONs and publishes the same snapshot the
+ * engine will, so the numbers are there the moment the view mounts.
+ *
  * Fire-and-forget and run at most once per map per page load; failures are
  * silent — the map's on-demand fetches will simply retry. The map modules are
  * loaded with dynamic imports so the engine stays out of the main bundle;
  * nothing here runs until the tab is hovered. */
 import type { CRS, LatLng } from "leaflet";
+import { BOTW_MAP_COLLECTION_ID } from "../data/games";
+import {
+  hasPublishedMapProgress,
+  publishMapProgress,
+  type MapProgressSnapshot,
+} from "../lib/map-progress";
+import { LocalStorage } from "./common/LocalStorage";
+import type { Category } from "./common/JSONSchema";
+import {
+  BOTW_COUNTER_IDS,
+  trackedMarkerIds,
+  type BotWCounterId,
+} from "./botw-counters";
 
 /* The .wrap column the map fills caps its width at 1280px; the height is what
  * the page's flex column leaves between header and footer, which is not
@@ -115,8 +134,115 @@ function warmMap(game: string, load: () => Promise<MapWarmSpec>): void {
   })();
 }
 
+/* The marker JSONs whose categories feed the header's counters (see
+ * botw-counters.ts); the map's other files carry no tracked category. The
+ * warm-up above fetches the same URLs, so these are cache hits. */
+const COUNTER_MARKER_FILES = ["seeds.json", "pins.json", "wiki.json"] as const;
+
+/* Run the counter preview at most once per page load, like the map warm-up. */
+let countersWarmed = false;
+
+/* The visitor's completed marker ids: the device's own completion store (the
+ * same instance the map engine's WikiConnector holds, under "botw"), plus the
+ * account's rows when signed in. Mirrors WikiConnector.getCompletedMarkers
+ * minus the reconciliation dialogs — a preview cannot ask; the engine's own
+ * publish refines the counts once the map mounts and the visitor chooses. */
+async function loadCompletedMarkerIds(): Promise<Set<string>> {
+  const completed = new Set<string>();
+
+  try {
+    const store = LocalStorage.getStore("botw", "completion");
+    for (const key of store.getAllKeys()) {
+      if (store.getItem<boolean>(key) === true) completed.add(key);
+    }
+  } catch {
+    /* unreadable store: the guest path stands */
+  }
+
+  try {
+    const me = await fetch("/api/auth/me");
+    if (!me.ok) return completed; // guest — or no backend; the device's stand
+    const auth = (await me.json()) as { user?: unknown };
+    if (!auth?.user) return completed;
+
+    const progress = await fetch("/api/progress");
+    if (!progress.ok) return completed;
+    const data = (await progress.json()) as {
+      progress?: Record<string, unknown>;
+    };
+    const rows = data.progress?.[BOTW_MAP_COLLECTION_ID];
+    if (Array.isArray(rows)) {
+      for (const row of rows) completed.add(String(row));
+    }
+  } catch {
+    /* backend unreachable: the device's completions stand for now */
+  }
+  return completed;
+}
+
+/* Precompute the header's live counters and publish them, so the band shows
+ * real collected/total numbers as soon as the BotW view mounts instead of an
+ * em dash until the engine loads. The marker JSONs are already in the HTTP
+ * cache (the warm-up fetched them a moment ago on the same hover); the tally
+ * uses the engine's own category -> counter mapping (trackedMarkerIds), and
+ * marker ids are the completion store's keys, so collected counts agree with
+ * what the engine will restore. The engine stays authoritative: this stands
+ * down if a snapshot has already been published (the map mounted first and
+ * reconciled completions), and its publish overwrites this preview when the
+ * map opens. Failures are silent and partial — a counter whose file failed to
+ * load stays out of the snapshot, and the band keeps its pending em dash for
+ * it until the engine publishes. */
+async function preloadBotWCounters(): Promise<void> {
+  if (countersWarmed) return;
+  countersWarmed = true;
+
+  try {
+    const { JSON_VER } = await import("./botw");
+    const base = import.meta.env.BASE_URL;
+
+    const results = await Promise.allSettled(
+      COUNTER_MARKER_FILES.map((file) =>
+        fetch(`${base}botw/markers/${file}?v=${JSON_VER}`).then(async (r) => {
+          if (!r.ok) throw new Error(`${file}: ${r.status}`);
+          return trackedMarkerIds(file, (await r.json()) as Category[]);
+        })
+      )
+    );
+
+    const idsByCounter = new Map<BotWCounterId, string[]>();
+    for (const result of results) {
+      if (result.status !== "fulfilled") continue;
+      for (const [counterId, ids] of result.value) {
+        const existing = idsByCounter.get(counterId);
+        if (existing) existing.push(...ids);
+        else idsByCounter.set(counterId, [...ids]);
+      }
+    }
+    if (idsByCounter.size === 0) return; // nothing loaded; the band stays pending
+
+    const completed = await loadCompletedMarkerIds();
+    if (hasPublishedMapProgress()) return; // the engine published first; it wins
+
+    const snapshot: MapProgressSnapshot = {};
+    for (const counterId of BOTW_COUNTER_IDS) {
+      const ids = idsByCounter.get(counterId);
+      if (!ids || ids.length === 0) continue; // same pending rule as the engine
+      let collected = 0;
+      for (const markerId of ids) {
+        if (completed.has(markerId)) collected++;
+      }
+      snapshot[counterId] = { collected, total: ids.length };
+    }
+    publishMapProgress(snapshot);
+  } catch {
+    /* silent — the map's own publish fills the band when it opens */
+  }
+}
+
 /** Warm the BotW map — its lazy JS chunk, the marker JSONs, and the default
- * view's tiles — so clicking its tab opens instantly. */
+ * view's tiles — so clicking its tab opens instantly. Also precomputes the
+ * header's live counters from the warmed marker data (see
+ * preloadBotWCounters), so the band's numbers are ready before the map opens. */
 export function preloadBotWMap(): void {
   warmMap("botw", async () => {
     const m = await import("./botw");
@@ -127,6 +253,7 @@ export function preloadBotWMap(): void {
       jsonVer: m.JSON_VER,
     };
   });
+  void preloadBotWCounters();
 }
 
 /** Warm the Link's Awakening map — its lazy JS chunk, its marker JSON, and the

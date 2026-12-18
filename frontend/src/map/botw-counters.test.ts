@@ -7,10 +7,36 @@
  * publishes) or the engine would count a marker no box shows. This test pins
  * the id lists together — same ids, same order — and pins the
  * marker-category -> counter mapping the engine uses to decide what feeds
- * each counter. */
+ * each counter. It also pins the hover preview's tally (trackedMarkerIds):
+ * the same mapping applied to parsed marker JSONs, so the preview's counts
+ * agree with what the engine publishes. */
 import { describe, expect, it } from 'vitest';
-import { BOTW_COUNTER_IDS, counterIdFor } from './botw-counters';
+import {
+  BOTW_COUNTER_IDS,
+  counterIdFor,
+  trackedMarkerIds,
+} from './botw-counters';
+import type { Category } from './common/JSONSchema';
 import { BOTW_GAME_ID, MAP_GAMES } from '../data/games';
+
+/* A minimal parsed-category shape — enough for the tally: a category name
+ * and the marker ids its layers carry. */
+function category(name: string, markerIds: string[]): Category {
+  return {
+    name,
+    source: 'test',
+    layers: [
+      {
+        markers: markerIds.map((id) => ({
+          id,
+          coords: [0, 0] as [number, number],
+          name,
+          link: '',
+        })),
+      },
+    ],
+  };
+}
 
 describe('BotW live counter contract', () => {
   it('the header shows exactly the counters the engine publishes, in order', () => {
@@ -40,5 +66,30 @@ describe('BotW live counter contract', () => {
     /* files the counters do not read carry nothing */
     expect(counterIdFor('locations.json', 'Spot')).toBeNull();
     expect(counterIdFor('treasures.json', 'Big rupees')).toBeNull();
+  });
+
+  it('tallies a file\'s tracked categories into their counters, by marker id', () => {
+    /* of pins.json, the tracked categories feed their counters and the rest
+     * (guardians, towers, …) carry none */
+    const pins = [
+      category('Shrine', ['Dila Maag Shrine', 'Keh Namut Shrine']),
+      category('Guardian', ['Guardian001']),
+    ];
+    expect([...trackedMarkerIds('pins.json', pins)]).toEqual([
+      ['shrine', ['Dila Maag Shrine', 'Keh Namut Shrine']],
+    ]);
+    /* every category in seeds.json is a Korok-seed region, merged into one */
+    const seeds = [category('Akkala', ['Seed640']), category('Hebra', ['Seed053'])];
+    expect([...trackedMarkerIds('seeds.json', seeds)]).toEqual([
+      ['korok', ['Seed640', 'Seed053']],
+    ]);
+    /* the two quest categories in wiki.json stay apart */
+    const wiki = [category('Side Quest', ['SQ01']), category('Shrine Quest', ['SHRQ01'])];
+    expect([...trackedMarkerIds('wiki.json', wiki)]).toEqual([
+      ['sidequest', ['SQ01']],
+      ['shrinequest', ['SHRQ01']],
+    ]);
+    /* a file whose categories feed no counter yields nothing */
+    expect(trackedMarkerIds('locations.json', [category('Spot', ['x'])]).size).toBe(0);
   });
 });

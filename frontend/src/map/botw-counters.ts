@@ -22,6 +22,7 @@
  *  - molduga     — the "Molduga" category in pins.json (4 moldugas)
  * Category names are unique across the files, so the file plus the category
  * name pin each counter exactly. */
+import type { Category } from './common/JSONSchema';
 
 /** The counter ids, in the order the header shows them. These must match the
  * `id` of every entry in the BotW game's `mapCounters` (pinned by a test). */
@@ -59,4 +60,30 @@ export function counterIdFor(
     if (categoryName === 'Shrine Quest') return 'shrinequest';
   }
   return null;
+}
+
+/** The marker ids a file's tracked categories feed to each counter, per
+ * counter — the same categories `counterIdFor` names, so the ids agree with
+ * the markers the engine counts (and with the completion store's keys, which
+ * are marker ids). Files whose categories feed no counter yield an empty map.
+ * Deliberately pure (no fetch, no storage): the hover warm-up (preload.ts)
+ * uses it to publish counter counts before the map opens, and a unit test
+ * pins it against the mapping above. */
+export function trackedMarkerIds(
+  file: string,
+  categories: readonly Category[]
+): Map<BotWCounterId, string[]> {
+  const byCounter = new Map<BotWCounterId, string[]>();
+  for (const category of categories) {
+    const counterId = counterIdFor(file, category.name);
+    if (!counterId) continue;
+    const ids = byCounter.get(counterId) ?? [];
+    for (const layer of category.layers) {
+      for (const marker of layer.markers) {
+        ids.push(marker.id);
+      }
+    }
+    byCounter.set(counterId, ids);
+  }
+  return byCounter;
 }

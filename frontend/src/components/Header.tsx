@@ -19,7 +19,9 @@ function warmLogo(game: GameMeta): void {
  * the map's own legend emblem with the collected/total count in the journal's
  * gold-numeral thread; a counter whose markers have not loaded yet shows an
  * em dash rather than a misleading 0/0. The subscription lives here so the
- * counts repaint as markers are completed on the map below. */
+ * counts repaint as markers are completed on the map below; it also delivers
+ * the latest snapshot immediately, so the boxes start from the hover
+ * warm-up's preview (map/preload.ts) the moment they mount. */
 function MapCounters({ counters }: { counters: MapCounterMeta[] }) {
   const [snapshot, setSnapshot] = useState<MapProgressSnapshot | null>(null);
 
