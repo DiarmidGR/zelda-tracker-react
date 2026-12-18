@@ -34,3 +34,6 @@ sources/
 *.njsproj
 *.sln
 *.sw?
+
+# OpenCode tooling state (skills, commands) — local only, not part of the app
+.opencode/
