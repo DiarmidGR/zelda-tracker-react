@@ -166,11 +166,19 @@ export class ZDPopup extends Popup {
     if (options.autoPan == undefined) {
       options.autoPan = true;
     }
+    /* Popups carrying a piece thumbnail are sized around the art: the image
+     * fills the popup's content width, but a percentage-width image does not
+     * widen the popup on its own — Leaflet measures the popup to its narrowest
+     * content (the title) and clamps it between minWidth and maxWidth, so
+     * without a floor the thumbnail collapses to the title's width. The floor
+     * gives the art a comfortable size; art-free popups keep the compact
+     * defaults. (The LA thumbnails are shot in a 400x225 frame, map/
+     * la-thumbs.ts.) */
     if (options.minWidth == undefined) {
-      options.minWidth = 100;
+      options.minWidth = options.image ? 360 : 100;
     }
     if (options.maxWidth == undefined) {
-      options.maxWidth = 300;
+      options.maxWidth = options.image ? 420 : 300;
     }
 
     return new ZDPopup(options);
