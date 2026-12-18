@@ -688,6 +688,19 @@
     font-weight: lighter;
   }
 
+  // The LA heart-piece/seashell popups' per-piece thumbnail (map/la-thumbs.ts),
+  // drawn at the popup's full content width under the title.
+  .zd-popup__image {
+    margin-bottom: 0.5em;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+  }
+
   // Wiki content in popups
 
   .zd-popup a {

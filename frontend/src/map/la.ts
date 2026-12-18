@@ -13,6 +13,7 @@ import { mirrorMapClear, mirrorMapCompletion } from "../lib/la-map-sync";
 import * as Schema from "./common/JSONSchema";
 import { Layer } from "./common/Layer";
 import { ZDMap } from "./common/ZDMap";
+import { thumbnailForMarker } from "./la-thumbs";
 import "./style.scss";
 
 /* Cache-busting version for the marker JSON; the hover warm-up (preload.ts)
@@ -129,6 +130,21 @@ export function createLaMap(container: HTMLElement): LaMapHandle {
     },
   ]);
 
+  /* Heart-piece and seashell popups show the collection tabs' own per-piece
+   * thumbnail (map/la-thumbs.ts) below the title — the maps project's marker
+   * art was not available to port, and the two datasets track the same
+   * collectibles, so the map and the tabs now show the same art for them.
+   * Every other marker's popup stays art-free. */
+  function withPopupThumbnails(layer: Schema.Layer): Schema.Layer {
+    return {
+      ...layer,
+      markers: layer.markers.map((m) => {
+        const image = thumbnailForMarker(m.id);
+        return image ? { ...m, image } : m;
+      }),
+    };
+  }
+
   function addJson(categories: Schema.Category[]): void {
     if (disposed) {
       return; // the view unmounted mid-fetch; nothing left to add markers to
@@ -138,7 +154,7 @@ export function createLaMap(container: HTMLElement): LaMapHandle {
         category.name,
         category.layers.map((l) =>
           Layer.fromJSON(
-            l,
+            withPopupThumbnails(l),
             category.name,
             category.link,
             category.source,

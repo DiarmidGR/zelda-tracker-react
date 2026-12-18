@@ -31,6 +31,11 @@ export interface Options extends L.PopupOptions {
   id: string;
   name: string;
   link?: string;
+  /** Root-relative image shown below the title, resolved against the site
+   * root — unlike Layer.icon, which lives under the map's own icons
+   * directory. The Link's Awakening entry attaches the collection tabs'
+   * per-piece thumbnail for its heart-piece and seashell pins. */
+  image?: string;
   infoSource: string;
   coords?: number[];
   wiki: WikiConnector;
@@ -66,6 +71,17 @@ export class ZDPopup extends Popup {
       link.innerText = options.name;
     } else {
       title.innerText = options.name;
+    }
+
+    /* The piece's art, when the marker carries one. It lives outside the
+     * body: wiki-content loading replaces the body's contents wholesale, and
+     * the thumbnail must survive that (and the error state) untouched. */
+    if (options.image) {
+      const figure = DomUtil.create("div", "zd-popup__image", this.container);
+      const img = DomUtil.create("img", "", figure);
+      img.setAttribute("src", `${import.meta.env.BASE_URL}${options.image}`);
+      img.setAttribute("alt", options.name);
+      img.setAttribute("decoding", "async");
     }
 
     this.body = DomUtil.create("div", "zd-popup__body", this.container);
