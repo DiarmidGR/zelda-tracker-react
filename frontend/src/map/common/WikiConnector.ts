@@ -41,6 +41,20 @@ function responseIsError(response: any): response is ErrorResponse {
   return response && response.error && response.error.code != undefined;
 }
 
+/** What a visitor did to a marker's completion state through one of the
+ * connector's user-action paths (the popup buttons, the settings wipe). The
+ * `clear` variant carries every marker id the wipe removed: the device's own
+ * completions, plus the account's rows when the connector could read them.
+ * The restore path and the reconciliation dialogs deliberately do not report:
+ * they re-apply data the visitor already chose, and mirroring them would
+ * re-push progress the visitor may have just deleted. */
+export type CompletionChange =
+  | { kind: "complete"; marker: string }
+  | { kind: "uncomplete"; marker: string }
+  | { kind: "clear"; markers: string[] };
+
+export type CompletionListener = (change: CompletionChange) => void;
+
 /**
  * Connector for everything a map keeps about a visitor, in two halves.
  *
@@ -69,6 +83,10 @@ export class WikiConnector {
   private collectionId: string;
   private showDialog: (prompt: string, actions: string[]) => Promise<string>;
   private showNotification: (message: string) => void;
+  /* Optional mirror of user completion actions (ZDMapOptions.onCompletion-
+   * Change) — the Link's Awakening entry uses it to keep the collection tabs
+   * in step with the map's markers. */
+  private onCompletionChange?: CompletionListener;
 
   constructor(
     mapid: string,
@@ -76,13 +94,15 @@ export class WikiConnector {
     collectionId: string,
     showDialog: (prompt: string, actions: string[]) => Promise<string>,
     showNotification: (message: string) => void,
-    wikiContent = false
+    wikiContent = false,
+    onCompletionChange?: CompletionListener
   ) {
     this.gameTitle = gameTitle;
     this.collectionId = collectionId;
     this.showDialog = showDialog;
     this.showNotification = showNotification;
     this.wikiContent = wikiContent;
+    this.onCompletionChange = onCompletionChange;
     // The device's own completions, under the map's directory name — the
     // same store the local-only port used, so guest progress survives.
     this.completionStore = LocalStorage.getStore(mapid, "completion");
@@ -275,33 +295,43 @@ export class WikiConnector {
   /** Mark one marker completed: the account takes a delta when signed in;
    * otherwise this device's store does. Guests are not prompted with a
    * sign-in door — the settings menu and header still offer it, and local
-   * completions reconcile to the account on a later sign-in. */
+   * completions reconcile to the account on a later sign-in. The mirror
+   * (when wired) hears about the action either way. */
   public async complete(marker: string): Promise<void> {
     if (this.user) {
       queueDelta(this.collectionId, marker, true);
       flushQueue();
-      return;
+    } else {
+      this.completionStore.setItem(marker, true);
     }
-
-    this.completionStore.setItem(marker, true);
+    this.onCompletionChange?.({ kind: "complete", marker });
   }
 
   public async uncomplete(marker: string): Promise<void> {
     if (this.user) {
       queueDelta(this.collectionId, marker, false);
       flushQueue();
-      return;
+    } else {
+      this.completionStore.setItem(marker, false);
     }
-
-    this.completionStore.setItem(marker, false);
+    this.onCompletionChange?.({ kind: "uncomplete", marker });
   }
 
   /** Wipe the completions: the device's store, and — signed in — every row
    * the account holds for this map, matching the original's server-side
-   * clear, which knows about markers this session never saw. */
+   * clear, which knows about markers this session never saw. The mirror
+   * hears the full set of ids the wipe removed. */
   public async clearCompletion(): Promise<void> {
+    /* Capture the device's completions before the wipe: they are part of
+     * what the clear removes, and the mirror reports them. */
+    const localCompletion = this.completionStore
+      .getAllKeys()
+      .filter((k) => this.completionStore.getItem<boolean>(k) === true);
     this.completionStore.clear();
-    if (!this.user) return;
+    if (!this.user) {
+      this.onCompletionChange?.({ kind: "clear", markers: localCompletion });
+      return;
+    }
 
     let serverCompletion: string[];
     try {
@@ -310,6 +340,9 @@ export class WikiConnector {
       this.showNotification(
         "Could not reach the server to clear your completion data. Please try again."
       );
+      // The device's store is already cleared; report what the visitor wiped
+      // even though the account's rows could not be read.
+      this.onCompletionChange?.({ kind: "clear", markers: localCompletion });
       return;
     }
 
@@ -317,6 +350,10 @@ export class WikiConnector {
       queueDelta(this.collectionId, marker, false);
     }
     flushQueue();
+    this.onCompletionChange?.({
+      kind: "clear",
+      markers: [...localCompletion, ...serverCompletion],
+    });
   }
 
   /** The tracker's sign-in door, sent back here afterwards (?next is

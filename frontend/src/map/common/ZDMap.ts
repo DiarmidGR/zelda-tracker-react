@@ -23,7 +23,7 @@ import { MapLayer } from "./MapLayer";
 import { SearchControl } from "./Controls/SearchControl";
 import { SettingsControl } from "./Controls/SettingsControl";
 import { ToastControl } from "./ToastControl";
-import { WikiConnector } from "./WikiConnector";
+import { WikiConnector, type CompletionListener } from "./WikiConnector";
 import type { ZDMarker } from "./ZDMarker";
 import { ZoomControl } from "./Controls/ZoomControl";
 import type { ZDHandler } from "./Handlers/ZDHandler";
@@ -42,6 +42,14 @@ export interface ZDMapOptions extends L.MapOptions {
    * tracker does not proxy wiki content yet, so popups show the marker's own
    * details and the title links out to the wiki page instead. */
   wikiContent?: boolean;
+  /** Called when a visitor completes, un-completes, or clears markers through
+   * the wiki connector's user-action paths (the popup buttons, the settings
+   * wipe). The restore path and the reconciliation dialogs deliberately do
+   * not fire it: they re-apply data the visitor already chose, and mirroring
+   * them would re-push progress the visitor may have just deleted. The
+   * Link's Awakening entry uses this to mirror marker completions onto the
+   * collection tabs (lib/la-map-sync.ts). */
+  onCompletionChange?: CompletionListener;
 }
 
 /**
@@ -116,7 +124,8 @@ export class ZDMap extends Map {
       options.progressCollectionId ?? `${options.directory}-map`,
       dialog.showDialog.bind(dialog),
       map.toastControl.showNotification.bind(map.toastControl),
-      options.wikiContent ?? false
+      options.wikiContent ?? false,
+      options.onCompletionChange
     );
 
     map.on("zoomend", function () {

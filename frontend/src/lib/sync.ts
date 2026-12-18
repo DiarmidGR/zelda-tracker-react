@@ -24,6 +24,13 @@ let signedIn = false;
 let lastSynced: Map<string, Set<string>> | null = null;
 let flushInFlight = false;
 
+/** Whether the session has been confirmed (startSync ran). The Link's
+ * Awakening map bridge (la-map-sync.ts) asks this to pick between queueing
+ * account deltas and mirroring the device's local stores. */
+export function isSignedIn(): boolean {
+  return signedIn;
+}
+
 /** Queue one delta, superseding any pending delta for the same item — the
  * visitor's latest intent wins — and record it in lastSynced so the next
  * diff won't queue it again. */

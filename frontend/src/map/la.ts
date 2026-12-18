@@ -9,6 +9,7 @@
  * Marker completion syncs through the tracker's account backend under the
  * "la-map" progress collection; signed out, it lives in localStorage. */
 import { LA_MAP_COLLECTION_ID } from "../data/games";
+import { mirrorMapClear, mirrorMapCompletion } from "../lib/la-map-sync";
 import * as Schema from "./common/JSONSchema";
 import { Layer } from "./common/Layer";
 import { ZDMap } from "./common/ZDMap";
@@ -58,6 +59,17 @@ export function createLaMap(container: HTMLElement): LaMapHandle {
     center: LA_MAP_GEOMETRY.center,
     zoom: LA_DEFAULT_ZOOM,
     progressCollectionId: LA_MAP_COLLECTION_ID,
+    /* Mirror marker completions onto the heart-piece and seashell collection
+     * tabs — the two LA datasets track the same collectibles, so a completion
+     * on the map lands in the collections and vice versa (lib/la-map-sync.ts).
+     * BotW's map passes nothing: its markers have no collection counterpart. */
+    onCompletionChange: (change) => {
+      if (change.kind === "clear") {
+        mirrorMapClear(change.markers);
+        return;
+      }
+      mirrorMapCompletion(change.marker, change.kind === "complete");
+    },
   });
 
   function iconUrl(iconName: string): string {

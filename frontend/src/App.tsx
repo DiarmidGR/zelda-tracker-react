@@ -22,11 +22,13 @@ import {
   loadCollected,
   mirrorCountSources,
   mirrorSyncedIds,
+  readStore,
   rememberGame,
   rememberedGame,
   writeStore,
 } from './lib/storage';
 import { flushQueue, queueSyncDiff, startSync } from './lib/sync';
+import { LA_MAP_SYNC_EVENT, mirrorCollectionSave } from './lib/la-map-sync';
 import { cap } from './lib/text';
 import { VIEW_BY_GAME, VIEW_BY_ID } from './views';
 
@@ -207,15 +209,31 @@ function App() {
 
   // Write the store first, then mirror the rules that derive from it:
   // synced pieces follow their partner collections, count-synced pieces
-  // follow the referenced totals, and signed-in visitors queue the deltas.
+  // follow the referenced totals, the Link's Awakening collections mirror
+  // onto the map's marker completions (and back), and signed-in visitors
+  // queue the deltas.
   const save = useCallback((g: CollectionIndex, next: Set<number>) => {
+    // The stored set before this save — the diff basis the LA map mirror
+    // needs to know which markers actually changed.
+    const prev = readStore(g.id);
     writeStore(g, next);
     mirrorSyncedIds(g, next);
     mirrorCountSources(g);
+    mirrorCollectionSave(g, next, prev); // no-op outside Link's Awakening
     queueSyncDiff(); // no-op for guests
     flushQueue();
     setCollected(next);
     setSaveTick((t) => t + 1);
+  }, []);
+
+  /* The map-side mirror (lib/la-map-sync.ts) writes collection stores while
+   * the visitor is on the map tab — no save runs there, so saveTick would
+   * never move and the header's tab counts would go stale. The bridge fires
+   * an event after it mirrors; bump the tick so the counts recompute. */
+  useEffect(() => {
+    const onMirror = () => setSaveTick((t) => t + 1);
+    window.addEventListener(LA_MAP_SYNC_EVENT, onMirror);
+    return () => window.removeEventListener(LA_MAP_SYNC_EVENT, onMirror);
   }, []);
 
   const togglePiece = useCallback(
