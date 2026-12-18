@@ -717,8 +717,12 @@
     margin-bottom: 0.5em;
   }
 
-  /* Modal dialogs (leaflet-control-window) are centered on the map container. */
+  /* Modal dialogs (leaflet-control-window) are a viewport overlay, not a child
+     of the map box: .wrap clips with overflow:hidden, so an absolutely-positioned
+     wrapper would cut a viewport-centred dialog off. Keep the plugin's
+     fixed-to-viewport .modal behaviour (this scoped rule would otherwise win on
+     specificity); Dialog.showDialog recentres the dialog on show. */
   .leaflet-control-window-wrapper {
-    position: absolute;
+    position: fixed;
   }
 }

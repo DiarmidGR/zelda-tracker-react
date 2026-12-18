@@ -9,6 +9,10 @@ interface ControlWindow {
   content(html: string): void;
   show(): void;
   hide(): void;
+  /** Places the dialog so its root's top-left lands at the given point. */
+  showOn(point: [number, number]): void;
+  /** Plugin-internal dialog root (`.leaflet-control-window`); read to size it. */
+  readonly _container: HTMLElement;
 }
 
 interface ControlWindowConstructor {
@@ -61,6 +65,25 @@ export class Dialog {
         );
       });
       dialog.show();
+      this.centerOnViewport();
     });
+  }
+
+  /**
+   * The plugin centres its dialog on the *map container's* rect, which for an
+   * embedded map lands it off-screen — and its vertical branch double-counts the
+   * container's top offset. The wrapper is a fixed full-viewport overlay (see
+   * style.scss), so the dialog's viewport box is `margin + translate`; centre that
+   * box on the viewport and subtract the dialog's own margin to compensate.
+   */
+  private centerOnViewport(): void {
+    const dialog = this.dialog;
+    const root = dialog._container;
+    const style = getComputedStyle(root);
+    const marginLeft = parseFloat(style.marginLeft) || 0;
+    const marginTop = parseFloat(style.marginTop) || 0;
+    const x = (window.innerWidth - root.offsetWidth) / 2 - marginLeft;
+    const y = (window.innerHeight - root.offsetHeight) / 2 - marginTop;
+    dialog.showOn([x, y]);
   }
 }
