@@ -62,7 +62,6 @@ export class WikiConnector {
    * marker's own details and the title links out to the wiki page. */
   public readonly wikiContent: boolean;
   private completionStore: LocalStorage;
-  private offline = false;
 
   private gameTitle: string;
   /* The progress collection id the tracker backend stores this map's
@@ -274,28 +273,14 @@ export class WikiConnector {
   }
 
   /** Mark one marker completed: the account takes a delta when signed in;
-   * otherwise this device's store does, after offering the sign-in door once
-   * per visit. */
+   * otherwise this device's store does. Guests are not prompted with a
+   * sign-in door — the settings menu and header still offer it, and local
+   * completions reconcile to the account on a later sign-in. */
   public async complete(marker: string): Promise<void> {
     if (this.user) {
       queueDelta(this.collectionId, marker, true);
       flushQueue();
       return;
-    }
-
-    if (!this.offline) {
-      const actionLogin = "Sign in";
-      const actionContinue = "Continue without signing in";
-      const action = await this.showDialog(
-        "Signing in keeps your map completion in your account, available from any device. If you continue without signing in, completions stay on this device only — you can sign in anytime from the settings menu on the left.",
-        [actionLogin, actionContinue]
-      );
-      if (action === actionLogin) {
-        this.login();
-
-        return;
-      }
-      this.offline = true;
     }
 
     this.completionStore.setItem(marker, true);
