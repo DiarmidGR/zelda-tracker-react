@@ -69,15 +69,6 @@
   padding: 0.15rem 0 0;
 }
 
-/* View selections (the BotW map) carry no band, so the tab row is the
- * header's last row — it inherits the breathing room the band's padding
- * used to give, so the nav doesn't butt against the header's bottom rule
- * and the map that begins beneath it. Collection pages keep the band's
- * rhythm untouched. */
-.site-header.view-mode .nav-row {
-  padding-bottom: 0.75rem;
-}
-
 /* Two classes deep so the row wins over the .segmented base in index.css
  * (equal specificity, later source order would otherwise turn the
  * full-width tab row back into a content-hugging inline-flex). */
@@ -184,6 +175,77 @@
   min-width: 0;
 }
 
+/* The band's live map counters (BotW today): a ledger row beside the artwork —
+ * the map's own legend emblem, the counter's name, and its collected/total in
+ * the journal's gold count thread. Flat on the page (no card washes), grouped by
+ * hairline rules, and steady enough that a ticking count never reflows the band.
+ * A counter whose markers have not loaded yet sits dimmed behind an em dash. */
+.band-counters {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0;
+}
+
+.map-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.15rem 1.15rem;
+  flex: 0 1 auto;
+}
+
+/* Hairline rule between counters — the journal's grouping line — with the
+ * first counter of a visual row carrying no leading rule. */
+.map-counter + .map-counter {
+  border-left: 1px solid var(--hairline);
+}
+
+/* Not loaded yet: dimmed, its count an em dash (see MapCounters). */
+.map-counter.pending {
+  opacity: 0.55;
+}
+
+/* The map's legend emblem in a fixed square, so the row never shifts while an
+ * icon loads. */
+.map-counter-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+}
+
+.map-counter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  min-width: 0;
+}
+
+/* The counter's name, a step quieter than the count beneath it. */
+.map-counter-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* Collected/total — the journal's gold thread, tabular figures so digits do not
+ * jitter as progress ticks; full gold-bright once the counter is complete. */
+.map-counter-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.map-counter-count.complete {
+  color: var(--gold-bright);
+}
+
 /* Collection chips sit in a sideways strip that only scrolls as long as it
  * must: one line on wide screens, a scroll strip on mid widths. Below 640px
  * the strip becomes a vertical column beside the artwork instead (see the
@@ -216,7 +278,9 @@
 
 /* Future-update chips (BotW's Side Quests and Shrine Quests): disabled until
  * their data lands — the same quiet treatment as the game-row placeholders:
- * dimmed, no hover invitation, no pointer that suggests a click. */
+ * dimmed, no hover invitation, no pointer that suggests a click. (BotW's chip
+ * row is hidden entirely by bandText until then; the treatment is what these
+ * chips get when the row returns.) */
 .collection-switch button:disabled {
   cursor: default;
   opacity: 0.55;

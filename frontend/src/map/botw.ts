@@ -10,10 +10,16 @@
  * "botw-map" progress collection; signed out, it lives in localStorage. */
 import type { LatLngTuple } from "leaflet";
 import { BOTW_MAP_COLLECTION_ID } from "../data/games";
+import {
+  publishMapProgress,
+  type MapProgressSnapshot,
+} from "../lib/map-progress";
 import * as Schema from "./common/JSONSchema";
 import type { ICategory } from "./common/ICategory";
 import { Layer } from "./common/Layer";
 import { ZDMap } from "./common/ZDMap";
+import type { ZDMarker } from "./common/ZDMarker";
+import { BOTW_COUNTER_IDS, counterIdFor, type BotWCounterId } from "./botw-counters";
 import "./style.scss";
 
 /* Cache-busting version for the marker JSONs; the hover warm-up (preload.ts)
@@ -208,25 +214,79 @@ export function createBotWMap(container: HTMLElement): BotWMapHandle {
     "Services"
   );
 
-  function addJson(categories: Schema.Category[]): void {
+  /* Live header counters (see lib/map-progress.ts and botw-counters.ts): the
+   * engine counts the markers of the four tracked groups as they are added and
+   * as they are completed, and publishes a snapshot the header's band reads.
+   * Completions are held in a Set per counter, so the engine's unconditional
+   * complete()/clearCompletion() events — which can fire more than once for the
+   * same marker — cannot double-count. */
+  const completedByCounter = new Map<BotWCounterId, Set<string>>(
+    BOTW_COUNTER_IDS.map((id) => [id, new Set<string>()])
+  );
+  const totalsByCounter = new Map<BotWCounterId, number>(
+    BOTW_COUNTER_IDS.map((id) => [id, 0])
+  );
+
+  /* Push the current counts to the header. A counter whose markers have not
+   * loaded yet (total still 0) is left out of the snapshot, so the band shows
+   * it as pending rather than a misleading 0/0. */
+  function publishProgress(): void {
+    const snapshot: MapProgressSnapshot = {};
+    for (const id of BOTW_COUNTER_IDS) {
+      const total = totalsByCounter.get(id)!;
+      if (total === 0) continue;
+      snapshot[id] = {
+        collected: completedByCounter.get(id)!.size,
+        total,
+      };
+    }
+    publishMapProgress(snapshot);
+  }
+
+  /* Count one marker toward its counter and keep the published snapshot in
+   * step with its completion state. */
+  function trackMarker(marker: ZDMarker, counterId: BotWCounterId): void {
+    totalsByCounter.set(counterId, totalsByCounter.get(counterId)! + 1);
+    const completed = completedByCounter.get(counterId)!;
+    marker.on("completed", () => {
+      completed.add(marker.id);
+      publishProgress();
+    });
+    marker.on("uncompleted", () => {
+      completed.delete(marker.id);
+      publishProgress();
+    });
+  }
+
+  function addJson(categories: Schema.Category[], file: string): void {
     if (disposed) {
       return; // the view unmounted mid-fetch; nothing left to add markers to
     }
     for (const category of categories) {
-      mapLayer.addCategory(
-        category.name,
-        category.layers.map((l) =>
-          Layer.fromJSON(
-            l,
-            category.name,
-            category.link,
-            category.source,
-            "botw",
-            map.wiki
-          )
+      const counterId = counterIdFor(file, category.name);
+      const layers = category.layers.map((l) =>
+        Layer.fromJSON(
+          l,
+          category.name,
+          category.link,
+          category.source,
+          "botw",
+          map.wiki
         )
       );
+      // Wire the counters before the category joins the map, so the markers
+      // exist (Layer.fromJSON builds them) and each tracked marker is counted
+      // and listened to exactly once.
+      if (counterId) {
+        for (const layer of layers) {
+          for (const marker of layer.markers) {
+            trackMarker(marker, counterId);
+          }
+        }
+      }
+      mapLayer.addCategory(category.name, layers);
     }
+    publishProgress();
   }
 
   async function fetchJson(path: string): Promise<Schema.Category[]> {
@@ -244,7 +304,7 @@ export function createBotWMap(container: HTMLElement): BotWMapHandle {
       .then((categories) =>
         file === "seeds.json" ? normalizeSeeds(categories) : categories
       )
-      .then(addJson);
+      .then((categories) => addJson(categories, file));
     return file === "seeds.json"
       ? load.catch((err) => console.error("Error loading/processing seeds.json", err))
       : load;
@@ -255,7 +315,11 @@ export function createBotWMap(container: HTMLElement): BotWMapHandle {
     if (!disposed) {
       // Restores completion data: the account's when signed in (reconciled
       // with this device's), else the device's own localStorage completions.
+      // Each restored marker fires the completed event the counters listen
+      // to, so they publish as it runs; this final push guarantees the band
+      // reflects the settled state even when nothing was restored.
       await map.initializeWikiConnector();
+      publishProgress();
     }
   })();
 

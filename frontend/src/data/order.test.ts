@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { GAME_COLLECTIONS as albw } from './content/albw';
 import { GAME_COLLECTIONS as alttp } from './content/alttp';
 import { GAME_COLLECTIONS as aol } from './content/aol';
+import { GAME_COLLECTIONS as la } from './content/la';
 import { GAME_COLLECTIONS as oot } from './content/oot';
 import { GAME_COLLECTIONS as ss } from './content/ss';
 import { GAME_COLLECTIONS as tp } from './content/tp';
@@ -22,6 +23,7 @@ import { GAMES } from './games';
 const contentByGame: Record<string, { id: string }[]> = {
   zelda,
   aol,
+  la,
   alttp,
   oot,
   tww,

@@ -45,11 +45,23 @@
 
 .zd-map-root {
   /* The map fills the space the tracker's flex column leaves it (between the
-     header and the footer), full-bleed edge to edge, with a floor so it stays
-     usable on short screens. */
+     header and the footer), with a floor so it stays usable on short screens.
+     Width is deliberately not set here: MapView puts the container in the
+     site's .wrap column, so the map occupies exactly the same band as every
+     other tab's workspace and game changes never reflow the page. */
   flex: 1;
-  width: 100%;
   min-height: 620px;
+  /* The journal's panel look, on the map box itself: the shared hairline and
+     14px corners, so the map sits in the page like any other grouped panel.
+     Overflow clips the tiles and the flush control dock to the curve — the
+     dock's black is the map's black, so its rail simply follows the corner.
+     The vertical margins match the other tabs' rhythm: a .stats-like gap
+     under the header and room before the footer's closing rule. margin-block
+     only — the horizontal centering stays .wrap's to own. */
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-block: 1.25rem;
   /* Leaflet stacks its panes (z-index 200-700) and controls (1000) inside the
      container; with z-index auto the container forms no stacking context and
      those values would compete at page level, burying page chrome like the
@@ -537,6 +549,14 @@
     font-size: 18px;
     color: #f8efae;
     @include stroke(1, #977f41);
+  }
+
+  // LA's region markers carry no icon, so they render permanent location
+  // labels; the italic cream treatment the maps project gave them.
+  &.zd-map-la .leaflet-tooltip.zd-location-label {
+    font-size: 18px;
+    font-style: italic;
+    color: #fff6e6;
   }
 
   /* MARKERS */

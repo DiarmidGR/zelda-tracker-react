@@ -14,7 +14,7 @@ import { defineConfig, type Plugin } from 'vite'
  * backend/src/app.js (STABLE_ASSET_DIRS) mirrors this list for production —
  * the two packages deploy separately, so neither can import the other's list;
  * test/cache-policy.test.ts pins the two in step instead. */
-const STABLE_ASSET_PREFIXES = ['/botw/', '/hearts/']
+const STABLE_ASSET_PREFIXES = ['/botw/', '/hearts/', '/la/']
 
 function cacheStaticAssets(): Plugin {
   const markAssets = (

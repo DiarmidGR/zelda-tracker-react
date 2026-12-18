@@ -64,7 +64,7 @@ app.get("/index.html", (req, res) => {
 // dev/preview servers — the two packages deploy separately, so neither can
 // import the other's list; frontend/test/cache-policy.test.ts pins the
 // two in step instead.
-const STABLE_ASSET_DIRS = ["botw", "hearts"];
+const STABLE_ASSET_DIRS = ["botw", "hearts", "la"];
 for (const dir of STABLE_ASSET_DIRS) {
   app.use(
     `/${dir}`,

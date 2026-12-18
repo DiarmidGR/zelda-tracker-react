@@ -440,7 +440,7 @@ function App() {
             </div>
           }
         >
-          <activeView.component />
+          <activeView.component map={activeView.map} />
         </Suspense>
       ) : (
         <main className="wrap">

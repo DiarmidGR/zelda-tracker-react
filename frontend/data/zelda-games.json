@@ -1285,6 +1285,1294 @@
     ]
   },
   {
+    "id": "la-heartpieces",
+    "title": "Link's Awakening",
+    "titleLogo": "/titles/la.webp",
+    "navIcon": "/icons/la.png",
+    "collectionIcon": "/icons/heartpiece.png",
+    "piecesPerContainer": 4,
+    "heartRow": true,
+    "gameId": "la",
+    "gameTitle": "Link's Awakening",
+    "labels": {
+      "item": "heart piece",
+      "itemPlural": "heart pieces",
+      "collection": "Heart Pieces"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "/hearts/la-heartpieces/heart-01.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Reacquire the Sword"
+        ],
+        "conditionText": "Reacquire the Sword",
+        "world": null,
+        "category": null,
+        "description": "There is a small well found at the west end of Mabe Village. Cut down the bushes and jump down into the well to find a Piece of Heart."
+      },
+      {
+        "id": 2,
+        "image": "/hearts/la-heartpieces/heart-02.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Enough Rupees to play the Trendy Game (10)"
+        ],
+        "conditionText": "Enough Rupees to play the Trendy Game (10)",
+        "world": null,
+        "category": null,
+        "description": "Play the Trendy Game at the southeast corner of Mabe Village for 10 Rupees. Position the crane right over the Piece of Heart and grab it."
+      },
+      {
+        "id": 3,
+        "image": "/hearts/la-heartpieces/heart-03.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Enough Rupees to fish (10)"
+        ],
+        "conditionText": "Enough Rupees to fish (10)",
+        "world": null,
+        "category": null,
+        "description": "Fish at the Fishing Pond at the northwest corner of Mabe Village for 10 Rupees. Catch a small fish and Link will be awarded a Piece of Heart."
+      },
+      {
+        "id": 4,
+        "image": "/hearts/la-heartpieces/heart-04.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Enough Rupees to fish (10)"
+        ],
+        "conditionText": "Enough Rupees to fish (10)",
+        "world": null,
+        "category": null,
+        "description": "Fish again at the Fishing Pond for 10 Rupees. Catch a large fish and Link will be awarded a Piece of Heart."
+      },
+      {
+        "id": 5,
+        "image": "/hearts/la-heartpieces/heart-05.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Koholint Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Koholint_Prairie",
+        "conditions": [
+          "Acquire Roc's Feather"
+        ],
+        "conditionText": "Acquire Roc's Feather",
+        "world": null,
+        "category": null,
+        "description": "Exit the Mysterious Forest to the east to reach the Koholint Prairie. The Heart Piece is surrounded by small holes and Link can jump to it using Roc's Feather."
+      },
+      {
+        "id": 6,
+        "image": "/hearts/la-heartpieces/heart-06.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tabahl Wasteland",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tabahl_Wasteland",
+        "conditions": [
+          "Acquire Roc's Feather"
+        ],
+        "conditionText": "Acquire Roc's Feather",
+        "world": null,
+        "category": null,
+        "description": "Located within the Tabahl Wasteland, which is just south of Dampé's Shack and north of the Cemetery. The Piece of Heart is hidden away at the northeast corner of the Wasteland. Simply jump over the gap with Roc's Feather."
+      },
+      {
+        "id": 7,
+        "image": "/hearts/la-heartpieces/heart-07.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mysterious Forest",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mysterious_Forest",
+        "conditions": [
+          "Acquire the Power Bracelet"
+        ],
+        "conditionText": "Acquire the Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "During your first visit through the Mysterious Forest, you may have traveled through a cave near the center of the forest when you acquired the Mushroom. Return to this cave and on the third screen, there is a Piece of Heart. Now that you have the Power Bracelet, you can lift up the skull that is blocking the way. Do so and collect the Piece of Heart."
+      },
+      {
+        "id": 8,
+        "image": "/hearts/la-heartpieces/heart-08.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Town Tool Shop",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Town_Tool_Shop",
+        "conditions": [
+          "Enough Rupees (200)"
+        ],
+        "conditionText": "Enough Rupees (200)",
+        "world": null,
+        "category": null,
+        "description": "Available right from the start of the game, Link can purchase a Piece of Heart from the Town Tool Shop in Mabe Village for the hefty cost of 200 Rupees."
+      },
+      {
+        "id": 9,
+        "image": "/hearts/la-heartpieces/heart-09.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Acquire the Power Bracelet"
+        ],
+        "conditionText": "Acquire the Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "Just east of Mabe Village in the Ukuku Prairie, there is a small cave with a treasure chest and a Piece of Heart in the bottom-right corner. First push the top-left block up one and then push the top-most block to the right. Lift the skull and toss it out of the way. There are two blocks on the right side, with one right above the other. Push the top one to the right and the bottom one down. Then lift the skull to reach the Heart Piece."
+      },
+      {
+        "id": 10,
+        "image": "/hearts/la-heartpieces/heart-10.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Seashell Mansion",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Seashell_Mansion",
+        "conditions": [
+          "Acquire Five Secret Seashells"
+        ],
+        "conditionText": "Acquire Five Secret Seashells",
+        "world": null,
+        "category": null,
+        "description": "After obtaining at least five Secret Seashells, make your way to the Seashell Mansion, located just southeast of Kanalet Castle. Link will be given a Piece of Heart as a reward."
+      },
+      {
+        "id": 11,
+        "image": "/hearts/la-heartpieces/heart-11.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Acquire the Power Bracelet"
+        ],
+        "conditionText": "Acquire the Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "From Dampé's Shack, travel directly northward towards the Tal Tal Mountain Range. Lift the rocks here and enter the first cave. Walk to the right and break the purple crystal. Push the block down and then head down the stairs. Immediately turn around and head back up the stairs. From here, there are three rocks in a straight line just below the staircase. Push the middle one down, and then the one on the left to the left. Break the purple crystal and grab the Heart Piece."
+      },
+      {
+        "id": 12,
+        "image": "/hearts/la-heartpieces/heart-12.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Pothole Field",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Pothole_Field",
+        "conditions": [
+          "Acquire the Golden Leaves",
+          "Pegasus Boots (Optional)",
+          "Roc's Feather (Optional)"
+        ],
+        "conditionText": "Acquire the Golden Leaves, Pegasus Boots (Optional), Roc's Feather (Optional)",
+        "world": null,
+        "category": null,
+        "description": "While navigating the Pothole Field at Richard's Villa, there is a Piece of Heart hidden at the northeast corner. You can jump and slash away with your sword to cut down the bushes. While there are two rows of holes, if you jump right at the edge, Link is barely able to cross the gap and reach the Heart Piece. It's best to jump right in between the two holes. This can be challenging and if you are having trouble, you can return after acquiring the Pegasus Boots, which will allow you to run and jump, easily clearing the gap."
+      },
+      {
+        "id": 13,
+        "image": "/hearts/la-heartpieces/heart-13.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Acquire the Pegasus Boots",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Pegasus Boots, Bombs",
+        "world": null,
+        "category": null,
+        "description": "Exit Mabe Village to the east and continue northeast from the warp point. There is a wall here that can be blasted open with a bomb, revealing a cave. Inside, use the Pegasus Boots and dash through the blocks that are in your way. Avoid the Spark and you'll find a cracked wall on the right. Use a bomb to blast open a hole and head through to find a Piece of Heart."
+      },
+      {
+        "id": 14,
+        "image": "/hearts/la-heartpieces/heart-14.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Animal Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Animal_Village",
+        "conditions": [
+          "None"
+        ],
+        "conditionText": "None",
+        "world": null,
+        "category": null,
+        "description": "At the northwest corner of Animal Village, there is a Piece of Heart that is visible. Make your way to where the Walrus was at the southeast part of Animal Village and from there, head north. Wrap around the top of the buildings and run over to collect your prize."
+      },
+      {
+        "id": 15,
+        "image": "/hearts/la-heartpieces/heart-15.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Yarna Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Yarna_Desert",
+        "conditions": [
+          "Acquire the Ocarina",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Ocarina, Bombs",
+        "world": null,
+        "category": null,
+        "description": "After fighting the Desert Lanmola in the Yarna Desert, allow the quicksand to drop you down into the cave below. From here, place a bomb against the north wall. The Piece of Heart awaits you in the next room."
+      },
+      {
+        "id": 16,
+        "image": "/hearts/la-heartpieces/heart-16.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Dampé's Shack",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Damp%C3%A9%27s_Shack",
+        "conditions": [
+          "Complete Key Cavern"
+        ],
+        "conditionText": "Complete Key Cavern",
+        "world": null,
+        "category": null,
+        "description": "Complete the Fill Up Your Hearts dungeon at the Chamber Dungeon and Dampé will award Link a Heart Piece."
+      },
+      {
+        "id": 17,
+        "image": "/hearts/la-heartpieces/heart-17.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Trendy Game",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Trendy_Game",
+        "conditions": [
+          "Complete Key Cavern"
+        ],
+        "conditionText": "Complete Key Cavern",
+        "world": null,
+        "category": null,
+        "description": "Back at Mabe Village, if Link has been collecting all the items from the Trendy Game, after defeating Key Cavern, a new Piece of Heart is now available, this one along the top part with the moving platforms."
+      },
+      {
+        "id": 18,
+        "image": "/hearts/la-heartpieces/heart-18.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Heights",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Heights",
+        "conditions": [
+          "Acquire the Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "After obtaining the Flippers, swim eastward from Angler's Tunnel and you'll find a cave. Inside the cave, dive underwater to find the Piece of Heart."
+      },
+      {
+        "id": 19,
+        "image": "/hearts/la-heartpieces/heart-19.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kanalet Castle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kanalet_Castle",
+        "conditions": [
+          "Acquire the Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "Found in the moat that surrounds Kanalet Castle, this Heart Piece is underwater, just west of the front gate. Swim along the west side of the castle to reach this location and dive underwater to grab the Heart Piece."
+      },
+      {
+        "id": 20,
+        "image": "/hearts/la-heartpieces/heart-20.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Martha's Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Martha%27s_Bay",
+        "conditions": [
+          "Acquire the Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "Swim to the south end of Martha's Bay. There is a narrow passage where the water slips through and in this area, there is a Piece of Heart. Dive down underwater to grab it."
+      },
+      {
+        "id": 21,
+        "image": "/hearts/la-heartpieces/heart-21.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Martha's Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Martha%27s_Bay",
+        "conditions": [
+          "Acquire the Flippers",
+          "Pegasus Boots"
+        ],
+        "conditionText": "Acquire the Flippers, Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "At the south end of Martha's Bay, there is a staircase that can be seen, surrounded by bushes. There is a gap of two holes to the left. You can run with the Pegasus Boots, jump in the area, and then slash away with your sword to clear the gap and cut down the bushes. Go down the stairs into a cave and you'll find some deeper water. If you look closely, you'll spot a Heart Piece down there. Dive underwater to grab it."
+      },
+      {
+        "id": 22,
+        "image": "/hearts/la-heartpieces/heart-22.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Acquire the Flippers"
+        ],
+        "conditionText": "Acquire the Flippers",
+        "world": null,
+        "category": null,
+        "description": "Just south of the Seashell Mansion, take the underground passage that you originally used to reach the east side of Koholint Island. Now that you have the flippers we can dive down underwater and grab the Heart Piece that is hidden in this cave."
+      },
+      {
+        "id": 23,
+        "image": "/hearts/la-heartpieces/heart-23.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Animal Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Animal_Village",
+        "conditions": [
+          "Acquire the Hookshot",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Hookshot, Bombs",
+        "world": null,
+        "category": null,
+        "description": "At the northeast corner of Animal Village, there is a crack in the wall. You'll have to go around and reach this area by walking just north of where the sleeping Walrus was. Drop a bomb against the cracked wall and enter the cave. Drop a second bomb against the wall to the north and head on through. Walk around the corner and you'll see a cracked block. Toss a bomb towards the block to blow it up. Backtrack around the cave to get to the other side of this room. With the cracked block out of the way, hookshot across the gap and snag the heart piece. Alternatively, the cracked block can be destroyed utilizing bomb arrows while facing it, which omits the backtracking."
+      },
+      {
+        "id": 24,
+        "image": "/hearts/la-heartpieces/heart-24.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mysterious Forest",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mysterious_Forest",
+        "conditions": [
+          "Acquire the Hookshot"
+        ],
+        "conditionText": "Acquire the Hookshot",
+        "world": null,
+        "category": null,
+        "description": "Return to the Mysterious Forest and at the north-central part of the forest, there is a cave surrounded by three blocks. Inside the cave, use your Hookshot to reach the treasure chest that contains a Purple Rupee. Then use the Hookshot to grapple onto the rock. Push the rock out of the way and snag the Heart Piece."
+      },
+      {
+        "id": 25,
+        "image": "/hearts/la-heartpieces/heart-25.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Koholint Prairie (Cemetery)",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Koholint_Prairie",
+        "conditions": [
+          "Acquire the Hookshot (Optional)",
+          "Roc's Feather"
+        ],
+        "conditionText": "Acquire the Hookshot (Optional), Roc's Feather",
+        "world": null,
+        "category": null,
+        "description": "Make your way to the Witch's Hut, located just west of the Cemetery in the Koholint Prairie. Just south of the hut there are a series of rocks that block off a staircase. Climb down the steps and you'll find a Piece of Heart in this cave. Blow up the nearby boulder with some bombs and then hookshot across the gap. Jump over with Roc's Feather to grab the heart piece. Push the blocks out of the way and exit the cave. If you don't have the Hookshot push through boulder beneath the Heart Piece to the right then do a diagonal jump to the small platform and finally make the jump to the Heart Piece."
+      },
+      {
+        "id": 26,
+        "image": "/hearts/la-heartpieces/heart-26.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Dampé's Shack",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Damp%C3%A9%27s_Shack",
+        "conditions": [
+          "Complete Catfish's Maw"
+        ],
+        "conditionText": "Complete Catfish's Maw",
+        "world": null,
+        "category": null,
+        "description": "After completing Catfish's Maw, there are more chambers that Link can complete over in the Chamber Dungeon. Visit Dampé's Shack to arrange and then complete the chambers. After completing all level 2 chambers, Dampé will award Link a Piece of Heart."
+      },
+      {
+        "id": 27,
+        "image": "/hearts/la-heartpieces/heart-27.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rapids Ride Cave",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rapids_Ride",
+        "conditions": [
+          "Acquire the Hookshot"
+        ],
+        "conditionText": "Acquire the Hookshot",
+        "world": null,
+        "category": null,
+        "description": "The cave at the northeast portion of the area outside the Face Shrine leads up to the Rapids Ride. While in the cave you'll find a Piece of Heart. Use the Hookshot to grapple across the gap and snag the Heart Piece."
+      },
+      {
+        "id": 28,
+        "image": "/hearts/la-heartpieces/heart-28.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rapids Ride",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rapids_Ride",
+        "conditions": [
+          "Acquire the Hookshot"
+        ],
+        "conditionText": "Acquire the Hookshot",
+        "world": null,
+        "category": null,
+        "description": "When you start the Rapids Ride, travel all the way to the far left. Drop down the waterfall and stay against the western wall. You'll find a small island with a Piece of Heart. Use the Hookshot to grapple over to the vines and climb the ladder to reach the heart piece."
+      },
+      {
+        "id": 29,
+        "image": "/hearts/la-heartpieces/heart-29.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rapids Ride",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rapids_Ride",
+        "conditions": [
+          "Acquire the Hookshot (Recommended)"
+        ],
+        "conditionText": "Acquire the Hookshot (Recommended)",
+        "world": null,
+        "category": null,
+        "description": "Play the Rapids Race and finish the race in under 40 seconds to earn a Piece of Heart. You can use the Hookshot to move the raft slightly quicker, if you aim successfully."
+      },
+      {
+        "id": 30,
+        "image": "/hearts/la-heartpieces/heart-30.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Acquire the Hookshot",
+          "Bombs"
+        ],
+        "conditionText": "Acquire the Hookshot, Bombs",
+        "world": null,
+        "category": null,
+        "description": "From the Henhouse, located on top of the Tal Tal Mountain Range, travel west and use your Hookshot to get across the broken bridge. At the far west, slash at the bush to reveal a staircase. In this case, drop a bomb against the south wall to blast it open. Walk down and then to the right to grab the Piece of Heart."
+      },
+      {
+        "id": 31,
+        "image": "/hearts/la-heartpieces/heart-31.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Acquire the Hookshot"
+        ],
+        "conditionText": "Acquire the Hookshot",
+        "world": null,
+        "category": null,
+        "description": "While traveling west on the Tal Tal Mountain Range, as you head towards Turtle Rock, you will leap off a ledge and reach an area with an enemy Like Like and Shrouded Stalfos. From here, walk west along the narrow ledge to find the Piece of Heart."
+      },
+      {
+        "id": 32,
+        "image": "/hearts/la-heartpieces/heart-32.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Acquire the Mirror Shield"
+        ],
+        "conditionText": "Acquire the Mirror Shield",
+        "world": null,
+        "category": null,
+        "description": "While adventuring through Turtle Rock, you'll reach a room with a Vire near the northwest part of the dungeon. You can take the stairs to make your way outside of the dungeon. The Heart Piece awaits you on the higher platform."
+      }
+    ]
+  },
+  {
+    "id": "la-shells",
+    "title": "Link's Awakening — Secret Seashells",
+    "titleLogo": "/titles/la.webp",
+    "navIcon": "/icons/la.png",
+    "collectionIcon": "/icons/seashell.png",
+    "piecesPerContainer": null,
+    "heartRow": false,
+    "gameId": "la",
+    "gameTitle": "Link's Awakening",
+    "labels": {
+      "item": "Secret Seashell",
+      "itemPlural": "Secret Seashells",
+      "collection": "Secret Seashells"
+    },
+    "heartPieces": [
+      {
+        "id": 1,
+        "image": "/hearts/la-shells/seashell-01.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Sword"
+        ],
+        "conditionText": "Sword",
+        "world": null,
+        "category": null,
+        "description": "At the east side of Mabe Village, just north of the Trendy Game, there is a small 6×6 patch of small bushes. Slash them down and you'll find a Secret Seashell hidden underneath one of them."
+      },
+      {
+        "id": 2,
+        "image": "/hearts/la-shells/seashell-02.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Sword"
+        ],
+        "conditionText": "Sword",
+        "world": null,
+        "category": null,
+        "description": "After initially playing the Trendy Game and acquiring the Yoshi Doll and Piece of Heart, return and a Secret Seashell will now be an award. Grab it with the crane to snag a Secret Seashell."
+      },
+      {
+        "id": 3,
+        "image": "/hearts/la-shells/seashell-03.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mysterious Forest",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mysterious_Forest",
+        "conditions": [
+          "Power Bracelet"
+        ],
+        "conditionText": "Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "Found within the Mysterious Forest. There is a treasure chest located near the west part of the forest that is behind a boulder. Lift up the boulder with the Power Bracelet and open the chest to get a Secret Seashell."
+      },
+      {
+        "id": 4,
+        "image": "/hearts/la-shells/seashell-04.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mabe Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mabe_Village",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "Enter CiaoCiao's doghouse on the right side of Madam MeowMeow's house that holds the small chain chomp. Use the shovel to dig up the bottom-right of the screen to find a Secret Seashell."
+      },
+      {
+        "id": 5,
+        "image": "/hearts/la-shells/seashell-05.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tail Cave",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tail_Cave",
+        "conditions": [
+          "Bombs"
+        ],
+        "conditionText": "Bombs",
+        "world": null,
+        "category": null,
+        "description": "Found within one of the rooms in Tail Cave. From the dungeon entrance, head up a screen, left a screen, and up a screen. Place a bomb against the crack in the west wall and open the treasure chest in this hidden room to get a Secret Seashell."
+      },
+      {
+        "id": 6,
+        "image": "/hearts/la-shells/seashell-06.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Koholint Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Koholint_Prairie",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "Make your way back to the Witch's Hut located just east of the Mysterious Forest and north of the Ukuku Prairie. From here head left a screen, lift the stone, and then head down. Beware of the zombies that come from underground in this area. There is a lone bush in the center of the screen. Cut it down and then use the shovel to collect a Secret Seashell."
+      },
+      {
+        "id": 7,
+        "image": "/hearts/la-shells/seashell-07.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Seashell Mansion",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Seashell_Mansion",
+        "conditions": [
+          "Sword"
+        ],
+        "conditionText": "Sword",
+        "world": null,
+        "category": null,
+        "description": "Just outside of the Seashell Mansion, there are some bushes just to the east. Slash away at the bushes to find a Secret Seashell."
+      },
+      {
+        "id": 8,
+        "image": "/hearts/la-shells/seashell-08.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Power Bracelet"
+        ],
+        "conditionText": "Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "From the Seashell Mansion, head to the southwest and you'll find an area with a number of Boarblins. There is a lone stone in this area that can be lifted to discover a Secret Seashell."
+      },
+      {
+        "id": 9,
+        "image": "/hearts/la-shells/seashell-09.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Bombs",
+          "Shovel"
+        ],
+        "conditionText": "Bombs, Shovel",
+        "world": null,
+        "category": null,
+        "description": "From the Seashell Mansion, head to the southwest and enter the cave in this direction. Inside make your way to the left and toss a bomb against the cracked wall on the left side of the room. Navigate through the rest of the cave to make your way outside. Just to the north is an owl statue and if you dig just southwest of the statue, a Secret Seashell will pop up."
+      },
+      {
+        "id": 10,
+        "image": "/hearts/la-shells/seashell-10.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Martha's Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Martha%27s_Bay",
+        "conditions": [
+          "None"
+        ],
+        "conditionText": "None",
+        "world": null,
+        "category": null,
+        "description": "Located at Martha's Bay, at the south-central portion of Koholint Island. Just east of the Telephone Booth, there is a bush right up in the corner. Slash at the bush to find the seashell."
+      },
+      {
+        "id": 11,
+        "image": "/hearts/la-shells/seashell-11.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Bombs",
+          "Shovel"
+        ],
+        "conditionText": "Bombs, Shovel",
+        "world": null,
+        "category": null,
+        "description": "Located just southwest of Kanalet Castle and directly east from the east exit of Mabe Village. There is a large skull on the ground that Link can blow up with a bomb. Within the rubble, there is a soft soil spot right in the middle. Dig it up with the shovel to get a Secret Seashell."
+      },
+      {
+        "id": 12,
+        "image": "/hearts/la-shells/seashell-12.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mysterious Forest",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mysterious_Forest",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "Right in the center of the Mysterious Forest, there is an area that has 8 small blue flowers. Dig up the soil spot right in the center to find a Secret Seashell."
+      },
+      {
+        "id": 13,
+        "image": "/hearts/la-shells/seashell-13.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Mysterious Forest",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Mysterious_Forest",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "At the far northwest corner of the Mysterious Forest, use the shovel to dig up the soil along the west wall, near the trees to find a Secret Seashell."
+      },
+      {
+        "id": 14,
+        "image": "/hearts/la-shells/seashell-14.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Goponga Swamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Goponga_Swamp",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "West of the Goponga Swamp there is a Telephone Booth. Just north of the booth there is some tall grass and a lone bush. Slash the bush and then dig it up to find a Secret Seashell that is hidden underground."
+      },
+      {
+        "id": 15,
+        "image": "/hearts/la-shells/seashell-15.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Goponga Swamp",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Goponga_Swamp",
+        "conditions": [
+          "Power Bracelet"
+        ],
+        "conditionText": "Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "Just east of the entrance to Bottle Grotto, there is a sign and a series of rocks. Lift the rock up that is on the right side to find a Secret Seashell."
+      },
+      {
+        "id": 16,
+        "image": "/hearts/la-shells/seashell-16.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tabahl Wasteland",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tabahl_Wasteland",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "At the northeast part of the Tabahl Wasteland, just south of Dampé's Shack, Link can use the Shovel to dig up the soil along the eastern edge. A Secret Seashell is hidden underground here."
+      },
+      {
+        "id": 17,
+        "image": "/hearts/la-shells/seashell-17.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Heights",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Heights",
+        "conditions": [
+          "Power Bracelet",
+          "Bombs"
+        ],
+        "conditionText": "Power Bracelet, Bombs",
+        "world": null,
+        "category": null,
+        "description": "Located within the Tal Tal Heights region, directly east of Dampé's Shack. Right next to the warp point, there is a hole where Link can toss a bomb. The explosion will cause a Secret Seashell to jump out."
+      },
+      {
+        "id": 18,
+        "image": "/hearts/la-shells/seashell-18.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Toronbo Shores",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Toronbo_Shores",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "On the Toronbo Shores, travel to the southeast edge of the beach and you'll find a small log. Walk around the tree and dig up the sand at the far west edge against the wall to find a Secret Seashell."
+      },
+      {
+        "id": 19,
+        "image": "/hearts/la-shells/seashell-19.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Richard's Villa",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Richard%27s_Villa",
+        "conditions": [
+          "Golden Leaves",
+          "Roc's Feather"
+        ],
+        "conditionText": "Golden Leaves, Roc's Feather",
+        "world": null,
+        "category": null,
+        "description": "After acquiring the Golden Leaves from Kanalet Castle, return to Richard's Villa and head down the staircase. Take the path on the left and push the block. Jump over the gap to reach the treasure chest that contains a Secret Seashell."
+      },
+      {
+        "id": 20,
+        "image": "/hearts/la-shells/seashell-20.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "Just north of the entrance to Key Cavern, there are four small patches of grass. Use your shovel and dig up the spot right in the middle to find a Secret Seashell."
+      },
+      {
+        "id": 21,
+        "image": "/hearts/la-shells/seashell-21.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Yarna Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Yarna_Desert",
+        "conditions": [
+          "Shovel"
+        ],
+        "conditionText": "Shovel",
+        "world": null,
+        "category": null,
+        "description": "At the northeast portion of the Yarna Desert, Link will find an Owl Statue. Use the shovel and dig up the sand that is just south of the owl statue right up against the cactus to uncover a Secret Seashell."
+      },
+      {
+        "id": 22,
+        "image": "/hearts/la-shells/seashell-22.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Yarna Desert",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Yarna_Desert",
+        "conditions": [
+          "Power Bracelet"
+        ],
+        "conditionText": "Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "At the far southeast corner of the Yarna Desert there are two rocks. Lift the bottom one to find a Secret Seashell."
+      },
+      {
+        "id": 23,
+        "image": "/hearts/la-shells/seashell-23.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "East of the Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/East_of_the_Bay",
+        "conditions": [
+          "Ocarina",
+          "Ballad of the Wind Fish"
+        ],
+        "conditionText": "Ocarina, Ballad of the Wind Fish",
+        "world": null,
+        "category": null,
+        "description": "Return to where the Walrus was located and once again play the Ballad of the Wind Fish. The Walrus will reappear in the water and will spit out a Secret Seashell for Link."
+      },
+      {
+        "id": 24,
+        "image": "/hearts/la-shells/seashell-24.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Martha's Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Martha%27s_Bay",
+        "conditions": [
+          "Flippers",
+          "Shovel"
+        ],
+        "conditionText": "Flippers, Shovel",
+        "world": null,
+        "category": null,
+        "description": "Just east of Catfish's Maw, there is an Owl Statue on the small island. Use the shovel to dig up the soil just west of the statue to find a Secret Seashell."
+      },
+      {
+        "id": 25,
+        "image": "/hearts/la-shells/seashell-25.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ancient Ruins",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Southern_Face_Shrine",
+        "conditions": [
+          "Flippers",
+          "Bow (Recommended)"
+        ],
+        "conditionText": "Flippers, Bow (Recommended)",
+        "world": null,
+        "category": null,
+        "description": "Found in the Ancient Ruins on the route to the South Face Shrine, near the north-central portion of the ruins there are four Armos statues next to each other. Tap the one at the bottom-right to reveal a staircase that leads to a hidden room containing a Secret Seashell."
+      },
+      {
+        "id": 26,
+        "image": "/hearts/la-shells/seashell-26.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "East Koholint Island",
+        "locationUrl": null,
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Flippers",
+        "world": null,
+        "category": null,
+        "description": "At the east end of Koholint Island, just north of the Ancient Ruins, there are a series of boulders that Link can pick up. The lonely one at the northeast corner covers a Secret Seashell."
+      },
+      {
+        "id": 27,
+        "image": "/hearts/la-shells/seashell-27.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Dampé's Shack",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Damp%C3%A9%27s_Shack",
+        "conditions": [
+          "Complete Key Cavern"
+        ],
+        "conditionText": "Complete Key Cavern",
+        "world": null,
+        "category": null,
+        "description": "Complete four of Dampé's challenges in the Chamber Dungeon to be rewarded with a Secret Seashell."
+      },
+      {
+        "id": 28,
+        "image": "/hearts/la-shells/seashell-28.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "Just east of Mabe Village, there is a telephone booth. Dash into the tree just to the right of it to get a Secret Seashell."
+      },
+      {
+        "id": 29,
+        "image": "/hearts/la-shells/seashell-29.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "South of the Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/South_of_the_Village",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "Just west of the entrance to Tail Cave, there is a lone tree that is right in the middle of the area. Dash into it with the Pegasus Boots to get a Secret Seashell."
+      },
+      {
+        "id": 30,
+        "image": "/hearts/la-shells/seashell-30.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Toronbo Shores",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Toronbo_Shores",
+        "conditions": [
+          "Pegasus Boots"
+        ],
+        "conditionText": "Pegasus Boots",
+        "world": null,
+        "category": null,
+        "description": "At the southwest corner of the island there are four Palm Trees near the Toronbo Shores. Three of them are on one row and one is just below. Dash into the lower one with the Pegasus Boots to get a Secret Seashell to pop out."
+      },
+      {
+        "id": 31,
+        "image": "/hearts/la-shells/seashell-31.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Kanalet Castle",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Kanalet_Castle",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Flippers",
+        "world": null,
+        "category": null,
+        "description": "Found in the moat that surrounds Kanalet Castle. In the stream of water just northwest of Castle, there is a waterfall that brings water from Tal Tal Heights to the Kanalet Castle moat. Dive underwater right up against the waterfall to get a Secret Seashell."
+      },
+      {
+        "id": 32,
+        "image": "/hearts/la-shells/seashell-32.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "House by the Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/House_by_the_Bay",
+        "conditions": [
+          "Power Bracelet"
+        ],
+        "conditionText": "Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "At the house at the far west end of Martha's Bay, right on the border with the Toronbo Shores, lift up the pots at the bottom-right of the house, one of which holds a Secret Seashell."
+      },
+      {
+        "id": 33,
+        "image": "/hearts/la-shells/seashell-33.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Trendy Game",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Trendy_Game",
+        "conditions": [
+          "Complete Angler's Tunnel"
+        ],
+        "conditionText": "Complete Angler's Tunnel",
+        "world": null,
+        "category": null,
+        "description": "After completing Angler's Tunnel, another Secret Seashell becomes available as a reward over at the Trendy Game."
+      },
+      {
+        "id": 34,
+        "image": "/hearts/la-shells/seashell-34.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Martha's Bay",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Martha%27s_Bay",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Flippers",
+        "world": null,
+        "category": null,
+        "description": "There is a tiny island at the south end of Martha's Bay. Once Link has the flippers, he can swim over and slash at the bush to find a Secret Seashell."
+      },
+      {
+        "id": 35,
+        "image": "/hearts/la-shells/seashell-35.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Animal Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Animal_Village",
+        "conditions": [
+          "Acquire Broom"
+        ],
+        "conditionText": "Acquire Broom",
+        "world": null,
+        "category": null,
+        "description": "During the Trading Sequence, Link will need to deliver the Goat's Letter to Mr. Write to acquire the Broom. After doing so, he can return to Christine at Animal Village and speak to her to get a Secret Seashell."
+      },
+      {
+        "id": 36,
+        "image": "/hearts/la-shells/seashell-36.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Flippers",
+        "world": null,
+        "category": null,
+        "description": "Just northeast of Key Cavern, there is a small island. Swim over and slash the bush to find a Secret Seashell."
+      },
+      {
+        "id": 37,
+        "image": "/hearts/la-shells/seashell-37.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Animal Village",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Animal_Village",
+        "conditions": [
+          "Magnifying Lens"
+        ],
+        "conditionText": "Magnifying Lens",
+        "world": null,
+        "category": null,
+        "description": "After acquiring the Magnifying Lens, return to Animal Village and enter the house at the northeast corner. The Secret Zora is now visible and if you talk to him, he will give Link a Secret Seashell."
+      },
+      {
+        "id": 38,
+        "image": "/hearts/la-shells/seashell-38.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Ukuku Prairie",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Ukuku_Prairie",
+        "conditions": [
+          "Hookshot"
+        ],
+        "conditionText": "Hookshot",
+        "world": null,
+        "category": null,
+        "description": "Just outside of Kanalet Castle, there are a series of holes just west of the front gate. Use the Hookshot to grapple over the holes and head down the staircase. Open the treasure chest to find a Secret Seashell."
+      },
+      {
+        "id": 39,
+        "image": "/hearts/la-shells/seashell-39.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rapids Ride",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rapids_Ride",
+        "conditions": [
+          "Shovel",
+          "100 Rupees",
+          "Hookshot (Recommended)"
+        ],
+        "conditionText": "Shovel, 100 Rupees, Hookshot (Recommended)",
+        "world": null,
+        "category": null,
+        "description": "Near the center of the Rapids Ride there is a small island with what appears to have nothing on it. Use the Hookshot to grapple onto the vines right next to it and climb up. Use the Shovel to dig up the top-right corner to find a Secret Seashell."
+      },
+      {
+        "id": 40,
+        "image": "/hearts/la-shells/seashell-40.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Rapids Ride",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Rapids_Ride",
+        "conditions": [
+          "Flippers",
+          "100 Rupees",
+          "Hookshot (Recommended)"
+        ],
+        "conditionText": "Flippers, 100 Rupees, Hookshot (Recommended)",
+        "world": null,
+        "category": null,
+        "description": "Play the Rapids Race and finish the race in under 35 seconds to earn a Secret Seashell."
+      },
+      {
+        "id": 41,
+        "image": "/hearts/la-shells/seashell-41.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Face Shrine",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Face_Shrine",
+        "conditions": [
+          "Lv2 Power Bracelet"
+        ],
+        "conditionText": "Lv2 Power Bracelet",
+        "world": null,
+        "category": null,
+        "description": "While venturing through Face Shrine, take the exit at the far northwest corner of the dungeon. This will take you outside, appearing on an island within the Rapids Ride. Open the treasure chest to get a Secret Seashell."
+      },
+      {
+        "id": 42,
+        "image": "/hearts/la-shells/seashell-42.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Fishing Pond",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Fishing_Pond",
+        "conditions": [
+          "Complete Catfish's Maw"
+        ],
+        "conditionText": "Complete Catfish's Maw",
+        "world": null,
+        "category": null,
+        "description": "After completing Catfish's Maw, some new fish will occasionally appear, one of which is a Cheep Cheep. Catch a Cheep Cheep and you will be awarded with a Secret Seashell."
+      },
+      {
+        "id": 43,
+        "image": "/hearts/la-shells/seashell-43.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Fishing Pond",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Fishing_Pond",
+        "conditions": [
+          "Complete Catfish's Maw"
+        ],
+        "conditionText": "Complete Catfish's Maw",
+        "world": null,
+        "category": null,
+        "description": "Also after completing Catfish's Maw, a Blooper will appear at the Fishing Pond. While its movement looks awkward, the mechanics are the same as a regular fish. When it is pulling away, let it go and don't try to reel it in. Then, once it has settled down, slowly reel it in. After catching a Blooper, you will get a Heavyweight Lure, and once you catch one that is 100 cm (39.37 in) or more, another Secret Seashell.\nNote: The Seashell, but not the lure, is awarded for catching any fish between 100 cm and 150 cm (59.06 in). This means that catching Ol' Baron can grant this instead if it is caught in the right size before the Blooper."
+      },
+      {
+        "id": 44,
+        "image": "/hearts/la-shells/seashell-44.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Flippers"
+        ],
+        "conditionText": "Flippers",
+        "world": null,
+        "category": null,
+        "description": "Once you are back outside on the Tal Tal Mountain Range, travel eastward until you reach the deep water and the large ladder. Just to the right near the waterfall, dive down below to find a Secret Seashell."
+      },
+      {
+        "id": 45,
+        "image": "/hearts/la-shells/seashell-45.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Bombs",
+          "Power Bracelet and Flippers"
+        ],
+        "conditionText": "Bombs, Power Bracelet and Flippers",
+        "world": null,
+        "category": null,
+        "description": "Just under the bridge to the west of the Henhouse in the Tal Tal Mountain Range, you'll notice a hole where Link can toss a Bomb (the same kind as Seashell #17). When you throw a bomb in the hole, a Secret Seashell will pop out of it."
+      },
+      {
+        "id": 46,
+        "image": "/hearts/la-shells/seashell-46.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Flippers",
+          "Roc's Feather or Flying Rooster"
+        ],
+        "conditionText": "Flippers, Roc's Feather or Flying Rooster",
+        "world": null,
+        "category": null,
+        "description": "Cross the bridge to the east from the Henhouse in Tal Tal Mountain Range. You'll notice a formation of 3 rocks blocking your way. Underneath the rightmost rock hides a Secret Seashell."
+      },
+      {
+        "id": 47,
+        "image": "/hearts/la-shells/seashell-47.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Flippers",
+          "Bomb"
+        ],
+        "conditionText": "Flippers, Bomb",
+        "world": null,
+        "category": null,
+        "description": "Inside the cave that leads towards Eagle's Tower, you can use a bomb to blow up the north wall. Climb up the steps here and then head down a screen. Avoid the treasure chests for now and push the blocks out of the way. Exit the cave and open the chest to get a Secret Seashell."
+      },
+      {
+        "id": 48,
+        "image": "/hearts/la-shells/seashell-48.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Eagle's Tower",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Eagle%27s_Tower",
+        "conditions": [
+          "Access to Eagle's Tower"
+        ],
+        "conditionText": "Access to Eagle's Tower",
+        "world": null,
+        "category": null,
+        "description": "This Secret Seashell is hidden in a treasure chest, located in the north-west corner of the 1st floor of the Eagle's Tower dungeon. When Link reaches the room with a Red Hinox, purposely fall down a hole on the left side of the room to land on the higher ledge. From here walk up to reach the treasure chest."
+      },
+      {
+        "id": 49,
+        "image": "/hearts/la-shells/seashell-49.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Western Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Hookshot"
+        ],
+        "conditionText": "Hookshot",
+        "world": null,
+        "category": null,
+        "description": "After traveling west from the Henhouse on the top of the Tal Tal Mountain Range, Link will travel through a cave and will come out just to the west of the Egg that is on top of Mt. Tamaranch. There are a series of rocks that Link can pick up here and the one at the northeast corner hides a Secret Seashell."
+      },
+      {
+        "id": 50,
+        "image": "/hearts/la-shells/seashell-50.jpg",
+        "imageWidth": 400,
+        "imageHeight": 225,
+        "location": "Western Tal Tal Mountain Range",
+        "locationUrl": "https://www.zeldadungeon.net/wiki/Tal_Tal_Mountain_Range",
+        "conditions": [
+          "Mirror Shield"
+        ],
+        "conditionText": "Mirror Shield",
+        "world": null,
+        "category": null,
+        "description": "Just east of the entrance to Turtle Rock, Link will find some small rocks that surround a soil spot in the sand. Use the shovel to dig up a Secret Seashell found here."
+      }
+    ]
+  },
+  {
     "id": "alttp-heartpieces",
     "title": "A Link to the Past",
     "titleLogo": "/titles/alttp.webp",

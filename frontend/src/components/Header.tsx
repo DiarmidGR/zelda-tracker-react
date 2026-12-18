@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { GAMES, type GameMeta } from '../data/games';
-import { VIEW_BY_ID } from '../views';
+import { GAMES, type GameMeta, type MapCounterMeta } from '../data/games';
+import { subscribeMapProgress, type MapProgressSnapshot } from '../lib/map-progress';
 import './Header.css';
 
 /* Warm a game's title artwork into the browser cache so selecting its tab
@@ -12,6 +12,45 @@ function warmLogo(game: GameMeta): void {
   if (!src || warmedLogos.has(src)) return;
   warmedLogos.add(src);
   new Image().src = src;
+}
+
+/* The band's live map counters (BotW today): one fixed box per counter, fed by
+ * the map engine's published snapshots (lib/map-progress.ts). Each box pairs
+ * the map's own legend emblem with the collected/total count in the journal's
+ * gold-numeral thread; a counter whose markers have not loaded yet shows an
+ * em dash rather than a misleading 0/0. The subscription lives here so the
+ * counts repaint as markers are completed on the map below. */
+function MapCounters({ counters }: { counters: MapCounterMeta[] }) {
+  const [snapshot, setSnapshot] = useState<MapProgressSnapshot | null>(null);
+
+  useEffect(() => subscribeMapProgress(setSnapshot), []);
+
+  return (
+    <div className="band-counters" role="group" aria-label="Map progress">
+      {counters.map((counter) => {
+        const counts = snapshot?.[counter.id];
+        const complete = counts != null && counts.collected >= counts.total;
+        return (
+          <div
+            className={counts ? 'map-counter' : 'map-counter pending'}
+            key={counter.id}
+          >
+            <img className="map-counter-icon" src={counter.icon} alt="" />
+            <span className="map-counter-text">
+              <span className="map-counter-label">{counter.label}</span>
+              <span
+                className={
+                  complete ? 'map-counter-count complete' : 'map-counter-count'
+                }
+              >
+                {counts ? `${counts.collected}/${counts.total}` : '—'}
+              </span>
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 interface HeaderProps {
@@ -51,14 +90,6 @@ export default function Header({
     GAMES.find((g) => g.collections.some((c) => c.id === selectedId)) ?? GAMES[0];
   const activeCollection =
     activeGame.collections.find((c) => c.id === selectedId) ?? activeGame.collections[0];
-
-  /* A view selection (the BotW map) replaces the whole collection workspace,
-   * so the band goes with it: the band's two halves — the game's title
-   * artwork and its collection chips — have nothing to say on a page that is
-   * just the view, and keeping them would leave dead space above it. The
-   * header shrinks to the identity bar and the game tab row, and the view
-   * fills everything between them and the footer. */
-  const isView = VIEW_BY_ID.has(selectedId);
 
   /* ------------------------------------------------------------------ *
    * Chip-strip fades and the active-chip nudge                          *
@@ -126,7 +157,7 @@ export default function Header({
     .join(' ');
 
   return (
-    <header className={isView ? 'site-header view-mode' : 'site-header'}>
+    <header className="site-header">
       {/* The identity bar: brand left, account utility right. Guests see the
           quiet walk to the sign-in door; a confirmed session flips it to a
           real sign-out. */}
@@ -209,75 +240,86 @@ export default function Header({
 
       {/* The band: the selected game's title artwork in a fixed-size slot
           beside the collection chips. Games without artwork keep the text
-          title (the slot hides entirely). Views carry no band at all. */}
-      {!isView && (
-        <div className="wrap header-band">
-          <img
-            // Keyed by the artwork so the entrance fade replays on each game
-            // switch (a remount starts the animation over) while switching
-            // collections within one game — same artwork — never re-animates.
-            key={activeGame.titleLogo ?? 'no-logo'}
-            className={activeGame.titleLogo ? 'game-logo in' : 'game-logo'}
-            src={activeGame.titleLogo ?? undefined}
-            alt={activeGame.title}
-            hidden={!activeGame.titleLogo}
-          />
-          <div className="band-text">
-            <p className="subtitle">
-              {activeGame.titleLogo
-                ? 'Collectible tracker'
-                : `${activeGame.title} — collectible tracker`}
-            </p>
-            <div className={stripClass} ref={stripRef}>
-              <div
-                className="segmented collection-switch"
-                role="group"
-                aria-label="Choose a collection"
-              >
-                {activeGame.collections.map((collection) => {
-                  const active = collection.id === activeCollection.id;
-                  /* Future-update placeholders render disabled and quiet until
-                     their data lands, the same treatment the game row gives a
-                     game with no collections yet. */
-                  const ready = collection.ready !== false;
-                  return (
-                    <button
-                      key={collection.id}
-                      type="button"
-                      className={active ? 'active' : undefined}
-                      aria-pressed={active}
-                      disabled={!ready}
-                      title={ready ? undefined : `${collection.label} — coming soon`}
-                      onClick={() => onSelect(collection.id)}
-                    >
-                      {collection.icon && (
-                        <img className="collection-icon" src={collection.icon} alt="" />
-                      )}
-                      <span className="tab-label">{collection.label}</span>
-                      {/* Completion count after the name, so every tab reports
-                          its own status at a glance; recomputed from storage
-                          on every save so synced pairs and mirrored partner
-                          collections stay truthful. Views that are not piece
-                          counts (the map) carry no completion to report. */}
-                      {collection.showCount !== false && (
-                        <span
-                          className={
-                            (counts[collection.id] ?? 0) === collection.total
-                              ? 'tab-count complete'
-                              : 'tab-count'
-                          }
-                        >
-                          {counts[collection.id] ?? 0}/{collection.total}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+          title (the slot hides entirely). Games with bandText false (BotW
+          today) hide the text column — the subtitle and the chips — leaving
+          the artwork beside blank space its future collections will fill. */}
+      <div className="wrap header-band">
+        <img
+          // Keyed by the artwork so the entrance fade replays on each game
+          // switch (a remount starts the animation over) while switching
+          // collections within one game — same artwork — never re-animates.
+          key={activeGame.titleLogo ?? 'no-logo'}
+          className={activeGame.titleLogo ? 'game-logo in' : 'game-logo'}
+          src={activeGame.titleLogo ?? undefined}
+          alt={activeGame.title}
+          hidden={!activeGame.titleLogo}
+        />
+        {/* Games that carry live map counters (BotW today) fill the band's
+            text-column space with them instead of the subtitle and chips; the
+            chip strip below stays mounted but hidden, so its scroll listeners
+            survive a switch back from a counter game. */}
+        {activeGame.mapCounters && (
+          <MapCounters counters={activeGame.mapCounters} />
+        )}
+        {/* Hidden wholesale for bandText games: the global [hidden] rule
+            keeps it out of the flow and the a11y tree, and the strip stays
+            mounted so its scroll listeners survive a switch back from a
+            hidden-row game. */}
+        <div className="band-text" hidden={activeGame.bandText === false}>
+          <p className="subtitle">
+            {activeGame.titleLogo
+              ? 'Collectible tracker'
+              : `${activeGame.title} — collectible tracker`}
+          </p>
+          <div className={stripClass} ref={stripRef}>
+            <div
+              className="segmented collection-switch"
+              role="group"
+              aria-label="Choose a collection"
+            >
+              {activeGame.collections.map((collection) => {
+                const active = collection.id === activeCollection.id;
+                /* Future-update placeholders render disabled and quiet until
+                   their data lands, the same treatment the game row gives a
+                   game with no collections yet. */
+                const ready = collection.ready !== false;
+                return (
+                  <button
+                    key={collection.id}
+                    type="button"
+                    className={active ? 'active' : undefined}
+                    aria-pressed={active}
+                    disabled={!ready}
+                    title={ready ? undefined : `${collection.label} — coming soon`}
+                    onClick={() => onSelect(collection.id)}
+                  >
+                    {collection.icon && (
+                      <img className="collection-icon" src={collection.icon} alt="" />
+                    )}
+                    <span className="tab-label">{collection.label}</span>
+                    {/* Completion count after the name, so every tab reports
+                        its own status at a glance; recomputed from storage
+                        on every save so synced pairs and mirrored partner
+                        collections stay truthful. Views that are not piece
+                        counts (the map) carry no completion to report. */}
+                    {collection.showCount !== false && (
+                      <span
+                        className={
+                          (counts[collection.id] ?? 0) === collection.total
+                            ? 'tab-count complete'
+                            : 'tab-count'
+                        }
+                      >
+                        {counts[collection.id] ?? 0}/{collection.total}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
