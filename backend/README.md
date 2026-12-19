@@ -12,7 +12,7 @@ From this directory:
     npm install          # once
     cp .env.example .env # once — then edit the passwords
     npm run db:up        # start the local MySQL 8.4 container (compose.yaml)
-    npm run migrate      # create the users table (safe to re-run)
+    npm run migrate      # create the tables (safe to re-run)
     npm run dev          # http://localhost:3000 — restarts on file changes
 
 The server serves the built frontend itself (`../frontend/dist` — build it
@@ -66,7 +66,7 @@ over the internal network.
 In Portainer: create the stack from `compose.prod.yaml` (build context is the
 repo root, Dockerfile is `Dockerfile`), set the `.env.prod.example` variables
 under the stack's environment, deploy, then run the migrate command once from
-the stack's container console. The root README's "Deploy" section repeats
+the stack's container console. The root README's "Production" section repeats
 these steps.
 
 ### Alternative: a hosted database
@@ -100,9 +100,9 @@ never clobber each other:
 
 `collected: true` inserts the row (idempotent), `false` deletes it; the whole
 batch applies in one transaction. Ids are opaque strings — collection ids are
-the game ids from the frontend's `data.js`, item ids the pieces within it, so
-a new game is a data change, never a schema one. Errors are `{"error":
-"message"}` with a fitting status (400 / 401 / 409).
+the frontend's generated collection ids (`src/data/collections.ts`), item ids
+the pieces within it, so a new game is a data change, never a schema one.
+Errors are `{"error": "message"}` with a fitting status (400 / 401 / 409).
 
 ## Layout
 
