@@ -177,14 +177,21 @@
 
 /* The band's live map counters (BotW today): a ledger row beside the artwork —
  * the map's own legend emblem, the counter's name, and its collected/total in
- * the journal's gold count thread. Flat on the page (no card washes), grouped by
- * hairline rules, and steady enough that a ticking count never reflows the band.
- * A counter whose markers have not loaded yet sits dimmed behind an em dash. */
+ * the journal's gold count thread. Flat on the page (no card washes, no
+ * hairline rules): the counters float free, grouped by spacing alone, and
+ * steady enough that a ticking count never reflows the band. Equal auto-fit
+ * columns keep the ledger aligned when it wraps — every row stacks over the
+ * one above instead of ragged flex packing. A counter whose markers have not
+ * loaded yet sits dimmed behind an em dash. */
 .band-counters {
   flex: 1;
   min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  /* Equal auto-fit columns, each at least as wide as the widest counter's
+   * ledger cell, so the emblems stack and every row lines up with the one
+   * above; 1fr spreads the slack evenly. A name that renders wider than its
+   * column yields with an ellipsis rather than spilling onto the neighbour. */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   align-items: center;
   gap: 0.4rem 0;
 }
@@ -194,13 +201,9 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.15rem 1.15rem;
-  flex: 0 1 auto;
-}
-
-/* Hairline rule between counters — the journal's grouping line — with the
- * first counter of a visual row carrying no leading rule. */
-.map-counter + .map-counter {
-  border-left: 1px solid var(--hairline);
+  /* Let the label's ellipsis do the yielding: without this the grid item's
+   * automatic minimum would hold the full name and spill past the column. */
+  min-width: 0;
 }
 
 /* Not loaded yet: dimmed, its count an em dash (see MapCounters). */
@@ -224,12 +227,16 @@
   min-width: 0;
 }
 
-/* The counter's name, a step quieter than the count beneath it. */
+/* The counter's name, a step quieter than the count beneath it. Whole at every
+ * column width; should a system font render a name wider than its column, the
+ * ellipsis trims it instead of spilling onto the neighbour. */
 .map-counter-label {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--text-dim);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Collected/total — the journal's gold thread, tabular figures so digits do not
@@ -248,7 +255,7 @@
 
 /* Collection chips sit in a sideways strip that only scrolls as long as it
  * must: one line on wide screens, a scroll strip on mid widths. Below 640px
- * the strip becomes a vertical column beside the artwork instead (see the
+ * the strip becomes a vertical column under the artwork instead (see the
  * narrow-screen block), where every chip is on screen and nothing scrolls.
  * Header.tsx keeps the active chip in view when the row is rebuilt, so the
  * selection is never off-screen while the strip does scroll. */
@@ -341,18 +348,50 @@
  * ------------------------------------------------------------------ */
 
 @media (max-width: 640px) {
-  /* Narrow screens turn the chip row into a vertical column in the space
-   * beside the artwork: one collection per row, each as wide as the column,
-   * so every tab is on screen at once — nothing to scroll, no edge to fade.
-   * The artwork shrinks to a fixed box so the column keeps its room. */
+  /* Narrow screens stack the band: the artwork becomes a centred masthead
+   * and whatever sat beside it — the collection chip column or the map's
+   * counter ledger — takes the full width underneath, one per row, so every
+   * tab is on screen at once (nothing to scroll, no edge to fade) and the
+   * ledger's columns finally align instead of wrapping ragged. The artwork
+   * keeps its fixed box, so swapping games never reflows the masthead. */
   .game-logo {
     width: 132px;
     height: 96px;
+    align-self: center;
   }
 
   .header-band {
-    gap: 0.9rem;
-    padding: 0.7rem 0 0.8rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+    padding: 0.7rem 0 0.9rem;
+  }
+
+  /* The subtitle heads the chip column now that it spans the sheet, so it
+   * centres over the masthead like the artwork it introduces. */
+  .band-text .subtitle {
+    text-align: center;
+  }
+
+  /* The ledger becomes a true two-column grid: equal cells so every emblem
+   * lines up over its neighbour's. No hairline rules — the counters float
+   * free, grouped by their spacing inside the aligned columns. */
+  .band-counters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .band-counters .map-counter {
+    padding: 0.4rem 0.7rem;
+  }
+
+  /* A long name yields to its cell with an ellipsis instead of spilling
+   * past the seam onto the neighbouring column. */
+  .band-counters .map-counter-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .switch-line {
@@ -414,6 +453,17 @@
   .game-logo {
     width: 104px;
     height: 76px;
+  }
+
+  /* The tightest cells: lighter ledger padding and emblem so the longest
+   * counter name still lands whole inside its column. */
+  .band-counters .map-counter {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .band-counters .map-counter-icon {
+    width: 22px;
+    height: 22px;
   }
 
   .collection-switch button {
